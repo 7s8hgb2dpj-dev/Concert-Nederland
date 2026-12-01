@@ -1,42 +1,102 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concerten Nederland 2026-2027</title>
+
 <style>
-body{font-family:Arial;background:#101522;color:white;margin:0;padding:24px}
-h1{text-align:center}
-p{text-align:center;color:#bbb}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:1000px;margin:30px auto}
-.card{background:#202b40;padding:20px;border-radius:12px}
-h2{margin-top:0}
-.yes{color:#65e69b;font-weight:bold}
-.no{color:#ff8585;font-weight:bold}
-a{color:#80baff}
+body {
+  font-family: Arial, sans-serif;
+  background: #101522;
+  color: white;
+  margin: 0;
+  padding: 24px;
+}
+h1 { text-align: center; }
+.subtitle {
+  text-align: center;
+  color: #bbb;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 16px;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+.card {
+  background: #202b40;
+  padding: 20px;
+  border-radius: 12px;
+}
+.status { font-weight: bold; }
+.yes { color: #65e69b; }
+.no { color: #ff8585; }
+.unknown { color: #ffd166; }
+a { color: #80baff; }
+.updated {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+}
 </style>
 </head>
+
 <body>
 <h1>Concerten Nederland</h1>
-<p>Overzicht van optredens in 2026 en 2027</p>
+<p class="subtitle">Optredens in 2026 en 2027</p>
+<p class="updated" id="updated">Gegevens ophalen...</p>
+
 <div class="grid" id="concerten"></div>
+
 <script>
-const artiesten=[
-["S3RL","Nee","Geen bevestigd optreden gevonden","https://s3rl.link/"],
-["Icon for Hire","Nee","Geen bevestigd optreden gevonden","https://iconforhire.com/"],
-["Lindsey Stirling","Nee","Geen bevestigd optreden gevonden","https://www.lindseystirling.com/"],
-["Lily Allen","Nee","Geen bevestigd optreden gevonden","https://www.lilyallenmusic.com/"],
-["Shakira","Nee","Geen bevestigd optreden gevonden","https://www.shakira.com/"],
-["Ado","Nee","Geen bevestigd optreden gevonden","https://www.ado-official.com/"],
-["Stratovarius","Ja","14 mei 2027 – 013 Tilburg","https://www.stratovarius.com/"]
-];
-document.getElementById("concerten").innerHTML=artiesten.map(a=>`
-<div class="card">
-<h2>${a[0]}</h2>
-<p class="${a[1]==='Ja'?'yes':'no'}">${a[1]}</p>
-<p>${a[2]}</p>
-<a href="${a[3]}" target="_blank">Officiële website</a>
-</div>`).join("");
+const grid = document.getElementById("concerten");
+
+async function laadConcerten() {
+  try {
+    const response = await fetch("./concerts.json?t=" + Date.now());
+
+    if (!response.ok) {
+      throw new Error("Concertgegevens niet gevonden");
+    }
+
+    const data = await response.json();
+
+    document.getElementById("updated").textContent =
+      "Laatste controle: " +
+      new Date(data.updated).toLocaleString("nl-NL");
+
+    grid.innerHTML = data.artists.map(artist => {
+      let statusClass = "unknown";
+
+      if (artist.status && artist.status.includes("Mogelijke")) {
+        statusClass = "yes";
+      } else if (artist.status && artist.status.includes("Geen")) {
+        statusClass = "no";
+      }
+
+      return `
+        <div class="card">
+          <h2>${artist.name}</h2>
+          <p class="status ${statusClass}">
+            ${artist.status || "Controle nodig"}
+          </p>
+          <a href="${artist.official}" target="_blank" rel="noopener">
+            Officiële website
+          </a>
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    grid.innerHTML =
+      "<p>De concertgegevens zijn momenteel niet beschikbaar.</p>";
+  }
+}
+
+laadConcerten();
 </script>
 </body>
 </html>
