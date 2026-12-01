@@ -1,6 +1,7 @@
 import json
-import re
 import urllib.request
+import urllib.parse
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 ARTISTS = {
@@ -13,57 +14,62 @@ ARTISTS = {
     "Stratovarius": "https://www.stratovarius.com/",
 }
 
-DUTCH_PLACES = [
-    "netherlands", "nederland", "tilburg", "amsterdam",
-    "rotterdam", "utrecht", "eindhoven", "den haag",
-    "the hague", "groningen", "nijmegen", "013",
-    "ziggo dome", "afas live", "gelredome"
-]
-
-def check_site(name, url):
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 ConcertNederland"}
+def google_news_search(artist):
+    query = f'"{artist}" Netherlands concert 2026 OR 2027'
+    url = (
+        "https://news.google.com/rss/search?q="
+        + urllib.parse.quote(query)
+        + "&hl=en-US&gl=US&ceid=US:en"
     )
 
-    try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            html = response.read().decode("utf-8", errors="ignore")
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"}
+    )
 
-        text = re.sub(r"<[^>]+>", " ", html)
-        text = re.sub(r"\s+", " ", text).lower()
+    with urllib.request.urlopen(request, timeout=25) as response:
+        xml_data = response.read()
 
-        places_found = [
-            place for place in DUTCH_PLACES
-            if place in text
-        ]
+    root = ET.fromstring(xml_data)
+    results = []
 
-        if places_found:
-            status = "Mogelijke aankondiging - controle nodig"
-        else:
-            status = "Geen Nederlandse aankondiging gevonden"
+    for item in root.findall(".//item")[:5]:
+        results.append({
+            "title": item.findtext("title", ""),
+            "link": item.findtext("link", ""),
+            "date": item.findtext("pubDate", "")
+        })
 
-        return {
-            "name": name,
-            "status": status,
-            "places_found": places_found,
-            "official": url
-        }
-
-    except Exception as error:
-        return {
-            "name": name,
-            "status": "Controle mislukt",
-            "error": str(error),
-            "official": url
-        }
+    return results
 
 results = []
 
-for artist, url in ARTISTS.items():
-    result = check_site(artist, url)
-    results.append(result)
-    print(artist + ": " + result["status"])
+for artist, official_url in ARTISTS.items():
+    try:
+        articles = google_news_search(artist)
+
+        if articles:
+            status = "Mogelijke match - controle nodig"
+        else:
+            status = "Geen Google Nieuws-resultaten gevonden"
+
+        results.append({
+            "name": artist,
+            "status": status,
+            "official": official_url,
+            "google_results": articles
+        })
+
+        print(artist + ": " + status)
+
+    except Exception as error:
+        results.append({
+            "name": artist,
+            "status": "Controle niet gelukt",
+            "official": official_url,
+            "error": str(error),
+            "google_results": []
+        })
 
 output = {
     "updated": datetime.now(timezone.utc).isoformat(),
