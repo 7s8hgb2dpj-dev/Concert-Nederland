@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T16:52:14.147760+00:00",
+  "updated": "2026-12-01T17:01:40.386229+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -9,41 +9,17 @@
     },
     {
       "name": "Icon for Hire",
-      "status": "Nog niet bevestigd",
+      "status": "Controle niet gelukt",
       "official": "https://iconforhire.com/",
+      "error": "HTTP Error 429: Too Many Requests",
       "google_results": []
     },
     {
       "name": "Lindsey Stirling",
-      "status": "Nog niet bevestigd",
+      "status": "Controle niet gelukt",
       "official": "https://www.lindseystirling.com/",
-      "google_results": [
-        {
-          "title": "LINDSEY STIRLING Announces 2026 \"Snow Waltz Holiday\" US Tour - Sonic Perspectives",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOaDZvZVp6dHBqM184OEk2QWpiVHUyamc1VXl2ZjVZQ2NLR1B0OFQ2UXpVV3ZwUEdRRlZ0dDg5elkxNTBjU1Y1TTVQYk9naWlBTWlhQ0NPX0tybDlqVk5YX3FlUDBSTG1tWUFfXzJKanJmQThkSkFZNXhyWkh5NVNZVVljUklVWUtVdzZCLUhtYXl2Vkp5ZkJhT3pOMlV1SWM?oc=5",
-          "date": "Mon, 24 Aug 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Interview: Lindsey Stirling Ahead of Her DUALITY UNTAMED 2026 Tour Stop at Acrisure Amphitheater - BroadwayWorld",
-          "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOUnF4TE1iRC1GbjJsdkNsSlVhTE5sTS00T3VxNWk2RmpzNDNHOE8wNnp2Q2tsNVVueUxwYUZNazh4aWRuYU9lYXNQMUllaEIwVlNHekpGeFJ0UkU3VTc1N2tIZDJzb1pqS1pXc3FMM1kzR2tJeHN1dzlOYjliZUhwa1AzVVNIQ3dGRUdmTm5aZDhqS190RFVGaFpIYkdRR2tQeHNEVzB3Q2hCRGpoTXRNRkZ3OG9WU1UwVXBXVEZwdVFKWk5KdlpwQ2FVUTNDWmdaQ1duRl8xZ0VtdldvbVdpY0plTUZWUQ?oc=5",
-          "date": "Wed, 12 Aug 2026 07:00:00 GMT"
-        },
-        {
-          "title": "PHOTOS: Lindsey Stirling dazzles the SPAC crowd - The Daily Gazette",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOdTNJeWpBRVZxY3RQY1UxMjJ5NGRiMko3R1h3NWJoZFpQeUx3ckI0ZTI4TXplT1duNlBXWTVmZExUblRsYTVrYWpZOEsyYTE1c01xSzNkcnRYVkMyTTZCQnFTdjFTX1ZJOFdWcXptTHNnRnRHbU9fUDBUMDRLUFBnWkN3TlZ4Zk4zUDhlT2N3NnFhUFIwNTBDZUFFTWt3N25MN2kzSWM4dE9vT2EzbGJBU3RxU05QdDE3UTlZcFZVWm5nNTVKTGpLVjJ0akhTdmlYTTFCa2R3?oc=5",
-          "date": "Mon, 13 Jul 2026 07:00:00 GMT"
-        },
-        {
-          "title": "St. Louis holiday concerts include Lindsey Stirling, Brett Eldredge, a Hanukkah show - STLtoday.com",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPR0dVelZIMFZDMlRib2pPZWVjaXpKNGRNbjJlVVlJNGRxWEdwLURwX0MzWkotbGdHcmhuWlMyeURlT0tpTDRaTEhjY1kxNGtmcWNNQVhndHRCZUk4VGtDVHJmUU12UTB4WGVYbVU4cWo2ZzB5eUFJdm8xOENQWE1jdzV2TkJ2WEwwbGdsM1RqNzBaOXljQkxDb0JxRzRFRjBwaGp5UTZoaFM?oc=5",
-          "date": "Wed, 25 Nov 2026 12:00:00 GMT"
-        },
-        {
-          "title": "A Treat Grows in Brooklyn: ARKAI Wows a Sold-Out Crowd with help of Lindsey Stirling - Maxazine.com -",
-          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPQk5ydVFOSW9QQlZvRkpuZHN2cWc4NEZqWWtqeXplZGhoZ2czVW84cUlZa2l6SVNKMGxfc21xdC1faUtmTVhrWndPemV4YkJudGFoeWRQV1hfVEJCdkxMd1pXWi1uclUzNG9QSE9SaE9PM0R3VmE1c2tfWTVndzNzZVlWWVBITFlOeGNiRF9JcHNvYWVNaEpvbm5vVTExaXNLU3RLV0pkSmlqQTBCUW11aV85UDljNEU?oc=5",
-          "date": "Sun, 11 Oct 2026 07:00:00 GMT"
-        }
-      ]
+      "error": "HTTP Error 429: Too Many Requests",
+      "google_results": []
     },
     {
       "name": "Lily Allen",
@@ -120,33 +96,38 @@
           "date": "Thu, 26 Nov 2026 05:00:00 GMT"
         },
         {
-          "title": "ADO Den Haag vs FC Utrecht | November 29, 2026 | Eredivisie Matchup - theScore",
-          "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB1b21DX2pIMEZVLXNqY21rbkNuaERJVXI0WnJYSWZMOXJkaGQ5MTNOUDVldjdXR0c5NHlYaGNfX0pncXVhX2tYcUxYczNFdnR5cGt3?oc=5",
-          "date": "Mon, 30 Nov 2026 03:57:03 GMT"
-        },
-        {
-          "title": "Tickets: ADO Den Haag - FC Utrecht in Eredivisie 2026 - KarloBag.eu",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeVBrLUVJNkRmYmlGVU16enRzMmNjd2ZQcW1UOVNxeVFLTVJuTUtqT3lDbHdvOUFNR3g3WVAxQ3RZLUxFSzNOYlJDUzg3VF9JYzNGVm41ZWRTYWViRU41VUU4OExuSk96SGlSZmF4WElJWHdQamk2bmpRcEViZW5kSk93VWxTTFVQZ29QODZhcnZBLTVuRVZV?oc=5",
-          "date": "Thu, 19 Nov 2026 13:28:08 GMT"
-        },
-        {
-          "title": "Luke Combs - My Kinda Saturday Night Tour - Johan Cruijff ArenA",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTUlhd3k5NGFZY3N5RUlnWDBQQlRfb2ltV0YtbjJmVEh4T2FyWTVadFRoRGNrZ19YNEVoNHZqM2VBSEk4T1U4QW1DRFlTT3RxUmxsSy1uVzdva2M3WG5mVXhwVFRzTlQxQndGUVVITWJxalN6RlVfTHMxMkRzaE5GUkRzeThkR1ZZWGlNQkRqcFRuZkw0dm9B?oc=5",
-          "date": "Sat, 11 Jul 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Milltown FC youngsters enjoy a memorable Netherlands tour - Irish Independent",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcEduZm1BaGc4T0RzVk9MVi1DbUp3N0ZYT2V1MWpfamZWTEs3ZU41ODVKVzVzblhlSjlYVkxwMzRPS2ZKR29MdzZVd2tZR3NMeGRVVS1SQ3JTb3lCTmdYeUpqY0hfNzRtY1NzVmRBWTA4NnZmWTRIMDl2ZThteFI2SktqS3ZwRGQzMEcyOGR5dGV5akM2eVpjZjlsUG1TX2hOXzVSTWE3N1gzUk1UajB5anZuV0U?oc=5",
-          "date": "Mon, 08 Jun 2026 07:00:00 GMT"
+          "title": "Everything You Need to Know About Karri Turner Bryant’s Viral Ball Gown - The Root",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPempqMmpmUkNSTWhZYWVGdlAwc0xKbThMUmtPaTdmMjFVS3dwdEstbnlSNThRcVAxZ2xKSGZoTkZ5S3dBbUNuWlNQWDlsdlVPYzBieU5JQVlISWpBUExpVGFhb2xtMW1qRG1URzZiOWNWNTNsdHNJZ0JsTGx1cndaQW9GMXBMenlNVDBiWnA2OWJZU0k?oc=5",
+          "date": "Thu, 08 Jan 2026 08:00:00 GMT"
         }
       ]
     },
     {
       "name": "Stratovarius",
-      "status": "Controle niet gelukt",
+      "status": "Nog niet bevestigd",
       "official": "https://www.stratovarius.com/",
-      "error": "HTTP Error 429: Too Many Requests",
-      "google_results": []
+      "google_results": [
+        {
+          "title": "Stratovarius Announce 2027 Visions 30th Anniversary European Tour With Fabio Lione's Dawn of Victory - Rockum",
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQTURxd0FuVm95aUZJVEN4cEZXT1p5XzhSZ0pRdmRaWGdkb3k4TlJLaWNCQ2JSX1ZidTljTzBVY09NUHZMcjUwQkhmVENwZS1CLTRLNkg0MFlWZTZiSVpTMkZqMU1zMy1TN3VlZXFibE5jU2hBSmhleFh0Vm9fTXdIcGVOYy1xTzZjMzF3a1ZYa2pPV0FXWVlEMndCUlBuVVVSVzBUN21xYzlPQWZObWVDSFNqMmo1bi15NFphVXVxeG1ndFZMNUdkb3pzcmVPRVFhdVpMSUVn?oc=5",
+          "date": "Wed, 25 Nov 2026 08:15:15 GMT"
+        },
+        {
+          "title": "Stratovarius announce “Visions” 30th anniversary European tour in 2027 - Chaoszine",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPamQwcC1QVDhVeWRGbmpMYnFmVnVITVdsY3BsZHYtZm5wSFk0WGlKX3VHbHNjZ0FHeEpCanlqMmp1S0I2V0s1RHhPV0RQamRMWVZTNDVGRXVlRGpMTFdRN2hlRzliVWxKUUJIUTRTb0xGSGp3YXpwc3k3cG1PNFJWdVZwaktWUjVKVDNpUVF3NnRPaWFKTEE?oc=5",
+          "date": "Tue, 24 Nov 2026 15:25:53 GMT"
+        },
+        {
+          "title": "STRATOVARIUS To Celebrate 30th Anniversary Of 'Visions' Album On May-June 2027 European Tour - BLABBERMOUTH.NET",
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNzIxdk1hRnlZNm5MYWNtMTU2Wm1KWnpiSnVTWWotZ2dOSklfNnpfX2RZZWpyODdFWWZvbXBoRV8yWmxvVG1wLVJfQTlIRVJGbjY3Y0g2N0Ixc2w4T3BXdFh2N2FnNFk3UHpwdkpSZlZKTmUyVEwwbGQ2ejBYYXJ3ZjBFVG9kU3lZVkYxZG9CSHB6UGZGbXBzdlJRTTRJQmRDX05PbG1zeFo0c2hZVURjRkMtZE9FQjlsMzRDMQ?oc=5",
+          "date": "Tue, 24 Nov 2026 16:19:24 GMT"
+        },
+        {
+          "title": "Judas Priest confirmed as final headliner for Tuska 2027 – The Devil Wears Prada, Stratovarius and more added - Chaoszine",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOWjkzVE9LLW52MmJ4RV9sZS1xakZLc0ExWnI3b2liLTVCUjdTY3hfU1VibmozWjJxeVljVC1xcW5yNUR0TWdqTzZEZ01MY1U1azROR3gtTjc3Nkw5d24zWTMyVU1wYXY0bFhMRE11azFycjc4OFlWeGpqcjJ6cUROT1ZDWXFWOUpiNEU4MlJjcjlYLUVEcG9WN3U0aERZV01IcVN2ckphRXRndnRURmJ1N1g4dEpvWV93bHJkVS1ISXctekdoVTRXcQ?oc=5",
+          "date": "Fri, 28 Aug 2026 07:00:00 GMT"
+        }
+      ]
     }
   ]
 }
