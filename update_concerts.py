@@ -15,7 +15,7 @@ ARTISTS = {
 }
 
 def google_news_search(artist):
-    query = f'"{artist}" Netherlands concert 2026 OR 2027'
+    query = f'"{artist}" (Netherlands OR Nederland OR Amsterdam OR Rotterdam OR Utrecht OR Tilburg) (concert OR tour) after:2025-12-31 before:2028-01-01'
     url = (
         "https://news.google.com/rss/search?q="
         + urllib.parse.quote(query)
