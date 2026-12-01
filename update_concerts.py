@@ -48,10 +48,7 @@ for artist, official_url in ARTISTS.items():
     try:
         articles = google_news_search(artist)
 
-        if articles:
-            status = "Mogelijke match - controle nodig"
-        else:
-            status = "Geen Google Nieuws-resultaten gevonden"
+        status = "Nog niet bevestigd"
 
         results.append({
             "name": artist,
