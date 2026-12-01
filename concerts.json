@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T16:46:15.079710+00:00",
+  "updated": "2026-12-01T16:52:14.147760+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -143,30 +143,10 @@
     },
     {
       "name": "Stratovarius",
-      "status": "Nog niet bevestigd",
+      "status": "Controle niet gelukt",
       "official": "https://www.stratovarius.com/",
-      "google_results": [
-        {
-          "title": "Stratovarius Announce 2027 Visions 30th Anniversary European Tour With Fabio Lione's Dawn of Victory - Rockum",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQTURxd0FuVm95aUZJVEN4cEZXT1p5XzhSZ0pRdmRaWGdkb3k4TlJLaWNCQ2JSX1ZidTljTzBVY09NUHZMcjUwQkhmVENwZS1CLTRLNkg0MFlWZTZiSVpTMkZqMU1zMy1TN3VlZXFibE5jU2hBSmhleFh0Vm9fTXdIcGVOYy1xTzZjMzF3a1ZYa2pPV0FXWVlEMndCUlBuVVVSVzBUN21xYzlPQWZObWVDSFNqMmo1bi15NFphVXVxeG1ndFZMNUdkb3pzcmVPRVFhdVpMSUVn?oc=5",
-          "date": "Wed, 25 Nov 2026 08:15:15 GMT"
-        },
-        {
-          "title": "Stratovarius announce “Visions” 30th anniversary European tour in 2027 - Chaoszine",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPamQwcC1QVDhVeWRGbmpMYnFmVnVITVdsY3BsZHYtZm5wSFk0WGlKX3VHbHNjZ0FHeEpCanlqMmp1S0I2V0s1RHhPV0RQamRMWVZTNDVGRXVlRGpMTFdRN2hlRzliVWxKUUJIUTRTb0xGSGp3YXpwc3k3cG1PNFJWdVZwaktWUjVKVDNpUVF3NnRPaWFKTEE?oc=5",
-          "date": "Tue, 24 Nov 2026 15:25:53 GMT"
-        },
-        {
-          "title": "STRATOVARIUS To Celebrate 30th Anniversary Of 'Visions' Album On May-June 2027 European Tour - BLABBERMOUTH.NET",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNzIxdk1hRnlZNm5MYWNtMTU2Wm1KWnpiSnVTWWotZ2dOSklfNnpfX2RZZWpyODdFWWZvbXBoRV8yWmxvVG1wLVJfQTlIRVJGbjY3Y0g2N0Ixc2w4T3BXdFh2N2FnNFk3UHpwdkpSZlZKTmUyVEwwbGQ2ejBYYXJ3ZjBFVG9kU3lZVkYxZG9CSHB6UGZGbXBzdlJRTTRJQmRDX05PbG1zeFo0c2hZVURjRkMtZE9FQjlsMzRDMQ?oc=5",
-          "date": "Tue, 24 Nov 2026 16:19:24 GMT"
-        },
-        {
-          "title": "Judas Priest confirmed as final headliner for Tuska 2027 – The Devil Wears Prada, Stratovarius and more added - Chaoszine",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOWjkzVE9LLW52MmJ4RV9sZS1xakZLc0ExWnI3b2liLTVCUjdTY3hfU1VibmozWjJxeVljVC1xcW5yNUR0TWdqTzZEZ01MY1U1azROR3gtTjc3Nkw5d24zWTMyVU1wYXY0bFhMRE11azFycjc4OFlWeGpqcjJ6cUROT1ZDWXFWOUpiNEU4MlJjcjlYLUVEcG9WN3U0aERZV01IcVN2ckphRXRndnRURmJ1N1g4dEpvWV93bHJkVS1ISXctekdoVTRXcQ?oc=5",
-          "date": "Fri, 28 Aug 2026 07:00:00 GMT"
-        }
-      ]
+      "error": "HTTP Error 429: Too Many Requests",
+      "google_results": []
     }
   ]
 }
