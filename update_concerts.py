@@ -1,22 +1,9 @@
 import json
-import os
-import urllib.parse
+import re
 import urllib.request
 from datetime import datetime, timezone
 
-API_KEY = os.environ.get("TICKETMASTER_API_KEY")
-
-ARTISTS = [
-    "S3RL",
-    "Icon for Hire",
-    "Lindsey Stirling",
-    "Lily Allen",
-    "Shakira",
-    "Ado",
-    "Stratovarius",
-]
-
-OFFICIAL_SITES = {
+ARTISTS = {
     "S3RL": "https://s3rl.link/",
     "Icon for Hire": "https://iconforhire.com/",
     "Lindsey Stirling": "https://www.lindseystirling.com/",
@@ -26,75 +13,62 @@ OFFICIAL_SITES = {
     "Stratovarius": "https://www.stratovarius.com/",
 }
 
-def get_events(artist):
-    if not API_KEY:
-        raise RuntimeError("TICKETMASTER_API_KEY ontbreekt")
+DUTCH_PLACES = [
+    "netherlands", "nederland", "tilburg", "amsterdam",
+    "rotterdam", "utrecht", "eindhoven", "den haag",
+    "the hague", "groningen", "nijmegen", "013",
+    "ziggo dome", "afas live", "gelredome"
+]
 
-    params = {
-        "apikey": API_KEY,
-        "keyword": artist,
-        "countryCode": "NL",
-        "startDateTime": "20261201T000000Z",
-        "endDateTime": "20271231T235959Z",
-        "size": 100,
-        "sort": "date,asc",
-    }
-
-    url = (
-        "https://app.ticketmaster.com/discovery/v2/events.json?"
-        + urllib.parse.urlencode(params)
-    )
-
+def check_site(name, url):
     request = urllib.request.Request(
-        url, headers={"User-Agent": "ConcertNederland/1.0"}
+        url,
+        headers={"User-Agent": "Mozilla/5.0 ConcertNederland"}
     )
 
-    with urllib.request.urlopen(request, timeout=30) as response:
-        data = json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            html = response.read().decode("utf-8", errors="ignore")
 
-    events = data.get("_embedded", {}).get("events", [])
-    results = []
+        text = re.sub(r"<[^>]+>", " ", html)
+        text = re.sub(r"\s+", " ", text).lower()
 
-    for event in events:
-        venues = event.get("_embedded", {}).get("venues", [])
-        venue = venues[0] if venues else {}
-        city = venue.get("city", {}).get("name", "")
-        date = event.get("dates", {}).get("start", {}).get("localDate", "")
+        places_found = [
+            place for place in DUTCH_PLACES
+            if place in text
+        ]
 
-        results.append({
-            "date": date,
-            "venue": venue.get("name", ""),
-            "city": city,
-            "name": event.get("name", ""),
-            "url": event.get("url", OFFICIAL_SITES[artist]),
-        })
+        if places_found:
+            status = "Mogelijke aankondiging - controle nodig"
+        else:
+            status = "Geen Nederlandse aankondiging gevonden"
 
-    return results
+        return {
+            "name": name,
+            "status": status,
+            "places_found": places_found,
+            "official": url
+        }
+
+    except Exception as error:
+        return {
+            "name": name,
+            "status": "Controle mislukt",
+            "error": str(error),
+            "official": url
+        }
+
+results = []
+
+for artist, url in ARTISTS.items():
+    result = check_site(artist, url)
+    results.append(result)
+    print(artist + ": " + result["status"])
 
 output = {
     "updated": datetime.now(timezone.utc).isoformat(),
-    "artists": [],
+    "artists": results
 }
-
-for artist in ARTISTS:
-    try:
-        events = get_events(artist)
-        output["artists"].append({
-            "name": artist,
-            "found": bool(events),
-            "events": events,
-            "official": OFFICIAL_SITES[artist],
-        })
-        print(f"{artist}: {len(events)} evenement(en)")
-    except Exception as error:
-        print(f"Fout bij {artist}: {error}")
-        output["artists"].append({
-            "name": artist,
-            "found": False,
-            "events": [],
-            "official": OFFICIAL_SITES[artist],
-            "error": str(error),
-        })
 
 with open("concerts.json", "w", encoding="utf-8") as file:
     json.dump(output, file, ensure_ascii=False, indent=2)
