@@ -1,56 +1,158 @@
 {
-  "updated": "2026-12-01T14:57:57.388231+00:00",
+  "updated": "2026-12-01T16:35:56.967537+00:00",
   "artists": [
     {
       "name": "S3RL",
-      "status": "Geen Nederlandse aankondiging gevonden",
-      "places_found": [],
-      "official": "https://s3rl.link/"
+      "status": "Geen Google Nieuws-resultaten gevonden",
+      "official": "https://s3rl.link/",
+      "google_results": []
     },
     {
       "name": "Icon for Hire",
-      "status": "Controle mislukt",
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>",
-      "official": "https://iconforhire.com/"
+      "status": "Mogelijke match - controle nodig",
+      "official": "https://iconforhire.com/",
+      "google_results": [
+        {
+          "title": "ICON FOR HIRE Announce Summer Dates for THE ICON ARMY TOUR - Antihero Magazine",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPbjJSZHpYcUV3V0JPYW85MTZZXzVWMzZjTDJtazByYzQxSnhBQjFYOGlnX3c5VkJpMWJTYmtNVGlmTkE3eGxjLTM1ZWxFeVlEaFlhV01TdTczN2FFQ3RlZS1MbFRhNC1nZHc4am12RFU1d2RHQkRCUXJ1V0N5NXltU1E1VVhhUERuRVpaM1BjVWpUcHNURk9j?oc=5",
+          "date": "Wed, 22 May 2019 07:00:00 GMT"
+        }
+      ]
     },
     {
       "name": "Lindsey Stirling",
-      "status": "Mogelijke aankondiging - controle nodig",
-      "places_found": [
-        "netherlands",
-        "013"
-      ],
-      "official": "https://www.lindseystirling.com/"
+      "status": "Mogelijke match - controle nodig",
+      "official": "https://www.lindseystirling.com/",
+      "google_results": [
+        {
+          "title": "Lindsey Stirling Adds European Dates To ‘Duality’ World Tour - Pollstar News",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOc2QtdHJfWjY4QTR0UjZlTjFoUXlXV0NjY0NYSkpIYnFsaEVXc1oya01WWE9pVl9odHI0TUVXbDNidTBhZElXX2ttSVVsUXV0MzRoREdDeVk3TnVabmUwNjhMMXlMcDRuSEhBdlNZbF9vc1BZTTRnRnZVR0NIS28yMk8ybGVPUFpzNHNGcy1DZmlMcDJhNjdlbldnR0g?oc=5",
+          "date": "Tue, 21 May 2024 07:00:00 GMT"
+        },
+        {
+          "title": "St. Louis holiday concerts include Lindsey Stirling, Brett Eldredge, a Hanukkah show - STLtoday.com",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPR0dVelZIMFZDMlRib2pPZWVjaXpKNGRNbjJlVVlJNGRxWEdwLURwX0MzWkotbGdHcmhuWlMyeURlT0tpTDRaTEhjY1kxNGtmcWNNQVhndHRCZUk4VGtDVHJmUU12UTB4WGVYbVU4cWo2ZzB5eUFJdm8xOENQWE1jdzV2TkJ2WEwwbGdsM1RqNzBaOXljQkxDb0JxRzRFRjBwaGp5UTZoaFM?oc=5",
+          "date": "Wed, 25 Nov 2026 12:00:00 GMT"
+        },
+        {
+          "title": "PHOTOS: Lindsey Stirling dazzles the SPAC crowd - The Daily Gazette",
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOdTNJeWpBRVZxY3RQY1UxMjJ5NGRiMko3R1h3NWJoZFpQeUx3ckI0ZTI4TXplT1duNlBXWTVmZExUblRsYTVrYWpZOEsyYTE1c01xSzNkcnRYVkMyTTZCQnFTdjFTX1ZJOFdWcXptTHNnRnRHbU9fUDBUMDRLUFBnWkN3TlZ4Zk4zUDhlT2N3NnFhUFIwNTBDZUFFTWt3N25MN2kzSWM4dE9vT2EzbGJBU3RxU05QdDE3UTlZcFZVWm5nNTVKTGpLVjJ0akhTdmlYTTFCa2R3?oc=5",
+          "date": "Mon, 13 Jul 2026 07:00:00 GMT"
+        },
+        {
+          "title": "10 Ways to Celebrate the Holidays, Orlando-Style - Visit Orlando",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE80QjMxeUU5U0l3TlFlTGxNWjcxSE9hNE8yVmRLdnF2MHlGRkw3RWtjbk05Vy12VG5CTHlNdmNrN2xvLWs1NUUwWV9oeEdUdFBsY2lOTEU2Wm5ZYlk0X2N1SDI5cDlHdktMNjRZU2dyWQ?oc=5",
+          "date": "Thu, 15 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Lindsey Stirling To Bring The Snow Waltz 2023 Christmas Tour To Europe With Added Dates - talentrecap.com",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVWlzYWtJOC00RHZUb2hHck5RS0xsRzVQUXpUeGdVS1ZZYVIxbjRxS0ZPSU54Zjcwd0NSSlFXZGRkbzR6U0FMNmRCUG9xVXVTMExWdFNnbGVVbDUxYjFxN2FaLXlVYXNSajNGdnJIc2d6M01EX29BVG9xWVVMRXZ6LVhzYU4yUllOM09KYTJNRjBELUN2UkxtQ1dkcTVjZWs5RS1fa182YVpwdG5hMTBNUEZ3?oc=5",
+          "date": "Thu, 07 Sep 2023 07:00:00 GMT"
+        }
+      ]
     },
     {
       "name": "Lily Allen",
-      "status": "Geen Nederlandse aankondiging gevonden",
-      "places_found": [],
-      "official": "https://www.lilyallenmusic.com/"
+      "status": "Mogelijke match - controle nodig",
+      "official": "https://www.lilyallenmusic.com/",
+      "google_results": [
+        {
+          "title": "Lily Allen to Perform ‘West End Girl’ in Its Entirety on 2026 North American Tour - Rolling Stone",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTGtyNWRwWXYxZmdnazZUOXFTMDhWNEN3NUViTkw5T1JoVV9UM1JMLVY3aVlDcVBSZmFrY2hXdkFMUWxkd3RfUDljTE1td3hqUHk1Y2g4NVBXemZYM0prWjR1U2dMSVliV3hQU2MxVk9BS2pEV2FXMGRaZUFWU24ta1R5VzRXbWlpM0RMak1GWGhDNmxoQkJ0UkY5U2VVTEVOVnF5TTRHeVpleW8?oc=5",
+          "date": "Fri, 05 Dec 2025 08:00:00 GMT"
+        },
+        {
+          "title": "Lily Allen Turns Sparse Ticketmaster Seating Map (aka “Blue Dot Fever”) Into Her Halloween Costume - My Modern Met",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBxWFJOS3FqS2liTV9NV1lKdndtNUtYODZ0NWR5Nkk2U0JKbmgzblVvNTVPcXY1X3JfVnBLYjUxZHY1ZHhrTWJZNnN2NlBZcWpFOWU1M1lNWkVUazh3djNpRWVRTll5cVc0Q1loZTRNSjYzRF9vYUpN?oc=5",
+          "date": "Tue, 03 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Kim Gordon Expands 2026 North American Tour - Exclaim!",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Cci1STkliSGdHVEFha0R0YWpuQzdSNUFrLUNwWW5wR0RkRjV0OWFLT25NaTlQTXdDaVRXcjN4djI3dl9CX3g4cjBzN2VJU1M2NUVwbkRNSGIwLUEtZWRVaEJTcG9KTWNiLXViSXhKbFg5VTlaV2phZ0hqS014Q00?oc=5",
+          "date": "Tue, 07 Apr 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Lily Allen extends West End Girl tour with summer 2026 arena shows - retropopmagazine.com",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcjkxZ0pwWXZJZFotU1FzOHc4ZWpFQkdNRjdMT2dBYzBtenV0T250OG0yVzR1Q2dPRDIzemNsOHhtQVV3Y09oLTV3dl9RdkVmYzM4U2J6bk96blFTeFNZVkUwQ1JiV3NQQlVncXNRLVFaMUhuYU5mRkdKT21aN1BobUZOWmJQSzFadXR6UFZ0ZGc1SjAyeDM0VHRkTC0?oc=5",
+          "date": "Thu, 20 Nov 2025 08:00:00 GMT"
+        },
+        {
+          "title": "A$AP Rocky has announced the Don’t Be Dumb World Tour with three dates in the UK: dates, presale, ticket prices and everything you need to know - Time Out Worldwide",
+          "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOHNvUFhpczlrbEM1UTYtdW4zX0NYUDJCQlFWUDVSekJhcmdhdzJSc1pLSGRzSm01M21uUmp1V0F2bzBzNjRPMmlDVkU0akNuNThQbmtPM0hLLWV5QW9pSzNZRGtxS2VuVjBwcFFkWk44OVJvdXdDdzdRV1dObUlud0Z3TU5Vc1h5U2lBa3pSc2Y0Tk9VZDVyRmZLV0luQ01KYlVMbE0wRGJ1Vks5SXBoVVhQS0pzNFFIYXdUdXF6Um95VkVpSG5udXhBTWVzN2hXUXRTc1FrNHdNN0VnamEwbjNBa0VJUXRJd0dQQ2NuQWtFbmdvMDJQSkRyMm10STJmTTI3WmU3R0d2QQ?oc=5",
+          "date": "Tue, 20 Jan 2026 08:00:00 GMT"
+        }
+      ]
     },
     {
       "name": "Shakira",
-      "status": "Mogelijke aankondiging - controle nodig",
-      "places_found": [
-        "netherlands"
-      ],
-      "official": "https://www.shakira.com/"
+      "status": "Mogelijke match - controle nodig",
+      "official": "https://www.shakira.com/",
+      "google_results": [
+        {
+          "title": "How to stream Shakira's Madrid concert, exclusively with Amazon Music - About Amazon",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMnBrdFJyX1pyb0FVZEc0V3pObF83ckxSSjRkeVREYnBoazltblBQQ2tkbDNzLVR6N2NJbFh0OUlIYTlTUk5hVTVJZ21aMWFFaWJXLXpyaEFkWnNoREdhRVR2a1BqaW1YbTZjMkZFcGJjX0E1UDFfX05pQlc3SllDdFJEWlA3LUtTT3dha2dESUhjUlJP?oc=5",
+          "date": "Mon, 28 Sep 2026 07:00:00 GMT"
+        },
+        {
+          "title": "2026 World Cup announces halftime show with BTS, Shakira + Madonna, shop tickets - USA Today",
+          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOb2pQNWR0N3VYQWdBbC1WekRkMm16dE92TGRTdkg2UXo1MHlhWlJOOF9nSkhQWkhSSnVDa1RoTTJzRENCMTNuVDlVSGE0YXdadERmQ3lsVXVlaWUxTE1EU1VTTFZIQlFjcUduXzdidEV0RHAxeDlRU241amd0X1lEOUJiSlR5VGFSUjlzX0k0RFp1cTAxQmFISnhpcXpJY255bUJaaVBfQTRpcHg5NHN4aDlDdUQxcm5MVlQybldPR2tTX1NNUWZ2cy1SN2hUbjlZanQ1NVVaVWhQenNLTzFN?oc=5",
+          "date": "Fri, 15 May 2026 07:00:00 GMT"
+        },
+        {
+          "title": "FIFA World Cup 2026 final half-time show: Full line-up, timings, how to watch - Olympics",
+          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQMUpZU1gwbkQ2VmM4VFZzdEVhQW1WVnA0QnFEeGtnSm5BRFJiSTMtVEVrZkxUeWNua2xaRlQ4bTFUVW1QV0gzZnNkX1RkX1lZWkhXZ1FFUE4wNE40RzBaYVFibFM3N3JlMG4zb3luMkJqV3NPNU0taDI0VlJLMHgtSHRkc1pmaGhZTkwxZUYyZEltTElrYWg4bE85ekczMHJsMEU0eThadzY2VGliaFM4RmVyQXB4eTdnemhsRWE5bTJXYjBpMGJPMXV1dmtyVW52QjZHRnZmbFE?oc=5",
+          "date": "Sun, 19 Jul 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Shakira And Burna Boy Release Official FIFA World Cup 2026 Song Dai Dai - Stereoboard.com",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE96a01yRV83TlVCOE02M0ZOQmdlSnpLTXMwZUlNUHhnZDAwR1hyb21oaTNLQzhOWjNGcEhCWGgta29BTkI2NzZyQXU4RmF2QXB6bE5WeDB3Um9nMzhKdFE?oc=5",
+          "date": "Fri, 15 May 2026 07:00:00 GMT"
+        },
+        {
+          "title": "'An unforgettable show': Fans flock to free Shakira concert on Rio's Copacabana beach - France 24",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbWVEWXkxX1BXcUU1MENYVVNncnNMLXpNNjhyYXo0VHVZQi1tNW1iR0hTNV96dEo4c2JuRjYtdWYtLURBa191dFBRcGpRYWh3VXNSOFMyb09IU0c2dzlOclpuSl96cFBlMHF6cHdhSEU3RnM1eFV0SHRCY2pJV09QWEh5Zl91ZWR6clp4S2ZxdEtLaGc4ZmVDaUs5X0l4SVZ0RVVMQkpmbi0xUF9VdXNN?oc=5",
+          "date": "Sun, 03 May 2026 07:00:00 GMT"
+        }
+      ]
     },
     {
       "name": "Ado",
-      "status": "Controle mislukt",
-      "error": "<urlopen error [Errno -2] Name or service not known>",
-      "official": "https://www.ado-official.com/"
+      "status": "Mogelijke match - controle nodig",
+      "official": "https://www.ado-official.com/",
+      "google_results": [
+        {
+          "title": "Toppers In Concert 2026 - Johan Cruijff ArenA",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONW12dm5LSVlzN1dUcnRabEktdEdEUFY5MmhNbE9wRzZMcGF3dFdoNjY3dmo0Y0FNLXlJSUx5VS1sQk84bkhpdWFLUG9WOFNJYVg3N1lWZEdRNTZMX2dyYTd0TXhKVDlHbjFxMmo0ZHhNX1BlSU40ZWE2RkQ1a0hMVVBR?oc=5",
+          "date": "Sat, 20 Jun 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Season preview ADO Den Haag 2026/27: 'This Feyenoord product would be an asset for many Eredivisie clubs' - Goal.com",
+          "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNRGczSUVReG42eWc1NFRVY21PVjNvUEpCc0ZCZ1dUTnhnRnYzcGNZZ3E1VWRYTGlMdXNZRW5ZV0NGUEVzSmYybVJkVll3ckRTeFNzdGh6VGZZYjBIZzNUMV9fSDhJSVJDVFZrOEVBbTFSWDNjdmtqM3VmeXMxOFlzTXBVNkhSSG1OaURNYnBkRGVmZnc0ZnpwLXc4U3lyNVZsRnp5X3FNNlFEblIxdVZ3c0pZZnVrbldHb2JzNHNpR1B6UjBHV1VwSER1X3Fad3R0dXFUajFjVGhnckc4LS1tQ0pTV0hQdw?oc=5",
+          "date": "Tue, 04 Aug 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Country superstar Luke Combs announces a major concert in Paris in 2026 - Sortir à Paris",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRDdkQ1BqRDdqWDBGS0U4TW1Pbk0tc3BJdjRkenVQdlBoMDJEbkxMc1FpQTY1cWNfaTd3MUZBMDdvMUVIOHNVc191UmNmTXY2bTYxQktGNV9rYjBaMjNveGFvRUVkMUw3SV9RekhBaFZTN1FVUzRhOHZvaTZsOFI2WHEtempRbHBuOUpKQzlpUm5xMVlQWW04UE5YUHc3R3ZIWmczUWJiT0FHRzVhTkozUzRUZnJBcjQyNTZPVGJuY0J1S3ZBb0h6Nw?oc=5",
+          "date": "Thu, 09 Oct 2025 07:00:00 GMT"
+        },
+        {
+          "title": "Coldplay: Music Of The Spheres World Tour - Johan Cruijff ArenA",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQT0ptS0dmV0dmR3hRN2pwRW9vbW4wY1BmVlIxMUEyTGtsZl9lQ0RUZXNmRUpZejBwZnhmblBHVmx0ZDI3LTM2YXVjQzU1V05wR0FFYTZQSnB3STRFODlDdG1JZUlkYURvYWVtbDFXSWg0ZDUwdU9pZmxZQ0JsUVBpVnNfUHNwOUlPenY4SzNRVVZiLVNHZGt5VQ?oc=5",
+          "date": "Sat, 15 Jul 2023 07:00:00 GMT"
+        }
+      ]
     },
     {
       "name": "Stratovarius",
-      "status": "Mogelijke aankondiging - controle nodig",
-      "places_found": [
-        "netherlands",
-        "tilburg",
-        "013"
-      ],
-      "official": "https://www.stratovarius.com/"
+      "status": "Mogelijke match - controle nodig",
+      "official": "https://www.stratovarius.com/",
+      "google_results": [
+        {
+          "title": "Stratovarius Announce 2027 Visions 30th Anniversary European Tour With Fabio Lione's Dawn of Victory - Rockum",
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQTURxd0FuVm95aUZJVEN4cEZXT1p5XzhSZ0pRdmRaWGdkb3k4TlJLaWNCQ2JSX1ZidTljTzBVY09NUHZMcjUwQkhmVENwZS1CLTRLNkg0MFlWZTZiSVpTMkZqMU1zMy1TN3VlZXFibE5jU2hBSmhleFh0Vm9fTXdIcGVOYy1xTzZjMzF3a1ZYa2pPV0FXWVlEMndCUlBuVVVSVzBUN21xYzlPQWZObWVDSFNqMmo1bi15NFphVXVxeG1ndFZMNUdkb3pzcmVPRVFhdVpMSUVn?oc=5",
+          "date": "Wed, 25 Nov 2026 08:15:15 GMT"
+        }
+      ]
     }
   ]
 }
