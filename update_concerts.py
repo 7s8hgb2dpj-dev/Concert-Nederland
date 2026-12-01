@@ -15,32 +15,50 @@ ARTISTS = {
 }
 
 def google_news_search(artist):
-    query = f'"{artist}" (Netherlands OR Nederland OR Amsterdam OR Rotterdam OR Utrecht OR Tilburg) (concert OR tour) after:2025-12-31 before:2028-01-01'
-    url = (
-        "https://news.google.com/rss/search?q="
-        + urllib.parse.quote(query)
-        + "&hl=en-US&gl=US&ceid=US:en"
+    locations = (
+        "Netherlands OR Nederland OR Amsterdam OR Rotterdam "
+        "OR Utrecht OR Tilburg OR Eindhoven OR Groningen "
+        "OR Den Haag OR Maastricht OR Nijmegen"
     )
 
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0"}
-    )
+    queries = [
+        f'"{artist}" ({locations}) (concert OR tour OR live) after:2025-12-31 before:2028-01-01',
+        f'"{artist}" Netherlands 2026 concert OR tour',
+        f'"{artist}" Netherlands 2027 concert OR tour'
+    ]
 
-    with urllib.request.urlopen(request, timeout=25) as response:
-        xml_data = response.read()
-
-    root = ET.fromstring(xml_data)
     results = []
+    seen = set()
 
-    for item in root.findall(".//item")[:5]:
-        results.append({
-            "title": item.findtext("title", ""),
-            "link": item.findtext("link", ""),
-            "date": item.findtext("pubDate", "")
-        })
+    for query in queries:
+        url = (
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(query)
+            + "&hl=nl&gl=NL&ceid=NL:nl"
+        )
 
-    return results
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0"}
+        )
+
+        with urllib.request.urlopen(request, timeout=25) as response:
+            xml_data = response.read()
+
+        root = ET.fromstring(xml_data)
+
+        for item in root.findall(".//item"):
+            link = item.findtext("link", "")
+
+            if link and link not in seen:
+                seen.add(link)
+                results.append({
+                    "title": item.findtext("title", ""),
+                    "link": link,
+                    "date": item.findtext("pubDate", "")
+                })
+
+    return results[:15]
 
 results = []
 
@@ -48,7 +66,7 @@ for artist, official_url in ARTISTS.items():
     try:
         articles = google_news_search(artist)
 
-        status = "Nog niet bevestigd"
+        status = "Mogelijke aankondiging" if articles else "Nog niet bevestigd"
 
         results.append({
             "name": artist,
