@@ -1,3 +1,4 @@
+
 import json
 import urllib.request
 import urllib.parse
@@ -13,6 +14,21 @@ ARTISTS = {
     "Ado": "https://www.ado-official.com/",
     "Stratovarius": "https://www.stratovarius.com/",
 }
+
+# Alleen concerten met een officiële bevestiging
+CONFIRMED_EVENTS = {
+    "Stratovarius": [
+        {
+            "date": "2027-05-14",
+            "venue": "013 Poppodium",
+            "city": "Tilburg",
+            "title": "Stratovarius + Fabio Lione's Dawn of Victory",
+            "url": "https://www.013.nl/programma/163906/stratovarius-fabio-liones-dawn-of-victory",
+            "source": "Officiële website 013"
+        }
+    ]
+}
+
 
 def google_news_search(artist):
     locations = (
@@ -60,28 +76,39 @@ def google_news_search(artist):
 
     return results[:15]
 
+
 results = []
 
 for artist, official_url in ARTISTS.items():
     try:
         articles = google_news_search(artist)
+        confirmed_events = CONFIRMED_EVENTS.get(artist, [])
 
-        status = "Mogelijke aankondiging" if articles else "Nog niet bevestigd"
+        if confirmed_events:
+            status = "Bevestigd"
+        elif articles:
+            status = "Mogelijke aankondiging"
+        else:
+            status = "Nog niet bevestigd"
 
         results.append({
             "name": artist,
             "status": status,
             "official": official_url,
+            "events": confirmed_events,
             "google_results": articles
         })
 
         print(artist + ": " + status)
 
     except Exception as error:
+        confirmed_events = CONFIRMED_EVENTS.get(artist, [])
+
         results.append({
             "name": artist,
-            "status": "Controle niet gelukt",
+            "status": "Bevestigd" if confirmed_events else "Controle niet gelukt",
             "official": official_url,
+            "events": confirmed_events,
             "error": str(error),
             "google_results": []
         })
