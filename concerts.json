@@ -1,22 +1,25 @@
 {
-  "updated": "2026-12-01T17:38:04.281293+00:00",
+  "updated": "2026-12-01T17:42:58.192952+00:00",
   "artists": [
     {
       "name": "S3RL",
       "status": "Nog niet bevestigd",
       "official": "https://s3rl.link/",
+      "events": [],
       "google_results": []
     },
     {
       "name": "Icon for Hire",
       "status": "Nog niet bevestigd",
       "official": "https://iconforhire.com/",
+      "events": [],
       "google_results": []
     },
     {
       "name": "Lindsey Stirling",
       "status": "Mogelijke aankondiging",
       "official": "https://www.lindseystirling.com/",
+      "events": [],
       "google_results": [
         {
           "title": "Pentatonix naar Ziggo Dome - Maxazine",
@@ -24,9 +27,9 @@
           "date": "Mon, 06 Oct 2025 07:00:00 GMT"
         },
         {
-          "title": "TikTok sensatie Artemas geeft concerten in Amsterdam en Antwerpen - Podiuminfo",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbUIyWkptamhwRkJLZDBFdjRIS2l6YlNXdHQ2U0dLR3hKNWtteERWQW13VFpjY0I4Z0FkUDZpTTE3SnJCZUxlVGFpQ2x1dFI2cHVKUnU3S2Q0UF9ybnhXUE9haDl4aGdJNVBXODB5TGhsbHlvX1ZZX0dmcEhJdzV3RGp2WEJjR0I5eHVQdk5CZU5LZnBkX1oxWTBJakoxNjlQdnZGLWF3?oc=5",
-          "date": "Tue, 21 May 2024 07:00:00 GMT"
+          "title": "Violiste Lindsey Stirling exclusief naar 013 - Podiuminfo",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbjQxV2ctWEFDRVllNTM3S2NtOWV5T25wOThVclhBN0l5aDV4RlY2S3dkdjM3ZkU0UnVtbjY2Tk5jZmw4ekt5VHVraEpHdFhGRjFnRTh1R0QzbXhsR1ZWNXdJVkdfTlBRaXhNcTJ5ZmFfWW1lT081NEhURE1pb01vUjNzS3l4UUZyaXc?oc=5",
+          "date": "Tue, 13 Sep 2016 07:00:00 GMT"
         },
         {
           "title": "Lindsey Stirling geeft concert in 013! - Artiesten Nieuws",
@@ -34,9 +37,9 @@
           "date": "Tue, 13 Sep 2016 07:00:00 GMT"
         },
         {
-          "title": "Violiste Lindsey Stirling exclusief naar 013 - Podiuminfo",
-          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbjQxV2ctWEFDRVllNTM3S2NtOWV5T25wOThVclhBN0l5aDV4RlY2S3dkdjM3ZkU0UnVtbjY2Tk5jZmw4ekt5VHVraEpHdFhGRjFnRTh1R0QzbXhsR1ZWNXdJVkdfTlBRaXhNcTJ5ZmFfWW1lT081NEhURE1pb01vUjNzS3l4UUZyaXc?oc=5",
-          "date": "Tue, 13 Sep 2016 07:00:00 GMT"
+          "title": "TikTok sensatie Artemas geeft concerten in Amsterdam en Antwerpen - Podiuminfo",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbUIyWkptamhwRkJLZDBFdjRIS2l6YlNXdHQ2U0dLR3hKNWtteERWQW13VFpjY0I4Z0FkUDZpTTE3SnJCZUxlVGFpQ2x1dFI2cHVKUnU3S2Q0UF9ybnhXUE9haDl4aGdJNVBXODB5TGhsbHlvX1ZZX0dmcEhJdzV3RGp2WEJjR0I5eHVQdk5CZU5LZnBkX1oxWTBJakoxNjlQdnZGLWF3?oc=5",
+          "date": "Tue, 21 May 2024 07:00:00 GMT"
         }
       ]
     },
@@ -44,6 +47,7 @@
       "name": "Lily Allen",
       "status": "Mogelijke aankondiging",
       "official": "https://www.lilyallenmusic.com/",
+      "events": [],
       "google_results": [
         {
           "title": "Madelief Hohé: \"Al zolang de mens kleren draagt, communiceert hij er ook mee\" - VRT",
@@ -101,6 +105,7 @@
       "name": "Shakira",
       "status": "Mogelijke aankondiging",
       "official": "https://www.shakira.com/",
+      "events": [],
       "google_results": [
         {
           "title": "2 miljoen fans bij gratis megaconcert Shakira in Rio de Janeiro - RTL.nl",
@@ -183,6 +188,7 @@
       "name": "Ado",
       "status": "Mogelijke aankondiging",
       "official": "https://www.ado-official.com/",
+      "events": [],
       "google_results": [
         {
           "title": "Otten debuteert met FC Utrecht tegen ADO Den Haag | Luister live vanaf 11.45 uur! - RTV Utrecht",
@@ -263,8 +269,18 @@
     },
     {
       "name": "Stratovarius",
-      "status": "Mogelijke aankondiging",
+      "status": "Bevestigd",
       "official": "https://www.stratovarius.com/",
+      "events": [
+        {
+          "date": "2027-05-14",
+          "venue": "013 Poppodium",
+          "city": "Tilburg",
+          "title": "Stratovarius + Fabio Lione's Dawn of Victory",
+          "url": "https://www.013.nl/programma/163906/stratovarius-fabio-liones-dawn-of-victory",
+          "source": "Officiële website 013"
+        }
+      ],
       "google_results": [
         {
           "title": "KamFest Day 1 - 30 oktober - 013 Poppodium Tilburg",
