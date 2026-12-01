@@ -70,20 +70,13 @@ async function laadConcerten() {
 
     grid.innerHTML = data.artists.map(artist => {
   let statusClass = "unknown";
-let statusText = "Nog niet bevestigd";
-
-if (artist.status === "Bevestigd") {
-  statusClass = "yes";
-  statusText = "JA – bevestigd";
-} else if (artist.status === "Mogelijke aankondiging") {
-  statusClass = "unknown";
-  statusText = "Mogelijke aankondiging – controleren";
-}
   let statusText = "Nog niet bevestigd";
 
   if (artist.status === "Bevestigd") {
     statusClass = "yes";
     statusText = "JA – bevestigd";
+  } else if (artist.status === "Mogelijke aankondiging") {
+    statusText = "Mogelijke aankondiging – controleren";
   }
 
   return `
