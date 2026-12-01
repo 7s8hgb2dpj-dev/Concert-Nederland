@@ -69,20 +69,26 @@ async function laadConcerten() {
       new Date(data.updated).toLocaleString("nl-NL");
 
     grid.innerHTML = data.artists.map(artist => {
-      
+  let statusClass = "unknown";
+  let statusText = "Nog niet bevestigd";
 
-      return `
-        <div class="card">
-          <h2>${artist.name}</h2>
-          <p class="status ${statusClass}">
-            ${statusText}
-          </p>
-          <a href="${artist.official}" target="_blank" rel="noopener">
-            Officiële website
-          </a>
-        </div>
-      `;
-    }).join("");
+  if (artist.status === "Bevestigd") {
+    statusClass = "yes";
+    statusText = "JA – bevestigd";
+  }
+
+  return `
+    <div class="card">
+      <h2>${artist.name}</h2>
+      <p class="status ${statusClass}">
+        ${statusText}
+      </p>
+      <a href="${artist.official}" target="_blank" rel="noopener">
+        Officiële website
+      </a>
+    </div>
+  `;
+}).join("");
 
   } catch (error) {
     grid.innerHTML =
