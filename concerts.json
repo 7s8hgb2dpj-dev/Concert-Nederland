@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T17:19:38.872211+00:00",
+  "updated": "2026-12-02T17:53:53.121464+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -18,8 +18,15 @@
       "events": [],
       "google_results": [],
       "official_results": [],
-      "songkick_results": [],
-      "control": "Niet gelukt: HTTP Error 403: Forbidden"
+      "songkick_results": [
+        {
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/3689176-icon-for-hire",
+          "page_loaded": true,
+          "mentions_artist": true
+        }
+      ],
+      "control": "Niet gelukt: Officiële website: HTTP Error 403: Forbidden"
     },
     {
       "name": "Lindsey Stirling",
@@ -59,19 +66,19 @@
           "date": "Fri, 12 Jun 2026 07:00:00 GMT"
         },
         {
-          "title": "WK-finale en halftime show zondag live te zien bij Pathé Ypenburg - De Posthoorn",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOb1dIa0FyOUltWnc2MVl1bHVtT1ZqcUlUcGozVGFnUjFQSG9oczZUbTdNcGtKWmQ0RjRiZU5xT0lGOUstalpsVm51endNTEtBdXdZOHVzUHdFenBiNTRNSGxaR0duTEFwb1RWZmVFRUlKZzl5ZzRYV1YzY09YclhKRVk3dTFDSi1EbU5rX1BsbzlLMGEwRmEtMTdNZnBfcVJmeG1md1E0MA?oc=5",
-          "date": "Wed, 15 Jul 2026 07:00:00 GMT"
+          "title": "Hier in Den Haag kijk je naar de WK-finale op groot scherm - indebuurt.nl",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUDU3N3dGN0xJWm1MNHJaNmdFbzQ5Q2tubzZfaktjNHZjMUM1eEF0cGx1M0ZBNW1mV3gxNE50YVRGMHE3Qk0yR3BoZUk2UDZ6OHBwMjdvOE9teVh3eEdjZ0ZmWG9TcnIzcm5ES2RILVN1LW5DbFlBc0QxN29IZVkxUlRGOUZiZVJsYW16X0UwZFdJUmNWbmRFZTFQZWNiVDA?oc=5",
+          "date": "Fri, 17 Jul 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Drie openingsceremonies op langste WK voetbal ooit: de bal rolt! - RTL.nl",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMlJtcjBnQS1EektSWlY0MkVPMkI5b05XWjgwLXFZbmN4R0dhMElkd0dzM1ZUNzFsYjhudlR6ZnJjWnl4MVFhMFFWVGxwQVg2cHB1eHY4SDRRNTV4eWxQYzVvc3E3WG9lZG9TdWFoY0tVb2hYdU9weW1SbXFZeHlJbWRZaFZzZFlaaGttdHR6OHJwU3VGNm1kR0djQlBLY0NrYkoxaVRUOEY5bkFqQWc?oc=5",
+          "date": "Thu, 11 Jun 2026 07:00:00 GMT"
         },
         {
           "title": "Man overleden tijdens opbouw concert Shakira in Rio de Janeiro - NU",
           "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRFlFclU2T3JfX0JDeE9vQVRpelZZZWtUOXJ2WkRicHdRUjNvREVyRnRoZkVQWUdEX2pfYmRIbmpwOEdCbDBJUmlWNWVOd3JEaG9OS000dHlZdEtnb0VPcGpSbWFkc2tXUkFBMEpUSVVpamdDSDZsQzRXUm5jblZkTnJqajNtWHhzeXU2S3J1ZDZRR0JZRm1GdmlUazlTanRzcmJWUk50cw?oc=5",
           "date": "Mon, 27 Apr 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Hier in Den Haag kijk je naar de WK-finale op groot scherm - indebuurt.nl",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUDU3N3dGN0xJWm1MNHJaNmdFbzQ5Q2tubzZfaktjNHZjMUM1eEF0cGx1M0ZBNW1mV3gxNE50YVRGMHE3Qk0yR3BoZUk2UDZ6OHBwMjdvOE9teVh3eEdjZ0ZmWG9TcnIzcm5ES2RILVN1LW5DbFlBc0QxN29IZVkxUlRGOUZiZVJsYW16X0UwZFdJUmNWbmRFZTFQZWNiVDA?oc=5",
-          "date": "Fri, 17 Jul 2026 07:00:00 GMT"
         },
         {
           "title": "WK-finale te zien in bioscoop Pathé in Amersfoort - destadamersfoort.nl",
@@ -82,11 +89,6 @@
           "title": "Maite Hontelé vindt liefde voor muziek terug na burn-out: 'De trompetkoffer bleef jaren dicht' - Omroep West",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQmV5ZWlrNnhGeHZnYmN2bnpTREhFSk1BRmplR0dvYjA2SnhGeFJMajNGS0x0OUttNUhWRXRJYzJHOFJ4X1FEQmRFR21ZX3NNOUFjWllPWXJscXFZVHJXRWt3QVVuTkxwY2NacW9ZZjYwRnFULTYwTmlsLXpTWmJidmZWY240SDZnRHlQa0hLdG1DUXBBODB3UjFTQk1kdEo4UjZ0Y3hodktReUR1cHVTbTdVVk1OQVNLMzhMbHNnT0FKbDRINURpZ2tmRGs0dw?oc=5",
           "date": "Mon, 29 Jun 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Drie openingsceremonies op langste WK voetbal ooit: de bal rolt! - RTL.nl",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMlJtcjBnQS1EektSWlY0MkVPMkI5b05XWjgwLXFZbmN4R0dhMElkd0dzM1ZUNzFsYjhudlR6ZnJjWnl4MVFhMFFWVGxwQVg2cHB1eHY4SDRRNTV4eWxQYzVvc3E3WG9lZG9TdWFoY0tVb2hYdU9weW1SbXFZeHlJbWRZaFZzZFlaaGttdHR6OHJwU3VGNm1kR0djQlBLY0NrYkoxaVRUOEY5bkFqQWc?oc=5",
-          "date": "Thu, 11 Jun 2026 07:00:00 GMT"
         },
         {
           "title": "Sky Radio: Son Mieux zingt hits van Adele en Shakira in ‘Zing het woord dat je hoort’ - KIJK",
