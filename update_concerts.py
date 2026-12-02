@@ -80,7 +80,7 @@ def official_event_search(artist):
     parser.feed(html)
 
     return parser.links[:10]
-    def songkick_search(artist):
+def songkick_search(artist):
     page_url = SONGKICK_PAGES.get(artist)
 
     if not page_url:
