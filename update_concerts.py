@@ -14,12 +14,13 @@ ARTISTS = {
     "Stratovarius": "https://www.stratovarius.com/",
 }
 OFFICIAL_EVENT_PAGES = {
-SONGKICK_PAGES = {
-    "Icon for Hire": "https://www.songkick.com/artists/3689176-icon-for-hire",
-}
     "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
     "Icon for Hire": "https://iconforhire.net/",
 }
+
+SONGKICK_PAGES = {
+    "Icon for Hire": "https://www.songkick.com/artists/3689176-icon-for-hire",
+
 CONFIRMED_EVENTS = {
     "Stratovarius": [
         {
