@@ -13,7 +13,9 @@ ARTISTS = {
     "Ado": "https://www.universal-music.co.jp/ado/",
     "Stratovarius": "https://www.stratovarius.com/",
 }
-
+OFFICIAL_EVENT_PAGES = {
+    "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
+}
 CONFIRMED_EVENTS = {
     "Stratovarius": [
         {
