@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T07:42:57.241599+00:00",
+  "updated": "2026-12-02T07:46:41.494662+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -23,7 +23,7 @@
       "official": "https://www.lindseystirling.com/",
       "events": [],
       "google_results": [],
-      "control": "Gelukt"
+      "control": "Niet gelukt: HTTP Error 429: Too Many Requests"
     },
     {
       "name": "Lily Allen",
