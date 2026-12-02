@@ -123,6 +123,7 @@ for artist, official_url in ARTISTS.items():
 
     try:
         articles = google_news_search(artist)
+        official_results = official_event_search(artist)
         control_status = "Gelukt"
     except Exception as error:
         articles = []
