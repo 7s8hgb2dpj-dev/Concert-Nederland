@@ -29,7 +29,53 @@ CONFIRMED_EVENTS = {
     ]
 }
 
+def official_event_search(artist):
+    page_url = OFFICIAL_EVENT_PAGES.get(artist)
 
+    if not page_url:
+        return []
+
+    from html.parser import HTMLParser
+
+    class LinkParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.links = []
+            self.href = None
+            self.text = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "a":
+                self.href = dict(attrs).get("href")
+                self.text = []
+
+        def handle_data(self, data):
+            if self.href:
+                self.text.append(data)
+
+        def handle_endtag(self, tag):
+            if tag == "a" and self.href:
+                title = " ".join(self.text).strip()
+                if "LIVE" in title.upper() or "EVENT" in title.upper():
+                    self.links.append({
+                        "title": title,
+                        "url": urllib.parse.urljoin(page_url, self.href)
+                    })
+                self.href = None
+                self.text = []
+
+    request = urllib.request.Request(
+        page_url,
+        headers={"User-Agent": "Mozilla/5.0"}
+    )
+
+    with urllib.request.urlopen(request, timeout=20) as response:
+        html = response.read().decode("utf-8", errors="replace")
+
+    parser = LinkParser()
+    parser.feed(html)
+
+    return parser.links[:10]
 def google_news_search(artist):
     locations = (
         "Netherlands OR Nederland OR Amsterdam OR Rotterdam "
