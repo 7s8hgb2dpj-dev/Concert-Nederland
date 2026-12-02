@@ -14,6 +14,9 @@ ARTISTS = {
     "Stratovarius": "https://www.stratovarius.com/",
 }
 OFFICIAL_EVENT_PAGES = {
+SONGKICK_PAGES = {
+    "Icon for Hire": "https://www.songkick.com/artists/3689176-icon-for-hire",
+}
     "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
     "Icon for Hire": "https://iconforhire.net/",
 }
@@ -77,6 +80,26 @@ def official_event_search(artist):
     parser.feed(html)
 
     return parser.links[:10]
+    def songkick_search(artist):
+    page_url = SONGKICK_PAGES.get(artist)
+
+    if not page_url:
+        return []
+
+    request = urllib.request.Request(
+        page_url,
+        headers={"User-Agent": "Mozilla/5.0"}
+    )
+
+    with urllib.request.urlopen(request, timeout=20) as response:
+        html = response.read().decode("utf-8", errors="replace")
+
+    return [{
+        "source": "Songkick",
+        "url": page_url,
+        "page_loaded": True,
+        "mentions_artist": artist.lower() in html.lower()
+    }]
 def google_news_search(artist):
     locations = (
         "Netherlands OR Nederland OR Amsterdam OR Rotterdam "
@@ -121,10 +144,11 @@ results = []
 
 for artist, official_url in ARTISTS.items():
     confirmed_events = CONFIRMED_EVENTS.get(artist, [])
-
+songkick_results = []
     try:
         articles = google_news_search(artist)
         official_results = official_event_search(artist)
+        songkick_results = songkick_search(artist)
         control_status = "Gelukt"
     except Exception as error:
         articles = []
@@ -142,6 +166,7 @@ for artist, official_url in ARTISTS.items():
         "events": confirmed_events,
         "google_results": articles,
         "official_results": official_results,
+        "songkick_results": songkick_results,
         "control": control_status
     })
 
