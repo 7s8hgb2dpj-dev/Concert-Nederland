@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T07:53:14.012207+00:00",
+  "updated": "2026-12-02T07:58:13.101006+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -17,7 +17,7 @@
       "events": [],
       "google_results": [],
       "official_results": [],
-      "control": "Gelukt"
+      "control": "Niet gelukt: HTTP Error 403: Forbidden"
     },
     {
       "name": "Lindsey Stirling",
@@ -110,14 +110,14 @@
           "date": "Sat, 28 Nov 2026 13:30:00 GMT"
         },
         {
-          "title": "Ajax vs ADO Den Haag live kijken: tv-kanaal, livestream en aftrap Eredivisie - Voetbalzone",
-          "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOMS1pRVBFWEowSU1KTVl2VDhOMHhjSldpaEZWZTRUeDMxNlM1ZFMxbHpZWlV1b0RWWUtMN3F0SzlLYkpCNmktM052RDFmX0VWenVfRnNka2dkOWtiWlVyOVBtQmNuMEJqWm5tb0duMy05eWxUaENIMGpPX1Z3RWFQN2FVd25YOWRHMzlrU1RxVzVId2lvaEhmMjBYaUVnc3ZPa0ZVRG1WZ0VXb1NRNmY5YTJhQUNva3g0S2lTVl9Oa1FVRFVmZm1pblJ2cnpHckhpLUNIeXNwMkd0UHp0MUFvU1BkZ1E5MHQ4aUJXSnlteE5KUjJVbms4U3JUYTg4S0VvbldfakRn?oc=5",
-          "date": "Sun, 22 Nov 2026 08:00:00 GMT"
-        },
-        {
           "title": "Eredivisie: ADO Den Haag - Excelsior nu kijken of gemist? - TVgids.nl",
           "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1xT0pLMVplVTFJWHRSb2lfVHRsWHRCV1JUNENLMDUtdGZzVTJqbzBUZ3Ribzd3XzVSQzRkMVVLWkdlRFA5QXVxUXVMRE5ISnE1czFpTTBva2x3dHoxcGdIaWZzaHNWdmh5aWtkb1Z3?oc=5",
           "date": "Sat, 28 Nov 2026 23:30:22 GMT"
+        },
+        {
+          "title": "Ajax vs ADO Den Haag live kijken: tv-kanaal, livestream en aftrap Eredivisie - Voetbalzone",
+          "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOMS1pRVBFWEowSU1KTVl2VDhOMHhjSldpaEZWZTRUeDMxNlM1ZFMxbHpZWlV1b0RWWUtMN3F0SzlLYkpCNmktM052RDFmX0VWenVfRnNka2dkOWtiWlVyOVBtQmNuMEJqWm5tb0duMy05eWxUaENIMGpPX1Z3RWFQN2FVd25YOWRHMzlrU1RxVzVId2lvaEhmMjBYaUVnc3ZPa0ZVRG1WZ0VXb1NRNmY5YTJhQUNva3g0S2lTVl9Oa1FVRFVmZm1pblJ2cnpHckhpLUNIeXNwMkd0UHp0MUFvU1BkZ1E5MHQ4aUJXSnlteE5KUjJVbms4U3JUYTg4S0VvbldfakRn?oc=5",
+          "date": "Sun, 22 Nov 2026 08:00:00 GMT"
         },
         {
           "title": "Praat mee op VP: ADO Den Haag en FC Utrecht trappen heerlijke voetbalzondag af - VoetbalPrimeur",
