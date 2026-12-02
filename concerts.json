@@ -1,51 +1,33 @@
 {
-  "updated": "2026-12-01T17:44:09.591462+00:00",
+  "updated": "2026-12-02T07:27:02.891399+00:00",
   "artists": [
     {
       "name": "S3RL",
       "status": "Nog niet bevestigd",
       "official": "https://s3rl.link/",
       "events": [],
-      "google_results": []
+      "google_results": [],
+      "control": "Gelukt"
     },
     {
       "name": "Icon for Hire",
       "status": "Nog niet bevestigd",
-      "official": "https://iconforhire.com/",
+      "official": "https://iconforhire.net/",
       "events": [],
-      "google_results": []
+      "google_results": [],
+      "control": "Gelukt"
     },
     {
       "name": "Lindsey Stirling",
-      "status": "Mogelijke aankondiging",
+      "status": "Nog niet bevestigd",
       "official": "https://www.lindseystirling.com/",
       "events": [],
-      "google_results": [
-        {
-          "title": "Pentatonix naar Ziggo Dome - Maxazine",
-          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBSUDVLMXBDWi1rcjA2c1Nlb3lWRU5MdUZiQTZPR3ZkRVEwYjlwUlIwcy16UVlKVDRnRFNBLV9oMGt6ay1oN1lkaEJ1V0tJSFg0WEZzMnpadVJzYjM1ZnVjV0NDZkxuaHFBR1VYbTJvQQ?oc=5",
-          "date": "Mon, 06 Oct 2025 07:00:00 GMT"
-        },
-        {
-          "title": "Violiste Lindsey Stirling exclusief naar 013 - Podiuminfo",
-          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQbjQxV2ctWEFDRVllNTM3S2NtOWV5T25wOThVclhBN0l5aDV4RlY2S3dkdjM3ZkU0UnVtbjY2Tk5jZmw4ekt5VHVraEpHdFhGRjFnRTh1R0QzbXhsR1ZWNXdJVkdfTlBRaXhNcTJ5ZmFfWW1lT081NEhURE1pb01vUjNzS3l4UUZyaXc?oc=5",
-          "date": "Tue, 13 Sep 2016 07:00:00 GMT"
-        },
-        {
-          "title": "Lindsey Stirling geeft concert in 013! - Artiesten Nieuws",
-          "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBwanVrc0pLdkk1QVd3ak5YUWt0RzhObVpyYjM0OGZGZ2FWbzZFR1E4N0Jtdmc3YWU5S2swWlJ2ZGM3OXhNekRRdXpuVzIwZnZhdVJmQUZhRktRTjNWem8wRWtGQ3JUTDhLZTEydmtUcXNiYTA?oc=5",
-          "date": "Tue, 13 Sep 2016 07:00:00 GMT"
-        },
-        {
-          "title": "TikTok sensatie Artemas geeft concerten in Amsterdam en Antwerpen - Podiuminfo",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbUIyWkptamhwRkJLZDBFdjRIS2l6YlNXdHQ2U0dLR3hKNWtteERWQW13VFpjY0I4Z0FkUDZpTTE3SnJCZUxlVGFpQ2x1dFI2cHVKUnU3S2Q0UF9ybnhXUE9haDl4aGdJNVBXODB5TGhsbHlvX1ZZX0dmcEhJdzV3RGp2WEJjR0I5eHVQdk5CZU5LZnBkX1oxWTBJakoxNjlQdnZGLWF3?oc=5",
-          "date": "Tue, 21 May 2024 07:00:00 GMT"
-        }
-      ]
+      "google_results": [],
+      "control": "Gelukt"
     },
     {
       "name": "Lily Allen",
-      "status": "Mogelijke aankondiging",
+      "status": "Nog niet bevestigd",
       "official": "https://www.lilyallenmusic.com/",
       "events": [],
       "google_results": [
@@ -53,57 +35,13 @@
           "title": "Madelief Hohé: \"Al zolang de mens kleren draagt, communiceert hij er ook mee\" - VRT",
           "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQYVB4T1ZjVERPYkl1c2hTYXRHeWJQYmlpLXcwbXI3V0J4djN1b2RrSlNFRXV2Z3hDbTVIQmp3NGpmZF9GczJUbXFGUlVtTTRWRjJuQmVZMEdjTl9GeWhtWmIzeEpsbVB1UjBEcVR3VFBvMzNaLUM1MktQaEVrQWJpUFFvN3ZQZEE3UEVNblNhbWZQek9JMzRLbDZMUGNzM1dNZmdFNEpCY0pSWlppejRiWkdWMzVXbDI0NFBuSWIza0RvNExWWFQ5aFJraVE2cEpNWTJTdDU5blM5WjlTMVE?oc=5",
           "date": "Thu, 12 Mar 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Nieuwe kanshebbers Lowlands en Pukkelpop 2026: Lily Allen en meer naar Øyafestivalen - Festileaks.com",
-          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQ3ptMTIza2VkRkg5Mks3amtvQVlQanQ2ZUtka0lvZGYxN0t6aFdqNFpTQjRoa1lZMTBQZThESTBRQzRHQXREdDBuem1NWndRSUhDZjcwU0NOMnZGb01GSTVoajJlVG5iMWRxZ0JNcnBua205R1NHa3hkcEl5Um80T09VQkNabng4Qm9UU2QtLTZ4YV9VMGIwNWdEZXFTVnZ2Z2JDbjVnNms3RWVfMjVzTkQwLTlCZw?oc=5",
-          "date": "Fri, 30 Jan 2026 08:00:00 GMT"
-        },
-        {
-          "title": "Eerste namen voor Lollapalooza Berlin 2026 met o.a. Pitbull, Lewis Capaldi, Lily Allen en Lorde - Festivalinfo",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNmk5Wmt6Sjh1V3RDVWpBSUxFN3NUV05kOU5ubEMzeVo5dGtucnZvRUdEOWpfODVWM21ZU1F5NDl1RzNoV2RKRWtIRGd5WDNzVlNzTDBtTGVVTDhGTWh5bm1Jb2VyazFWaThHeTJ0RDJhYnBud045a2ZQN3pDR1hFaWdKVktJNG9BN1MxYlpZNlctNjJTSTVlYjJEVUtucTJWQW5ySVVLOXJKSC0wSnZxb1ZNUkl5Ym1JMnBxMW9kYkVqVzVGdnNMQXdKRm8?oc=5",
-          "date": "Thu, 11 Dec 2025 08:00:00 GMT"
-        },
-        {
-          "title": "Lily Allen kondigt eerste tour in zeven jaar aan - RTL.nl",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQV1lsNS1wOVdBcy00cmUxcnotbWNTclI5dVVnOEFBdDdsZ3ZLckhsajZGZWdnVk03R3o2eTZrMXUyOXlZd0JvV1ZHSjVnVkFIR09JZDVDUWc0dFUtTTQ4TkNXeTQ1ZTlPM2xWaExwTWtGcFIzQ1pCQ3c0cGZZekt2Z0s2Tmh1MGl1Y1JVRldQM0s1RXQ3UThzUjhmSDJrQklXcjhWVA?oc=5",
-          "date": "Thu, 30 Oct 2025 07:00:00 GMT"
-        },
-        {
-          "title": "Lilly Allen raffelt de boel af en zingen kan ze ook al niet - Het Parool",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQaG9kNFpWMmdURUJDaXN4YkZseDRCNExTMmJzWUM2MDdlZmR3SEt4Ri1ZOW90aGJ6amN2Q2hCUDdKTHJBREF2dVYwMUpZWFozeG5Nb2pUMlk2QkRxaFRraF9UNENTWUtIc0pZSmgxcE9nRlAwTzdYU3liMUFYMm1ycjM2anNVRnlIVnQ0cV9RR1NnbExLV0dEc1RLTDh3S25Kc0JEWnFR?oc=5",
-          "date": "Mon, 26 Oct 2009 07:00:00 GMT"
-        },
-        {
-          "title": "Teddy Swims - Podiuminfo",
-          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9CSVBUYk1maHNkWG51Mm8ybmNGTnJvRzFhNDladG5RQk1CS0QyaGdkMmNNc3AtQ21yUVdYTFVIMnZkUE9RWkZEWjdiRXBUNTZaQWJDSXpqSmRFMDJVVXFKU1Bn?oc=5",
-          "date": "Thu, 27 Feb 2020 22:22:13 GMT"
-        },
-        {
-          "title": "Olivia Rodrigo zet zich met nieuwe wereldtour in voor vrouwenrechten: \"Dit gaat me aan het hart\" - Cosmopolitan",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPb3lnQWRmblJxbUZjOU1rVkd1R01KN2FIeUJDUnJXSXI0dzJrQUwyb0hSQnlES1lzQkZ4NnF3c2h0cDE3MGtGekNUOERwM29LRC1tNkMwemtzRFg1OERYNUNVbEJhLVR6RHdfeno3bmR3UzcySGZhRG1PRUZtcXF1czZmdjRsVkRuMXNMa3J3YV85RHFCOU5jb1pjUWVjZw?oc=5",
-          "date": "Wed, 28 Feb 2024 08:00:00 GMT"
-        },
-        {
-          "title": "Pitbull in 2026 langs GelreDome en Werchter Boutique met 'I'm Back' tour - Festivalinfo",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTUtkZE1JcmdTMWk1a2hBcFZDdUg5ZXpRM3hndHhkQTBXS1ptQTBWOVJENWk4bE1yLW5pS0NoZ3ZTbEI2cTNlXzRydTBReC01TDJRcUlIQTBGT0w2dG8td3hVZVV0eXNFbFRDOWRqYnBxM1pKRFQ4WEZ6TmZSWU5aSDBUUGZSdnRRdGRXcTU4Yko5RXBKVGZXU0dzdW83bUxpU05XT1FEc0lGUElXeFE?oc=5",
-          "date": "Mon, 20 Oct 2025 07:00:00 GMT"
-        },
-        {
-          "title": "Noorse zangeres Dagny brengt folkpop naar Amsterdam - Podiuminfo",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTVFzTjVMMUF6dFdaWHhmNjJ2Y18tSkFzRm9VdUlRa1h3LTV1VHNScGxKdnBTUmlFWDloRkNlemtPYUszV0pReXFsSXotTUk3Y0FrLWd5X191RjBqa3RMamplZXVSTnEyTWZ0ZWZjUUdMY012RTJFSko0emZlbmVlV00wdExZTU0zNUZ1SGlDUzNON0U?oc=5",
-          "date": "Thu, 30 Jun 2016 07:00:00 GMT"
-        },
-        {
-          "title": "Kin'gongolo Kiniata - Festivalinfo",
-          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1GNm9IWkZhYVp5blpFYlFUdFExQVhKWjc0U2o1U2dVMldicVdXb1FDaWhLdWRqeUhwOTNlVmJsTVc0eTBMUXM3V092aHVYaHI5dGVUcEtzUkZLTkZSWk42Y0xBS1ZNUWJCV182VUNB?oc=5",
-          "date": "Wed, 06 Mar 2024 11:14:53 GMT"
         }
-      ]
+      ],
+      "control": "Gelukt"
     },
     {
       "name": "Shakira",
-      "status": "Mogelijke aankondiging",
+      "status": "Nog niet bevestigd",
       "official": "https://www.shakira.com/",
       "events": [],
       "google_results": [
@@ -113,24 +51,19 @@
           "date": "Fri, 12 Jun 2026 07:00:00 GMT"
         },
         {
-          "title": "2 miljoen fans bij gratis megaconcert Shakira in Rio de Janeiro - RTL.nl",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWklBNnFIVlk5eG1tVE85MmdZMHZLem9MWVdjQTR2dEZHZ1ZTT0lsZzFfMkFpRzEyX0lKSXVwQVNyNUJVcEppejFybl83aDJvLVp3eWMxblJHZkNvTHR6WmItMjNSendDVG5hZWI2YWlHVXJ2YmpPdWV1T0dXajJqRENMVUZVdjJXMUF3OXNxV2NEd3NodUthdUZFV3diTXVIdXBn?oc=5",
-          "date": "Sun, 03 May 2026 07:00:00 GMT"
-        },
-        {
           "title": "WK-finale en halftime show zondag live te zien bij Pathé Ypenburg - De Posthoorn",
           "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOb1dIa0FyOUltWnc2MVl1bHVtT1ZqcUlUcGozVGFnUjFQSG9oczZUbTdNcGtKWmQ0RjRiZU5xT0lGOUstalpsVm51endNTEtBdXdZOHVzUHdFenBiNTRNSGxaR0duTEFwb1RWZmVFRUlKZzl5ZzRYV1YzY09YclhKRVk3dTFDSi1EbU5rX1BsbzlLMGEwRmEtMTdNZnBfcVJmeG1md1E0MA?oc=5",
           "date": "Wed, 15 Jul 2026 07:00:00 GMT"
         },
         {
-          "title": "Shakira treedt op tijdens openingsceremonie van WK voetbal in Mexico - Nieuwsblad",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNa0FhSDNVa2Z4SHI4VU1VbXluaERqbFJoOGJLRmY3cE1maXRYUWZhQUVlbldQV2x4QzdGVnNLaFlMclpsd2hxc1JCQlg4VXlCR0JOSjEwWFBCbEdYTWZ0YTJLelo5NE1fRk5pNjZXUWVYNURUVXhiejRXc0pZa1ZGc1NDSzZVRl9MeFpfSGZGdWRadmE1THpWbzhzUjhfSkh1X0RrcEV0cWhyRnI3R05qb2xWNWJPT0hyOXV3RA?oc=5",
-          "date": "Fri, 05 Jun 2026 07:00:00 GMT"
-        },
-        {
           "title": "Drie openingsceremonies op langste WK voetbal ooit: de bal rolt! - RTL.nl",
           "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMlJtcjBnQS1EektSWlY0MkVPMkI5b05XWjgwLXFZbmN4R0dhMElkd0dzM1ZUNzFsYjhudlR6ZnJjWnl4MVFhMFFWVGxwQVg2cHB1eHY4SDRRNTV4eWxQYzVvc3E3WG9lZG9TdWFoY0tVb2hYdU9weW1SbXFZeHlJbWRZaFZzZFlaaGttdHR6OHJwU3VGNm1kR0djQlBLY0NrYkoxaVRUOEY5bkFqQWc?oc=5",
           "date": "Thu, 11 Jun 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Man overleden tijdens opbouw concert Shakira in Rio de Janeiro - NU",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRFlFclU2T3JfX0JDeE9vQVRpelZZZWtUOXJ2WkRicHdRUjNvREVyRnRoZkVQWUdEX2pfYmRIbmpwOEdCbDBJUmlWNWVOd3JEaG9OS000dHlZdEtnb0VPcGpSbWFkc2tXUkFBMEpUSVVpamdDSDZsQzRXUm5jblZkTnJqajNtWHhzeXU2S3J1ZDZRR0JZRm1GdmlUazlTanRzcmJWUk50cw?oc=5",
+          "date": "Mon, 27 Apr 2026 07:00:00 GMT"
         },
         {
           "title": "Hier in Den Haag kijk je naar de WK-finale op groot scherm - indebuurt.nl",
@@ -146,48 +79,14 @@
           "title": "Maite Hontelé vindt liefde voor muziek terug na burn-out: 'De trompetkoffer bleef jaren dicht' - Omroep West",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQmV5ZWlrNnhGeHZnYmN2bnpTREhFSk1BRmplR0dvYjA2SnhGeFJMajNGS0x0OUttNUhWRXRJYzJHOFJ4X1FEQmRFR21ZX3NNOUFjWllPWXJscXFZVHJXRWt3QVVuTkxwY2NacW9ZZjYwRnFULTYwTmlsLXpTWmJidmZWY240SDZnRHlQa0hLdG1DUXBBODB3UjFTQk1kdEo4UjZ0Y3hodktReUR1cHVTbTdVVk1OQVNLMzhMbHNnT0FKbDRINURpZ2tmRGs0dw?oc=5",
           "date": "Mon, 29 Jun 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Sky Radio: Son Mieux zingt hits van Adele en Shakira in ‘Zing het woord dat je hoort’ - KIJK",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBRNTFweVFJRFhUbUhxb25mQm83aV85bEFFNjhXNmFxeDc0U0pBaFU2MjlhWndQRFhVSXZ2OXdvZzFWc0YxRWRfd1IzSzlqSlNzX1R4M0dBWS1vOGJDUEFkaFhhS1I2dw?oc=5",
-          "date": "Fri, 24 Apr 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Shakira verkoopt meer dan half miljoen tickets voor shows in Madrid - AD.nl",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTnRwT2M4c2t1Z2xfTFdMNnBKdWdHR0dSVDR5eXBuYm1MM1lnYXFPOVBrRFFZWlYwMGpaYVdIVVBDZWpaQm55RmQySjBFUDVEdzRCd1ctS3NwczJ5cHZRWHBZY2ZQMFppajJnWFVMaUdXdWxsWmd4OUVQUWlzQXZFOC1lNGlRb1dsTl9PZXlQRmdXV3dTS2hVQ0Q0aXhnZTE4Wmc?oc=5",
-          "date": "Sat, 28 Mar 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Mikky Kiemeney (vrouw Frenkie de Jong) geniet van historisch concert van zangeres Shakira - Sportnieuws.nl",
-          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPNUJyZEp1anUzS3lfUmZvSkRfaVUzTWNOTVZNXy1sbVFTcXJYSExidzRJcjhLeFZBV2NjLVdFNEdwaU9QRHVtdG5fUVV0b0c5TGI4SWZvR3czeFNpNEVqMVFrX1ZFNjVwQlBmeHJ0ZXF1VVQ4RjltczdfTW9sQzFpOU1SWmVvYmxwV3RPR1c4Z3BpWlZHTEVJYUdabTQwRlB6NUFXQ242b0daNkp2WXdISnAzUkdLZGJTb1h5REJFV2hiVVAxSGxuT0l3Rk5rVHBxcTBZMHRxai1pNlZrWUpGVDVR?oc=5",
-          "date": "Mon, 12 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Shakira kiest voor één Europese locatie: elf shows in speciaal Shakira Stadium - De Telegraaf",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOUGFJNjhiN0tHY1FfeXRVYUl2djdYVXpFdElqSVNhUmU5cVBxcVNqUkJNRlI5VWNHTms2YXo2Um53enFiNHRTTVZreEtxclFzZkFoMUtRalFYXzRjcFhuVlZHNFN2OEgwVUpadHpod2MwN2JfZ09KRXdpYTk5UnFRRkROWXIxRm14UmlRelBvNkNWZlc4MkdPNktTUmNJTDJrY3VtTHQwZDBTUE5pWlAtRkNRdmRibTd3b0VXMUFKdHVRR2ZIOGQ0eDV0cw?oc=5",
-          "date": "Mon, 30 Mar 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Shakira verkoopt meer dan half miljoen tickets voor Madrid-shows - RTL.nl",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX2xoem5uNXYxenl0eS1mcTl4Z0xfa0F6MXVQTFduQWk1a3FfYVZWQWNkUDBmemtYdU8ybENKbHJ0cHZybFU1eWxCc0JnTlF6SE9nRlZvNTRKWVNIWDZfU2J1Wmp0emV3VUpFOVR6UXAxdERKa2wtU0I2VW5ZWGpwck9ZajBXbW9ZNmU1ZVJoVjFDa1RYSkE1TGt2aUhGMkZaOGp1SXZObC1FR0hpR3c?oc=5",
-          "date": "Sat, 28 Mar 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Concert van Shakira in Madrid zaterdag gratis te volgen via livestream - HLN",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZ0NkQ0hiamhVd2VoTWpnbk9YQlFXTWxOemJrWHJBYmdiZUcwWHdCVGNwSlVvNEVLVGhWSmZnTkcxSUFsT0Nzb1ZjakJxeGZqa0tyV2V6ZVB3SUZBVW5Ib0E2S1RkZFZEWFYydEQwRDNjV1pnTjhnU3BXeTNUOHhhVlBaWW1nVTRRdnFZM19vUkd1OFJaVUJLUXRGTlh1MFBDQS0wUDdfN2F0QQ?oc=5",
-          "date": "Mon, 28 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Shakira geeft gratis concert op Copacabana - Nieuwsblad",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSVJoZ2c3TTdpUm9YZ0ZwZk5XWkhHZGp6eFF0bkVQSVNUQXFoX1BFbEFER1VkS2E5MHhBdnR3WXlrUE9OVENHdm9oS3JvTnJVSHhBS2NxcUZRaXhKM3BmUlJjMmN0TU9jWDJaYkhtRlRUUEFFVkdNb1RpcWJEMDNwWkd2MjFTS0djUnJWWEctVEpBaGI2aFpNQ0RscExSSEpGdEVaYmRYdEtRR2c?oc=5",
-          "date": "Wed, 11 Feb 2026 08:00:00 GMT"
         }
-      ]
+      ],
+      "control": "Gelukt"
     },
     {
       "name": "Ado",
-      "status": "Mogelijke aankondiging",
-      "official": "https://www.ado-official.com/",
+      "status": "Nog niet bevestigd",
+      "official": "https://www.universal-music.co.jp/ado/",
       "events": [],
       "google_results": [
         {
@@ -196,8 +95,8 @@
           "date": "Sun, 29 Nov 2026 07:02:41 GMT"
         },
         {
-          "title": "LIVE eredivisie | FC Utrecht speelt bij ADO Den Haag eerste duel sinds ontslag Anthony Correia - Tubantia",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTVVmSFB6amlsbTBXUTJTZV93WWI5Tm02MVNOWXBtMXZMeDRFSkRuWDBnd1U4QzRxZDVtYW9NQVdjNnVmWUlBR1BUN0hsaU42RkEyYjZtXzdEYWxaRXVlRV84SnBWMU5rVUYxbE9zNlc3QU1RekN2Mmg5a1JBa1E4cU81c3ZVQ2w1QTdjWG5MUUpFSjhJY2x0UllDekxvUmlvYzNLc0toU1Rzc21wVzY0ZGxldkE1LV9FVkRrbTJfZDRyWHB4RERaeWhzUUM4MHM?oc=5",
+          "title": "LIVE eredivisie | FC Utrecht speelt bij ADO Den Haag eerste duel sinds ontslag Anthony Correia - BN DeStem",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNaFFldS11eFp3VFU0SDhKdW1FbnlNSzBsV0ZVTlhhbWRoem1GTVhwck5yVkJNZ3U0VnNiQjBuQ25kV0F1MFFwREk0UjkwdWgxNkJ1Y3VRYXNKcC1VdzZtUHI2dzcwU2N3Uk5QYXgwaXMwc1o0MmtNeHduNFNBc3F3aXJ4X3BlaW5qNjdwbE1OTl93UDBiMmxCX05xZ3BxOEdBU0FrTkdaODBKNEJNQi1JSEhMUmg3LW9JYmNoNDJtdW9UTThwNmJ0RlkzQjFhUFk?oc=5",
           "date": "Sun, 29 Nov 2026 05:00:15 GMT"
         },
         {
@@ -211,61 +110,37 @@
           "date": "Sat, 28 Nov 2026 23:30:22 GMT"
         },
         {
+          "title": "Ajax vs ADO Den Haag live kijken: tv-kanaal, livestream en aftrap Eredivisie - Voetbalzone",
+          "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOMS1pRVBFWEowSU1KTVl2VDhOMHhjSldpaEZWZTRUeDMxNlM1ZFMxbHpZWlV1b0RWWUtMN3F0SzlLYkpCNmktM052RDFmX0VWenVfRnNka2dkOWtiWlVyOVBtQmNuMEJqWm5tb0duMy05eWxUaENIMGpPX1Z3RWFQN2FVd25YOWRHMzlrU1RxVzVId2lvaEhmMjBYaUVnc3ZPa0ZVRG1WZ0VXb1NRNmY5YTJhQUNva3g0S2lTVl9Oa1FVRFVmZm1pblJ2cnpHckhpLUNIeXNwMkd0UHp0MUFvU1BkZ1E5MHQ4aUJXSnlteE5KUjJVbms4U3JUYTg4S0VvbldfakRn?oc=5",
+          "date": "Sun, 22 Nov 2026 08:00:00 GMT"
+        },
+        {
           "title": "Praat mee op VP: ADO Den Haag en FC Utrecht trappen heerlijke voetbalzondag af - VoetbalPrimeur",
           "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbC1WQldlWWpwdEMwT3dMbmJ6NGgzTEVBdUlsVmVWQmZwcmQwOEhPbjJWS29ndWQzOFVUTWxUbXpzdXdvdUNJNlBIdm11aGNmUXpMN3UwSVN0T3phTmVPYk1DRFcyR1lJT255amRaVXhhS0J5RzFIRjVoN2FDcUNQaU5xUU5sdUR2b2ExSGNHUnQtQk0?oc=5",
           "date": "Sun, 29 Nov 2026 10:09:00 GMT"
         },
         {
+          "title": "LIVE 20.00 uur | NEC - FC Twente (0-1) - Ajax Showtime",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPLUxaOUdqTUZUaUhlV25FbWg3UUJaZHhyaWZZd2dDbDB1bS1CYkt0WEtPeWJnb3ozWnY2TFNQWC0wb3N6NjhFS08wTFFTTHNNR3dkZFFNaHc0SkZpczZxd0JPLTFGTl9xQVpaNmYyWEZnVlpCTHY5VFAyUmFyWVpiUmhkd3FoMUtqMXFneVVfdGJxbjF0Vmx0c1N0dnF1a0NxX3RrbzVlcDFUeVJvWDJxbnhVa1BRODdn?oc=5",
+          "date": "Sun, 29 Nov 2026 20:20:00 GMT"
+        },
+        {
+          "title": "LIVE Eredivisie | Volg hier de ontwikkelingen bij Feyenoo... - Sportnieuws.nl",
+          "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQTE1tWUtUeGdBWlJQazdBWFpSZ2dCZHlvQy1ZM21nUmR0YzNqMVJhelU5OEtLX2ZZSklWd0V2b1Zvci1URlA5MG5ack9mR3R1dUFqWUstazhQNkZtOHdaLWgyNDJCT0ljaEZibGhQdks1MGVfUWVNWURFX0lxOG5DX3VkTDVjbTJxVk9UX0U2T3Zic21OUVFSeWJJaEc2dzdVcUJYSmZyNXAzbFNKWXAzdDZvcHNlNTNnWXpxaTAtQ1hrWTlqcTBielVVekIyS1dTVVhyeU4tWDJpd2xYbXpKRHE4MkFnb2lxalNiYw?oc=5",
+          "date": "Sun, 29 Nov 2026 08:41:56 GMT"
+        },
+        {
+          "title": "Na schop tegen zijn stuitje werd Martin van Vianen (1941-2026) bij ADO doelman, de rest is geschiedenis - AD.nl",
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPS1FOMkRHR1I2UVlwNnJPNkpRT09QWkJJSGFRamc2aEJoUUZTSGJzMGtGR2EzejBlSDNZTThrWUM0cFF2RUJQeXBMNjJ4aHB2UGVFNTMxVUxzcVlCbDBUeW9hbkRtMjJBVFkxRThqRW92NGNKb2dyS2xhT1VNeHdDTXUwWHRBaXYxbFpXT1NobVFHMXFwYjB2ejdfSzdwZ3lDQUktMEVHYjl3XzRObThjbzdZUi1ldlFBeTFrU3JLZXNvM1J6QXJmSVVfeWl2TGJiX2tz?oc=5",
+          "date": "Fri, 27 Nov 2026 09:04:00 GMT"
+        },
+        {
           "title": "Geen revolutie bij ADO Den Haag, maar Steijn gaat wel sleutelen: 'Ik zal wat nuance aanbrengen' - Omroep West",
           "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMktDMlpxSE9pMjF2ZHVpX3FMY1lOWExLMXJIb0lvRjlwenpYWWZYYi01TlF2aWViUVNwdFYwb1E5eERuV0x6UFBpQWdpYi1EdnYwSTU5cWl4ZFRBMlFPWVIxUy0zNURIdjI3LTNXNERCQWFkOEpZd1pZQUdySVhvMk8zOG1IRW5HMUotQVlNYWJLQTNlM1QwWjJwdXpPLXBfMl9fOFBPbWJXR0tUUzljTDB3OWtQYTh6OUc2ZmxOZ3Y3Ql9UaENvWWFOZw?oc=5",
           "date": "Fri, 20 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "title": "Bekerduel Excelsior’31 - ADO Den Haag live te zien op televisie - Tubantia",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUllMYnVpR3NMQjVNWnNVRlpmMFNUdHJsaDl4Mk1qWnUwbWlEaTdXUS1sa1JXVG0zMm5YUjBaekYzcm9KTjdoaHhpU0wxazRIUzlnemkzcDBiU1lTd1FGM1lsYjR2QWI3cUZUU3VWRjlYVE1JUWxFOXZQZTd3NUNJSHlfTXpzNHRVZGFDVFc0OF9zSEtGT3JNczZIcHRTOE10a0VLWFhwckdjNU5ndnc?oc=5",
-          "date": "Wed, 30 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Kijk hier live naar ADO Den Haag - Asteras Aktor - Omroep West",
-          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOR3RDRFJOQUNnbVFuaEV5eXlGeEU3VTlhX1VJZFZfNnRrMkpPdTYydmUxb2h4NktPQXpKVjdOZEszLVFfeXo3ek9Kd3J0TVN0VENYQW5BaVJGX2hzYnR2b0N5b3FRZF90M0xKQ29pWEthSGhhMXdiWllmWUJieFdUQndaQmFtWnZUS0NjLWhZaw?oc=5",
-          "date": "Fri, 31 Jul 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Vier de feestdagen samen tijdens het ADO Den Haag Kerstgala! - ADO Den Haag",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQb3VUYUFreUxmdVQ3dEhGYzBReGpSQmdQbmhuZkNvSzlZOUt2V3BPazh4Y2pncGJvMmdrREJKMEFQczllYW5PYWxyU0hENVA0RENyVTJFTjVNRktNZkN5Nmw5cmdBckFUYlBaRGNwR2Q2am1xdGVGOWRVaW9tUGs3VjV3VjJCblRUSEo2c185NkFSc0Y0UUdNZW9zZ05LOG9jUnVXLTFTWQ?oc=5",
-          "date": "Wed, 14 Oct 2026 16:51:16 GMT"
-        },
-        {
-          "title": "Mike van Duinen houdt conditie op peil bij ADO Den Haag - Omroep West",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRms5TGtaa01iTHhaQU1nYjhHYTNzR2FPR29xSXB6elZxR1VORGlYd2I1VExCcmREdzRmY2NWRWc3WGFJd1RuRWN4bG5Zb2Z2dklXdWVBYW5QdTctTTJSdUdQbENfYTFnWDROY2JRQnJ4d1FpMmlscUpRYmQ5Rkczc2dJcnFoTFhhalp6bVA0RTNXZ1JmakFXS0pOOA?oc=5",
-          "date": "Thu, 20 Aug 2026 07:00:00 GMT"
-        },
-        {
-          "title": "De huldiging van ADO Den Haag: een feest - Den Haag FM",
-          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOUVdGdDg2UTdUTWltMHBEUG9KdC1yTlRxdVFVWktZSXZHRllSV05rdjBDTXd0RDlJZGMzb1JHME9ndHVfUlZjQkEtYXVaNWZzVHVTQ0NtalhyM3dRYnVRR0JaR1hNQjJYc1VKc19tc0syZVpfcVB6SVc5YlRwMXFVV1VfYw?oc=5",
-          "date": "Wed, 29 Apr 2026 07:00:00 GMT"
-        },
-        {
-          "title": "FC Twente tegen ADO Den Haag live uitslagen, H2H en opstellingen - Sofascore",
-          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBld29sbEZMcmw5bTFTb05MRGZ1VC1TbncyWFdvRHVBd3N6R1otZ1dNaGROR3lYUnJEemlmaWJnanFqd3p5UnNmcXA4RzhoWXJCdFR5U0NEN3NldGVlRV9jQ3E0OFVNRGhsWmVld0J3V1Ytcl85UGExcjNwbHR4eE0?oc=5",
-          "date": "Sat, 12 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Kijk hier live naar oefenwedstrijd KV Mechelen - ADO Den Haag - Omroep West",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPX0ZMc2dNelpLbmtOZlJaZm9MaUZ6czhsWjhZRTVEWE9wZllTZTlTc255ZldOb19PU3A1WDZsV2U4MkcwQklJaG53NXFzUWo0THowRTVsS3RkVnhFOVdRMlR0c0luSTgyandxcVgwN3UtVTZpNUJqVk93NThCSGRxeWxYYTR0c0lUUERjTmFBaGJ1M3dUbzRpSFZQSUlOc3V0?oc=5",
-          "date": "Sat, 18 Jul 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Lex Schoenmaker over vorig kampioenschap ADO Den Haag: 'Het was een geweldige happening' - Omroep West",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdzFlOU41QzhpWEJadzdSNEc2QUtEZGMzbk5pZ3ZHSnhrNjlBUGVENnI0RmVzZWp0Zk1KUlV0OE9nVmVNSks0RzB1TnpvYUpTekV6VktqWkgzTmE2dWY5RUtNaDZ5bi04Vk15MmhzR1VZMUxuVjVvaV9QNUtIbl8wU3ZLOVlIOEo5TEx1R0JKSU9VQ0IwZkpYT0NWV21mSzVMdmNQa1l5R2poWllkZzNLYkVrdVFTblcxdE9wWGF1VWdIT1k?oc=5",
-          "date": "Wed, 29 Apr 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Burgemeester Dordrecht verbiedt eventuele huldiging ADO Den Haag - Omroep West",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSnI5OTg1aVo0aFBpVUNKOWFwSUZlNEhHUklHWXdFMU9Hdlp1dXFCc1BOMnllSUE5WF9Mam1wa3liUFRoWjN2b2lsZFVZdVo2ZlFLajhTZ2hCeTlrR3N2NUJZSmxhT0NBOExNdmp3OVFvcDAtQ1dqUVpSZXRJTUdOYVFDcHZ6akJfd1V4clkwenZ0MjlwdE9Pa2tnS1pVNmttbC0tVHQ5MA?oc=5",
-          "date": "Fri, 10 Apr 2026 07:00:00 GMT"
         }
-      ]
+      ],
+      "control": "Gelukt"
     },
     {
       "name": "Stratovarius",
@@ -281,53 +156,8 @@
           "source": "Officiële website 013"
         }
       ],
-      "google_results": [
-        {
-          "title": "KamFest Day 1 - 30 oktober - 013 Poppodium Tilburg",
-          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBSMUJMdzlQc2VWbzVRZVpHX3JEbUtVWFoxNVlYZ1BLZ3VyQ2dNSVI3TFFtUTNiZmFCWkk4MzBLVnpBdkJQMVVhNGFnenBVblZNSXJRZnlB?oc=5",
-          "date": "Mon, 23 Feb 2026 14:52:48 GMT"
-        },
-        {
-          "title": "Stratovarius - Survive - Metalfan.nl",
-          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE02S1FMMmpFSW5YcnIxTGZmVVhMOENVcS1zYS1tVEEtanhsemVHbDh2ZHpEX3M5NzlEMXp4WERfZXFjdWhGYTBtOW1ETjhWcGlxMXEtLTRtSQ?oc=5",
-          "date": "Fri, 23 Sep 2022 07:00:00 GMT"
-        },
-        {
-          "title": "Karnivool In Verses Tour - 24 April - 013 Poppodium Tilburg",
-          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE04Y2g1V2pwQk12c0t6UWEyN3BHSmNwY3diQlcyWWdiaTBNamZ4M3Z5Wkc3SUx3VHJ2dVNoT29FTkNfclJPemRiRHdWUndfN1NJeVhJbGNOTlE?oc=5",
-          "date": "Mon, 10 Nov 2025 13:02:39 GMT"
-        },
-        {
-          "title": "STRATOVARIUS to celebrate 30th anniversary of 'Visions' album on May-June 2027 European tour - Arrow Lords of Metal",
-          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1MejNRQ2duZTgydFFsdXluQ0xxTWVQM3ZENFpLaGRFR0p6LVVrTm1YdThGYncyZ2tVTjNWd1Fka3Fwd3JZTW1jY1lKN1VOdDVtN09FeWxXU2ExSDgwX1J6dS1VU0padjJ2b0d0RUpWU1BicV9fTjcyeW56YUZXUQ?oc=5",
-          "date": "Thu, 26 Nov 2026 16:17:10 GMT"
-        },
-        {
-          "title": "Stratovarius + Fabio Lione's Dawn of Victory Visions: The 30th Anniversary Tour - 14 mei - 013 Poppodium Tilburg",
-          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONGJvZWYzU2FtMEJSNmMtb0kxQWlyYWVQUjRTMUhkT3ZMNWJYLWsxamlNU2ZwczROTHF1aEM1a29fRTQ0TTBNTGVLV0V0ODRicUlmWURLVlJQUmVFRGM0U21wUF9aeXo0bEE5RmxWazQ5N2t2ODFHUVpqSXp2cnE2VHpEaw?oc=5",
-          "date": "Tue, 24 Nov 2026 15:01:08 GMT"
-        },
-        {
-          "title": "Crimson Glory - 23 mei - 013 Poppodium Tilburg",
-          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1vNmtYWDJIWU8yUkMxM3JlVU96R2FCYmZORllybEpxTHdnQUtCTFh2YV90eUxlNE8xRUxfTHJicXRiZzRFQzVKSGtubmV5NnVQV1ZWR25pMjlJTmx2dlE?oc=5",
-          "date": "Fri, 09 Oct 2026 11:04:50 GMT"
-        },
-        {
-          "title": "Exodus + Sodom - 013 Poppodium Tilburg",
-          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Ici03dHBCR2c2NFlkT0dqRG5fNTRoaGczT0g1ZXZEZVdrSE5lZ3JiZjU3WUotcVpjWkFmT2oxYXphaWhPNWw2M0dSYkhKeVE3UDdGcVh6QnlKcGc?oc=5",
-          "date": "Tue, 15 Jul 2025 02:12:27 GMT"
-        },
-        {
-          "title": "Floor Jansen - 013 Poppodium Tilburg",
-          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAzS0xFNWRlNVlONE1iT1dmWDJNZmdJRG5FZ2FnVV9zb3JEXzVUd2tHWkxCZmIwQnE0eFpUMGx0YUF4amRZeWc1RDBSVzRBYUZQNlViemR3bmROWXc?oc=5",
-          "date": "Tue, 15 Jul 2025 00:35:01 GMT"
-        },
-        {
-          "title": "I Prevail - 013 Poppodium Tilburg",
-          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9DOG5CbE1Za3YwZ3FhSjRxTzBqMU8tTlNIRkREcEpuOFdzNXRkMEVZN1BhMFdKMW1Yd2pOSkxMOHlaOUxQQ3ZvQ2VGdXoxV05VSWdXZXZWQQ?oc=5",
-          "date": "Tue, 15 Jul 2025 08:47:56 GMT"
-        }
-      ]
+      "google_results": [],
+      "control": "Gelukt"
     }
   ]
 }
