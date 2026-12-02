@@ -56,7 +56,7 @@ def official_event_search(artist):
         def handle_endtag(self, tag):
             if tag == "a" and self.href:
                 title = " ".join(self.text).strip()
-                if "LIVE" in title.upper() or "EVENT" in title.upper():
+                if "/ado/news/" in urllib.parse.urljoin(page_url, self.href) and urllib.parse.urljoin(page_url, self.href).rstrip("/") != page_url.rstrip("/"):
                     self.links.append({
                         "title": title,
                         "url": urllib.parse.urljoin(page_url, self.href)
