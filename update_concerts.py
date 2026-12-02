@@ -145,7 +145,6 @@ results = []
 
 for artist, official_url in ARTISTS.items():
     confirmed_events = CONFIRMED_EVENTS.get(artist, [])
-    confirmed_events = CONFIRMED_EVENTS.get(artist, [])
     songkick_results = []
     try:
         articles = google_news_search(artist)
