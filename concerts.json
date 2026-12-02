@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T08:03:21.898753+00:00",
+  "updated": "2026-12-02T17:19:38.872211+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -8,6 +8,7 @@
       "events": [],
       "google_results": [],
       "official_results": [],
+      "songkick_results": [],
       "control": "Gelukt"
     },
     {
@@ -17,6 +18,7 @@
       "events": [],
       "google_results": [],
       "official_results": [],
+      "songkick_results": [],
       "control": "Niet gelukt: HTTP Error 403: Forbidden"
     },
     {
@@ -26,6 +28,7 @@
       "events": [],
       "google_results": [],
       "official_results": [],
+      "songkick_results": [],
       "control": "Gelukt"
     },
     {
@@ -41,6 +44,7 @@
         }
       ],
       "official_results": [],
+      "songkick_results": [],
       "control": "Gelukt"
     },
     {
@@ -50,19 +54,14 @@
       "events": [],
       "google_results": [
         {
-          "title": "WK-finale en halftime show zondag live te zien bij Pathé Ypenburg - De Posthoorn",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOb1dIa0FyOUltWnc2MVl1bHVtT1ZqcUlUcGozVGFnUjFQSG9oczZUbTdNcGtKWmQ0RjRiZU5xT0lGOUstalpsVm51endNTEtBdXdZOHVzUHdFenBiNTRNSGxaR0duTEFwb1RWZmVFRUlKZzl5ZzRYV1YzY09YclhKRVk3dTFDSi1EbU5rX1BsbzlLMGEwRmEtMTdNZnBfcVJmeG1md1E0MA?oc=5",
-          "date": "Wed, 15 Jul 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Shakira treedt op tijdens openingsceremonie van WK voetbal in Mexico - Nieuwsblad",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNa0FhSDNVa2Z4SHI4VU1VbXluaERqbFJoOGJLRmY3cE1maXRYUWZhQUVlbldQV2x4QzdGVnNLaFlMclpsd2hxc1JCQlg4VXlCR0JOSjEwWFBCbEdYTWZ0YTJLelo5NE1fRk5pNjZXUWVYNURUVXhiejRXc0pZa1ZGc1NDSzZVRl9MeFpfSGZGdWRadmE1THpWbzhzUjhfSkh1X0RrcEV0cWhyRnI3R05qb2xWNWJPT0hyOXV3RA?oc=5",
-          "date": "Fri, 05 Jun 2026 07:00:00 GMT"
-        },
-        {
           "title": "Shownieuws: Shakira krijgt harde kritiek op playbacken tijdens WK-optreden - KIJK",
           "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Db0FHU1Y2ZEdLTkppNi1OTE11amsyQzZXdnB6SHJsc2tkQ3BOMWJGZDB0bmQ3U0xMbHcyZTgxRTRuRDZZME55SkRSYnFYOTZFa1E4V1ZLV1pWRUtCRmhrRXhfZGFqYnc?oc=5",
           "date": "Fri, 12 Jun 2026 07:00:00 GMT"
+        },
+        {
+          "title": "WK-finale en halftime show zondag live te zien bij Pathé Ypenburg - De Posthoorn",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOb1dIa0FyOUltWnc2MVl1bHVtT1ZqcUlUcGozVGFnUjFQSG9oczZUbTdNcGtKWmQ0RjRiZU5xT0lGOUstalpsVm51endNTEtBdXdZOHVzUHdFenBiNTRNSGxaR0duTEFwb1RWZmVFRUlKZzl5ZzRYV1YzY09YclhKRVk3dTFDSi1EbU5rX1BsbzlLMGEwRmEtMTdNZnBfcVJmeG1md1E0MA?oc=5",
+          "date": "Wed, 15 Jul 2026 07:00:00 GMT"
         },
         {
           "title": "Man overleden tijdens opbouw concert Shakira in Rio de Janeiro - NU",
@@ -80,11 +79,6 @@
           "date": "Tue, 14 Jul 2026 07:00:00 GMT"
         },
         {
-          "title": "Madonna, Shakira en BTS treden op bij halftime-show WK voetbal - AD.nl",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdGpaTUlyQWlpeDZQSUZ4Z1NwampKTDVOWlQ0aFI3TzI0MGtiX21HS2w0QmVJMjFSS0lpdS1IRTNTR3VsMWpKUDF2bFdNTGI0elRtaTF2YWlGVXBYVGZQNnVia0FWWVkxWnFOaUNfOUhZTk53YlY5UVpLZjI5NTBObjF4eHNsd2o5WmNISi1FYm9JWDhFY2p1amZB?oc=5",
-          "date": "Thu, 14 May 2026 07:00:00 GMT"
-        },
-        {
           "title": "Maite Hontelé vindt liefde voor muziek terug na burn-out: 'De trompetkoffer bleef jaren dicht' - Omroep West",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQmV5ZWlrNnhGeHZnYmN2bnpTREhFSk1BRmplR0dvYjA2SnhGeFJMajNGS0x0OUttNUhWRXRJYzJHOFJ4X1FEQmRFR21ZX3NNOUFjWllPWXJscXFZVHJXRWt3QVVuTkxwY2NacW9ZZjYwRnFULTYwTmlsLXpTWmJidmZWY240SDZnRHlQa0hLdG1DUXBBODB3UjFTQk1kdEo4UjZ0Y3hodktReUR1cHVTbTdVVk1OQVNLMzhMbHNnT0FKbDRINURpZ2tmRGs0dw?oc=5",
           "date": "Mon, 29 Jun 2026 07:00:00 GMT"
@@ -93,9 +87,15 @@
           "title": "Drie openingsceremonies op langste WK voetbal ooit: de bal rolt! - RTL.nl",
           "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMlJtcjBnQS1EektSWlY0MkVPMkI5b05XWjgwLXFZbmN4R0dhMElkd0dzM1ZUNzFsYjhudlR6ZnJjWnl4MVFhMFFWVGxwQVg2cHB1eHY4SDRRNTV4eWxQYzVvc3E3WG9lZG9TdWFoY0tVb2hYdU9weW1SbXFZeHlJbWRZaFZzZFlaaGttdHR6OHJwU3VGNm1kR0djQlBLY0NrYkoxaVRUOEY5bkFqQWc?oc=5",
           "date": "Thu, 11 Jun 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Sky Radio: Son Mieux zingt hits van Adele en Shakira in ‘Zing het woord dat je hoort’ - KIJK",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBRNTFweVFJRFhUbUhxb25mQm83aV85bEFFNjhXNmFxeDc0U0pBaFU2MjlhWndQRFhVSXZ2OXdvZzFWc0YxRWRfd1IzSzlqSlNzX1R4M0dBWS1vOGJDUEFkaFhhS1I2dw?oc=5",
+          "date": "Fri, 24 Apr 2026 07:00:00 GMT"
         }
       ],
       "official_results": [],
+      "songkick_results": [],
       "control": "Gelukt"
     },
     {
@@ -135,16 +135,6 @@
           "date": "Wed, 30 Sep 2026 07:00:00 GMT"
         },
         {
-          "title": "Na schop tegen zijn stuitje werd Martin van Vianen (1941-2026) bij ADO doelman, de rest is geschiedenis - AD.nl",
-          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPS1FOMkRHR1I2UVlwNnJPNkpRT09QWkJJSGFRamc2aEJoUUZTSGJzMGtGR2EzejBlSDNZTThrWUM0cFF2RUJQeXBMNjJ4aHB2UGVFNTMxVUxzcVlCbDBUeW9hbkRtMjJBVFkxRThqRW92NGNKb2dyS2xhT1VNeHdDTXUwWHRBaXYxbFpXT1NobVFHMXFwYjB2ejdfSzdwZ3lDQUktMEVHYjl3XzRObThjbzdZUi1ldlFBeTFrU3JLZXNvM1J6QXJmSVVfeWl2TGJiX2tz?oc=5",
-          "date": "Fri, 27 Nov 2026 09:04:00 GMT"
-        },
-        {
-          "title": "ADO Den Haag tegen Sparta Rotterdam live uitslagen, H2H en opstellingen - Sofascore",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWDF4S045Z1hwaGF5anJ6TU1sRjRySW4xRW1pVUxmNVRtWkdLTmE5bUdqS3FuVlkyVmR0a2YzWGpoYk9aRHBBa09BTkw2U3k3cE0xVDRCUVhGMzRhSmR4UWM5OUFfeHdfbWpnX1BMUGRvMXpWQUpwQ3hvZnVnbFJBc0E2b3Y0Um5m?oc=5",
-          "date": "Sat, 07 Nov 2026 08:00:00 GMT"
-        },
-        {
           "title": "Kijk hier live naar ADO Den Haag - Asteras Aktor - Omroep West",
           "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOR3RDRFJOQUNnbVFuaEV5eXlGeEU3VTlhX1VJZFZfNnRrMkpPdTYydmUxb2h4NktPQXpKVjdOZEszLVFfeXo3ek9Kd3J0TVN0VENYQW5BaVJGX2hzYnR2b0N5b3FRZF90M0xKQ29pWEthSGhhMXdiWllmWUJieFdUQndaQmFtWnZUS0NjLWhZaw?oc=5",
           "date": "Fri, 31 Jul 2026 07:00:00 GMT"
@@ -153,6 +143,16 @@
           "title": "Vier de feestdagen samen tijdens het ADO Den Haag Kerstgala! - ADO Den Haag",
           "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQb3VUYUFreUxmdVQ3dEhGYzBReGpSQmdQbmhuZkNvSzlZOUt2V3BPazh4Y2pncGJvMmdrREJKMEFQczllYW5PYWxyU0hENVA0RENyVTJFTjVNRktNZkN5Nmw5cmdBckFUYlBaRGNwR2Q2am1xdGVGOWRVaW9tUGs3VjV3VjJCblRUSEo2c185NkFSc0Y0UUdNZW9zZ05LOG9jUnVXLTFTWQ?oc=5",
           "date": "Wed, 14 Oct 2026 16:51:16 GMT"
+        },
+        {
+          "title": "De huldiging van ADO Den Haag: een feest - Den Haag FM",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOUVdGdDg2UTdUTWltMHBEUG9KdC1yTlRxdVFVWktZSXZHRllSV05rdjBDTXd0RDlJZGMzb1JHME9ndHVfUlZjQkEtYXVaNWZzVHVTQ0NtalhyM3dRYnVRR0JaR1hNQjJYc1VKc19tc0syZVpfcVB6SVc5YlRwMXFVV1VfYw?oc=5",
+          "date": "Wed, 29 Apr 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Mike van Duinen houdt conditie op peil bij ADO Den Haag - Omroep West",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRms5TGtaa01iTHhaQU1nYjhHYTNzR2FPR29xSXB6elZxR1VORGlYd2I1VExCcmREdzRmY2NWRWc3WGFJd1RuRWN4bG5Zb2Z2dklXdWVBYW5QdTctTTJSdUdQbENfYTFnWDROY2JRQnJ4d1FpMmlscUpRYmQ5Rkczc2dJcnFoTFhhalp6bVA0RTNXZ1JmakFXS0pOOA?oc=5",
+          "date": "Thu, 20 Aug 2026 07:00:00 GMT"
         }
       ],
       "official_results": [
@@ -197,6 +197,7 @@
           "url": "https://www.universal-music.co.jp/disneymusic/"
         }
       ],
+      "songkick_results": [],
       "control": "Gelukt"
     },
     {
@@ -215,6 +216,7 @@
       ],
       "google_results": [],
       "official_results": [],
+      "songkick_results": [],
       "control": "Gelukt"
     }
   ]
