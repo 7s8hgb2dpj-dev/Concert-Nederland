@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T07:58:13.101006+00:00",
+  "updated": "2026-12-02T08:02:06.103695+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -147,6 +147,10 @@
       ],
       "official_results": [
         {
+          "title": "",
+          "url": "https://www.universal-music.co.jp"
+        },
+        {
           "title": "Search",
           "url": "https://www.universal-music.co.jp/ado/news/cat/live/#mobile-search"
         },
@@ -155,36 +159,32 @@
           "url": "https://www.universal-music.co.jp/ado/news/cat/live/#navigation"
         },
         {
-          "title": "NEWS",
-          "url": "https://www.universal-music.co.jp/ado/news/"
+          "title": "HOME",
+          "url": "https://www.universal-music.co.jp/"
         },
         {
-          "title": "ALL",
-          "url": "https://www.universal-music.co.jp/ado/news/"
+          "title": "Artist",
+          "url": "https://www.universal-music.co.jp/artists/"
         },
         {
-          "title": "TOPICS",
-          "url": "https://www.universal-music.co.jp/ado/news/cat/topics"
+          "title": "邦楽",
+          "url": "https://www.universal-music.co.jp/jp/"
         },
         {
-          "title": "MEDIA",
-          "url": "https://www.universal-music.co.jp/ado/news/cat/media"
+          "title": "洋楽",
+          "url": "https://www.universal-music.co.jp/international/"
         },
         {
-          "title": "2025.11.25 \n\t\t\t\t\t\t\t\t  LIVE \t\t\t\t\t\t\t \n\t\t\t\t\t\t\t Ado 5th Anniversary Exhibition “Adotomy”　開催決定！",
-          "url": "https://www.universal-music.co.jp/ado/news/2025-11-25/"
+          "title": "クラシック",
+          "url": "https://www.universal-music.co.jp/classics/"
         },
         {
-          "title": "2025.11.23 \n\t\t\t\t\t\t\t\t  LIVE \t\t\t\t\t\t\t \n\t\t\t\t\t\t\t 2026年7月4日(土)、5日(日)に日産スタジアムライブ開催決定！本日よりチケット最速先行受付スタート！",
-          "url": "https://www.universal-music.co.jp/ado/news/2025-11-23/"
+          "title": "ジャズ",
+          "url": "https://www.universal-music.co.jp/jazz/"
         },
         {
-          "title": "2025.11.22 \n\t\t\t\t\t\t\t\t  LIVE \t\t\t\t\t\t\t \n\t\t\t\t\t\t\t LAで開催される史上最大の日本音楽海外フェス「Zipangu」にAdoの出演が決定！",
-          "url": "https://www.universal-music.co.jp/ado/news/2025-11-22/"
-        },
-        {
-          "title": "2025.07.24 \n\t\t\t\t\t\t\t\t  LIVE \t\t\t\t\t\t\t \n\t\t\t\t\t\t\t 世界24都市25公演ソールドアウト自身2度目のワールドツアー『Hibana』日本人初のソールドアウトとなったロサンゼルス・Crypto.com Arena公演が終了！",
-          "url": "https://www.universal-music.co.jp/ado/news/2025-07-24/"
+          "title": "Disney Music",
+          "url": "https://www.universal-music.co.jp/disneymusic/"
         }
       ],
       "control": "Gelukt"
