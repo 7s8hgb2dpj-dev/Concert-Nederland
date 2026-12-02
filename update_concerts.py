@@ -144,16 +144,28 @@ def google_news_search(artist):
 results = []
 
 for artist, official_url in ARTISTS.items():
-    confirmed_events = CONFIRMED_EVENTS.get(artist, [])
+        confirmed_events = CONFIRMED_EVENTS.get(artist, [])
+    articles = []
+    official_results = []
     songkick_results = []
+    errors = []
+
     try:
         articles = google_news_search(artist)
-        official_results = official_event_search(artist)
-        songkick_results = songkick_search(artist)
-        control_status = "Gelukt"
     except Exception as error:
-        articles = []
-        control_status = "Niet gelukt: " + str(error)
+        errors.append("Google News: " + str(error))
+
+    try:
+        official_results = official_event_search(artist)
+    except Exception as error:
+        errors.append("Officiële website: " + str(error))
+
+    try:
+        songkick_results = songkick_search(artist)
+    except Exception as error:
+        errors.append("Songkick: " + str(error))
+
+    control_status = "Gelukt" if not errors else "Niet gelukt: " + " | ".join(errors)
 
     if confirmed_events:
         status = "Bevestigd"
