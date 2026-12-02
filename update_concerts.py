@@ -140,6 +140,7 @@ for artist, official_url in ARTISTS.items():
         "official": official_url,
         "events": confirmed_events,
         "google_results": articles,
+        "official_results": official_results,
         "control": control_status
     })
 
