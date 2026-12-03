@@ -128,7 +128,71 @@ def official_event_search(artist):
         })
 
     return events
+def ticketmaster_search(artist):
+    page_url = TICKETMASTER_PAGES.get(artist)
 
+    if not page_url:
+        return []
+
+    request = urllib.request.Request(
+        page_url,
+        headers={"User-Agent": "Mozilla/5.0"}
+    )
+
+    with urllib.request.urlopen(request, timeout=20) as response:
+        html = response.read().decode("utf-8", errors="replace")
+
+    events = []
+
+    def find_events(data):
+        if isinstance(data, list):
+            for item in data:
+                find_events(item)
+
+        elif isinstance(data, dict):
+            event_type = data.get("@type", "")
+
+            if event_type == "Event":
+                location = data.get("location", {})
+                address = location.get("address", {})
+
+                if isinstance(address, dict):
+                    country = address.get("addressCountry", "")
+                    if isinstance(country, dict):
+                        country = country.get("name", "")
+
+                    if str(country).lower() in ("nl", "netherlands", "nederland"):
+                        date = data.get("startDate", "")[:10]
+                        venue = location.get("name", "")
+                        city = address.get("addressLocality", "")
+                        url = data.get("url", "")
+
+                        if date and venue and city and url.startswith("https://"):
+                            events.append({
+                                "date": date,
+                                "venue": venue,
+                                "city": city,
+                                "title": "Lindsey Stirling",
+                                "url": url,
+                                "source": "Ticketmaster Nederland"
+                            })
+
+            for value in data.values():
+                find_events(value)
+
+    import re
+
+    for match in re.findall(
+        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        html,
+        re.DOTALL | re.IGNORECASE
+    ):
+        try:
+            find_events(json.loads(match))
+        except (ValueError, TypeError):
+            continue
+
+    return events
 def songkick_search(artist):
     page_url = SONGKICK_PAGES.get(artist)
 
