@@ -279,7 +279,10 @@ for artist, official_url in ARTISTS.items():
         songkick_results = songkick_search(artist)
     except Exception as error:
         errors.append("Songkick: " + str(error))
-
+    try:
+        ticketmaster_results = ticketmaster_search(artist)
+    except Exception as error:
+        errors.append("Ticketmaster: " + str(error))
     
     control_status = "Gelukt" if not errors else "Niet gelukt: " + " | ".join(errors)
 
