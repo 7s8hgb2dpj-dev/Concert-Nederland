@@ -336,6 +336,7 @@ for artist, official_url in ARTISTS.items():
         "google_results": articles,
         "official_results": official_results,
         "songkick_results": songkick_results,
+        "ticketmaster_results": ticketmaster_results,
         "control": control_status
     })
 
