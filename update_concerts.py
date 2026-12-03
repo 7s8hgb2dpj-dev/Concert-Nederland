@@ -21,7 +21,7 @@ OFFICIAL_EVENT_PAGES = {
 }
 SONGKICK_PAGES = {
     "Icon for Hire": "https://www.songkick.com/artists/3689176-icon-for-hire",
-    "Lindsey Stirling": "https://www.songkick.com/artists/383242-lindsey-stirling",
+    "Lindsey Stirling": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar",
 }
 TICKETMASTER_PAGES = {
     "Lindsey Stirling": "https://www.ticketmaster.nl/artist/lindsey-stirling-tickets/904998"
