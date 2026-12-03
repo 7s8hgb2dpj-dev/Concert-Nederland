@@ -82,9 +82,25 @@ async function laadConcerten() {
   return `
     <div class="card">
       <h2>${artist.name}</h2>
-      <p class="status ${statusClass}">
+            <p class="status ${statusClass}">
         ${statusText}
       </p>
+
+      ${(artist.events || []).map(event => `
+        <div class="event">
+          <h3>${event.title || artist.name}</h3>
+          <p>📅 ${new Date(event.date + "T12:00:00").toLocaleDateString("nl-NL", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          })}</p>
+          <p>📍 ${event.venue}, ${event.city}</p>
+          <a href="${event.url}" target="_blank" rel="noopener">
+            🎟️ Tickets / informatie
+          </a>
+        </div>
+      `).join("")}
       <a href="${artist.official}" target="_blank" rel="noopener">
         Officiële website
       </a>
