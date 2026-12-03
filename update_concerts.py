@@ -150,11 +150,13 @@ for artist, official_url in ARTISTS.items():
     songkick_results = []
     errors = []
 
-    try:
-        articles = google_news_search(artist)
-    except Exception as error:
-        errors.append("Google News: " + str(error))
-
+    if artist != "Ado":
+        try:
+            articles = google_news_search(artist)
+        except Exception as error:
+            errors.append("Google News: " + str(error))
+    else:
+        print("Google News overgeslagen voor Ado")
     try:
         official_results = official_event_search(artist)
     except Exception as error:
