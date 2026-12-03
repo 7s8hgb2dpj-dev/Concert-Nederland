@@ -34,40 +34,49 @@ CONFIRMED_EVENTS = {
     ]
 }
 
+
 def official_event_search(artist):
     page_url = OFFICIAL_EVENT_PAGES.get(artist)
 
     if not page_url:
         return []
 
-    from html.parser import HTMLParser
+    if artist != "Stratovarius":
+        return []
 
-    class LinkParser(HTMLParser):
+    from html.parser import HTMLParser
+    from datetime import datetime
+    import re
+
+    class PageParser(HTMLParser):
         def __init__(self):
             super().__init__()
+            self.text = ""
             self.links = []
-            self.href = None
-            self.text = []
+            self.current_href = None
+            self.current_text = ""
 
         def handle_starttag(self, tag, attrs):
             if tag == "a":
-                self.href = dict(attrs).get("href")
-                self.text = []
+                self.current_href = dict(attrs).get("href")
+                self.current_text = ""
 
         def handle_data(self, data):
-            if self.href:
-                self.text.append(data)
+            self.text += data + " "
+            if self.current_href:
+                self.current_text += data
 
         def handle_endtag(self, tag):
-            if tag == "a" and self.href:
-                title = " ".join(self.text).strip()
-                if self.href and urllib.parse.urlparse(urllib.parse.urljoin(page_url, self.href)).netloc == urllib.parse.urlparse(page_url).netloc and urllib.parse.urljoin(page_url, self.href).rstrip("/") != page_url.rstrip("/"):
-                    self.links.append({
-                        "title": title,
-                        "url": urllib.parse.urljoin(page_url, self.href)
-                    })
-                self.href = None
-                self.text = []
+            if tag == "a" and self.current_href:
+                self.links.append({
+                    "position": len(self.text),
+                    "text": self.current_text.strip(),
+                    "url": urllib.parse.urljoin(
+                        page_url, self.current_href
+                    )
+                })
+                self.current_href = None
+                self.current_text = ""
 
     request = urllib.request.Request(
         page_url,
@@ -77,10 +86,45 @@ def official_event_search(artist):
     with urllib.request.urlopen(request, timeout=20) as response:
         html = response.read().decode("utf-8", errors="replace")
 
-    parser = LinkParser()
+    parser = PageParser()
     parser.feed(html)
 
-    return parser.links[:10]
+    pattern = (
+        r"([A-Z][a-z]+ \d{1,2}, \d{4})\s*\|\s*"
+        r"([^|]+)\|\s*([^,|]+),\s*Netherlands"
+    )
+
+    events = []
+
+    for match in re.finditer(pattern, parser.text):
+        try:
+            event_date = datetime.strptime(
+                match.group(1), "%B %d, %Y"
+            ).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+
+        ticket_url = page_url
+
+        for link in parser.links:
+            if (
+                link["position"] >= match.end()
+                and "ticket" in link["text"].lower()
+            ):
+                ticket_url = link["url"]
+                break
+
+        events.append({
+            "date": event_date,
+            "venue": match.group(2).strip(),
+            "city": match.group(3).strip(),
+            "title": "Stratovarius",
+            "url": ticket_url,
+            "source": "Officiële Stratovarius-website"
+        })
+
+    return events
+
 def songkick_search(artist):
     page_url = SONGKICK_PAGES.get(artist)
 
