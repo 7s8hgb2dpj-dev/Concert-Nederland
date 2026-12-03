@@ -16,6 +16,7 @@ ARTISTS = {
 OFFICIAL_EVENT_PAGES = {
     "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
     "Icon for Hire": "https://iconforhire.net/",
+    "Lindsey Stirling": "https://www.lindseystirling.com/tour",
     "Stratovarius": "https://stratovarius.com/live",
 }
 SONGKICK_PAGES = {
