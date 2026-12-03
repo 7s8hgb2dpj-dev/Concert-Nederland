@@ -16,7 +16,7 @@ ARTISTS = {
 OFFICIAL_EVENT_PAGES = {
     "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
     "Icon for Hire": "https://iconforhire.net/",
-    "Stratovarius": "https://www.stratovarius.com/tour/",
+    "Stratovarius": "https://stratovarius.com/live",
 }
 SONGKICK_PAGES = {
     "Icon for Hire": "https://www.songkick.com/artists/3689176-icon-for-hire",
