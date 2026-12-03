@@ -194,6 +194,7 @@ def ticketmaster_search(artist):
             continue
 
     return events
+
 def songkick_search(artist):
     page_url = SONGKICK_PAGES.get(artist)
 
@@ -208,12 +209,22 @@ def songkick_search(artist):
     with urllib.request.urlopen(request, timeout=20) as response:
         html = response.read().decode("utf-8", errors="replace")
 
-    return [{
-        "source": "Songkick",
-        "url": page_url,
-        "page_loaded": True,
-        "mentions_artist": artist.lower() in html.lower()
-    }]
+    import re
+    events = []
+
+    pattern = r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})'
+
+    dates = re.findall(pattern, html)
+
+    for date in set(dates):
+        events.append({
+            "date": date,
+            "source": "Songkick",
+            "url": page_url
+        })
+
+    return events
+
 def google_news_search(artist):
     locations = (
         "Netherlands OR Nederland OR Amsterdam OR Rotterdam "
