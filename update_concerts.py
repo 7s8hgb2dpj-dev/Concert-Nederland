@@ -211,7 +211,50 @@ for artist, official_url in ARTISTS.items():
     except Exception as error:
         errors.append("Songkick: " + str(error))
 
+    
     control_status = "Gelukt" if not errors else "Niet gelukt: " + " | ".join(errors)
+
+    automatic_events = []
+
+    for event in official_results:
+        if (
+            event.get("date")
+            and event.get("venue")
+            and event.get("city")
+            and event.get("url", "").startswith("https://")
+        ):
+            automatic_events.append(event)
+
+    all_events = list(confirmed_events)
+
+    for event in automatic_events:
+        duplicate = any(
+            existing.get("date") == event.get("date")
+            and existing.get("venue") == event.get("venue")
+            for existing in all_events
+        )
+
+        if not duplicate:
+            all_events.append(event)
+
+    if all_events:
+        status = "Bevestigd"
+    else:
+        status = "Nog niet bevestigd"
+
+    results.append({
+        "name": artist,
+        "status": status,
+        "official": official_url,
+        "events": all_events,
+        "google_results": articles,
+        "official_results": official_results,
+        "songkick_results": songkick_results,
+        "control": control_status
+    })
+
+    print(artist + ": " + status)
+
 
 
 automatic_events = []
