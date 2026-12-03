@@ -260,6 +260,7 @@ for artist, official_url in ARTISTS.items():
     articles = []
     official_results = []
     songkick_results = []
+    ticketmaster_results = []
     errors = []
 
     if artist != "Ado":
