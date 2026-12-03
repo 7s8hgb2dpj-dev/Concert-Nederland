@@ -247,7 +247,7 @@ else:
         "name": artist,
         "status": status,
         "official": official_url,
-        "events": confirmed_events,
+        "events": all_events,
         "google_results": articles,
         "official_results": official_results,
         "songkick_results": songkick_results,
