@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T17:10:55.824123+00:00",
+  "updated": "2026-12-03T17:29:15.145339+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -9,6 +9,7 @@
       "google_results": [],
       "official_results": [],
       "songkick_results": [],
+      "ticketmaster_results": [],
       "control": "Gelukt"
     },
     {
@@ -26,6 +27,7 @@
           "mentions_artist": true
         }
       ],
+      "ticketmaster_results": [],
       "control": "Gelukt"
     },
     {
@@ -36,7 +38,8 @@
       "google_results": [],
       "official_results": [],
       "songkick_results": [],
-      "control": "Gelukt"
+      "ticketmaster_results": [],
+      "control": "Niet gelukt: Ticketmaster: HTTP Error 403: Forbidden"
     },
     {
       "name": "Lily Allen",
@@ -46,6 +49,7 @@
       "google_results": [],
       "official_results": [],
       "songkick_results": [],
+      "ticketmaster_results": [],
       "control": "Gelukt"
     },
     {
@@ -102,6 +106,7 @@
       ],
       "official_results": [],
       "songkick_results": [],
+      "ticketmaster_results": [],
       "control": "Gelukt"
     },
     {
@@ -112,6 +117,7 @@
       "google_results": [],
       "official_results": [],
       "songkick_results": [],
+      "ticketmaster_results": [],
       "control": "Gelukt"
     },
     {
@@ -140,6 +146,7 @@
         }
       ],
       "songkick_results": [],
+      "ticketmaster_results": [],
       "control": "Gelukt"
     }
   ]
