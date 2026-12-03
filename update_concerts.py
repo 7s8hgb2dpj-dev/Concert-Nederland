@@ -22,6 +22,9 @@ OFFICIAL_EVENT_PAGES = {
 SONGKICK_PAGES = {
     "Icon for Hire": "https://www.songkick.com/artists/3689176-icon-for-hire",
 }
+TICKETMASTER_PAGES = {
+    "Lindsey Stirling": "https://www.ticketmaster.nl/artist/lindsey-stirling-tickets/904998"
+}
 CONFIRMED_EVENTS = {
     "Stratovarius": [
         {
