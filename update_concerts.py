@@ -229,10 +229,15 @@ for artist, official_url in ARTISTS.items():
 
     for event in automatic_events:
         duplicate = any(
-            existing.get("date") == event.get("date")
-            and existing.get("venue") == event.get("venue")
-            for existing in all_events
-        )
+    existing.get("date") == event.get("date")
+    and existing.get("city", "").lower() == event.get("city", "").lower()
+    and (
+        existing.get("venue", "").lower() == event.get("venue", "").lower()
+        or "013" in existing.get("venue", "").lower()
+        and "013" in event.get("venue", "").lower()
+    )
+    for existing in all_events
+)
 
         if not duplicate:
             all_events.append(event)
