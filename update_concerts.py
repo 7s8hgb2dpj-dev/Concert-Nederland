@@ -297,6 +297,15 @@ for artist, official_url in ARTISTS.items():
         ):
             automatic_events.append(event)
 
+    for event in ticketmaster_results:
+        if (
+            event.get("date")
+            and event.get("venue")
+            and event.get("city")
+            and event.get("url", "").startswith("https://")
+        ):
+            automatic_events.append(event)
+
     all_events = list(confirmed_events)
 
     for event in automatic_events:
