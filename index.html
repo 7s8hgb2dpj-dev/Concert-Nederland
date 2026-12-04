@@ -455,6 +455,7 @@ async function laadArtiestenAfbeeldingen() {
 
   await Promise.all(entries.map(async ([artist, title]) => {
     if (!title) return;
+    try {
       const url = new URL(
         "https://en.wikipedia.org/w/api.php"
       );
