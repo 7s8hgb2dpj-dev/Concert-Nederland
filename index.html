@@ -163,15 +163,15 @@ select {
   border-color: #a78bfa80;
 }
 
-
+/* Artiestenfoto's */
 .artist-image {
   position: relative;
   display: block;
   width: 100%;
-  height: 110px;
-  max-height: 110px;
+  height: 150px;
+  max-height: 150px;
   overflow: hidden;
-  background: transparent;
+  background: linear-gradient(135deg, #39265e, #182d4c, #542b58);
 }
 
 .artist-image img {
@@ -181,7 +181,7 @@ select {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 22%;
 }
 
 .image-placeholder {
@@ -194,6 +194,11 @@ select {
   font-weight: bold;
   color: #ffffffb5;
   background: transparent;
+  z-index: 0;
+}
+
+.image-placeholder[hidden] {
+  display: none;
 }
 
 .card-content {
@@ -284,14 +289,36 @@ footer {
 }
 
 @media(max-width: 520px) {
-  header { padding-top: 40px; }
-  .stats { gap: 7px; }
-  .stat strong { font-size: 21px; }
-  .stat span { font-size: 10px; }
+  header {
+    padding-top: 40px;
+  }
+
+  .stats {
+    gap: 7px;
+  }
+
+  .stat strong {
+    font-size: 21px;
+  }
+
+  .stat span {
+    font-size: 10px;
+  }
+
   .artist-image {
-  height: 110px;
-  max-height: 110px;
+    height: 150px;
+    max-height: 150px;
+  }
 }
+
+@media(prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
 }
 </style>
 </head>
@@ -314,10 +341,12 @@ footer {
       <strong id="artistCount">—</strong>
       <span>Artiesten gevolgd</span>
     </div>
+
     <div class="stat">
       <strong id="eventCount">—</strong>
       <span>Concerten gevonden</span>
     </div>
+
     <div class="stat">
       <strong id="confirmedCount">—</strong>
       <span>Bevestigd</span>
@@ -385,8 +414,10 @@ function esc(value) {
 function safeUrl(value) {
   try {
     const url = new URL(value);
+
     return ["https:", "http:"].includes(url.protocol)
-      ? url.href : "";
+      ? url.href
+      : "";
   } catch {
     return "";
   }
@@ -402,6 +433,8 @@ function initials(name) {
 }
 
 function dateLabel(value) {
+  if (!value) return "Datum volgt";
+
   const date = new Date(value + "T12:00:00");
 
   if (Number.isNaN(date.getTime())) {
@@ -416,6 +449,7 @@ function dateLabel(value) {
   });
 }
 
+/* Afbeeldingen ophalen */
 async function laadArtiestenAfbeeldingen() {
   const entries = Object.entries(wikipediaTitles);
 
@@ -447,19 +481,23 @@ async function laadArtiestenAfbeeldingen() {
       if (image && safeUrl(image)) {
         artistImages[artist.toLowerCase()] = {
           url: image,
-          source: page.fullurl ||
+          source:
             "https://en.wikipedia.org/wiki/" +
             encodeURIComponent(title.replace(/ /g, "_"))
         };
       }
     } catch (error) {
-      // De kaart blijft zichtbaar met een naam-placeholder.
+      console.warn(
+        "Afbeelding kon niet worden opgehaald:",
+        artist
+      );
     }
   }));
 
   render();
 }
 
+/* Website en artiestenkaarten weergeven */
 function render() {
   const query = searchInput.value.trim().toLowerCase();
   const mode = filterInput.value;
@@ -479,9 +517,11 @@ function render() {
     const confirmed = artist.status === "Bevestigd";
 
     return text.includes(query) &&
-      (mode === "all" ||
-       (mode === "confirmed" && confirmed) ||
-       (mode === "waiting" && !confirmed));
+      (
+        mode === "all" ||
+        (mode === "confirmed" && confirmed) ||
+        (mode === "waiting" && !confirmed)
+      );
   });
 
   document.getElementById("resultLabel").textContent =
@@ -497,6 +537,7 @@ function render() {
     const confirmed = artist.status === "Bevestigd";
     const events = artist.events || [];
     const official = safeUrl(artist.official);
+
     const image = artistImages[
       String(artist.name || "").toLowerCase()
     ];
@@ -508,13 +549,18 @@ function render() {
            target="_blank"
            rel="noopener noreferrer"
            aria-label="Bron van de afbeelding">
+
           <img
             src="${esc(image.url)}"
             alt="${esc(artist.name)}"
             loading="lazy"
-            onerror="this.style.display='none'"
+            onerror="
+              this.style.display='none';
+              this.nextElementSibling.hidden=false;
+            "
           >
-          <span class="image-placeholder">
+
+          <span class="image-placeholder" hidden>
             ${esc(initials(artist.name))}
           </span>
         </a>
@@ -535,45 +581,65 @@ function render() {
           <h3>${esc(artist.name)}</h3>
 
           <span class="status ${confirmed ? "yes" : ""}">
-            ${confirmed ? "✓ JA – BEVESTIGD" : "● Nog niet bevestigd"}
+            ${
+              confirmed
+                ? "✓ JA – BEVESTIGD"
+                : "● Nog niet bevestigd"
+            }
           </span>
 
           ${
             events.length
-            ? events.map(event => {
-                const ticket = safeUrl(event.url);
+              ? events.map(event => {
+                  const ticket = safeUrl(event.url);
 
-                return `
-                  <div class="event">
-                    <h4>${esc(event.title || artist.name)}</h4>
-                    <p>📅 ${esc(dateLabel(event.date))}</p>
-                    <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
-                    ${
-                      ticket
-                      ? `<a href="${esc(ticket)}"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                           🎟️ Tickets / informatie ↗
-                         </a>`
-                      : ""
-                    }
-                  </div>
-                `;
-              }).join("")
-            : '<p class="empty">Nog geen Nederlands concert gevonden. We blijven automatisch controleren.</p>'
+                  return `
+                    <div class="event">
+                      <h4>${esc(event.title || artist.name)}</h4>
+
+                      <p>
+                        📅 ${esc(dateLabel(event.date))}
+                      </p>
+
+                      <p>
+                        📍 ${esc(event.venue)}, ${esc(event.city)}
+                      </p>
+
+                      ${
+                        ticket
+                          ? `
+                            <a href="${esc(ticket)}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                              🎟️ Tickets / informatie ↗
+                            </a>
+                          `
+                          : ""
+                      }
+                    </div>
+                  `;
+                }).join("")
+              : `
+                <p class="empty">
+                  Nog geen Nederlands concert gevonden.
+                  We blijven automatisch controleren.
+                </p>
+              `
           }
 
           ${
             official
-            ? `<div class="card-footer">
-                 <a class="official-link"
-                    href="${esc(official)}"
-                    target="_blank"
-                    rel="noopener noreferrer">
+              ? `
+                <div class="card-footer">
+                  <a class="official-link"
+                     href="${esc(official)}"
+                     target="_blank"
+                     rel="noopener noreferrer">
                     Officiële website ↗
-                 </a>
-               </div>`
-            : ""
+                  </a>
+                </div>
+              `
+              : ""
           }
         </div>
       </article>
@@ -581,6 +647,7 @@ function render() {
   }).join("");
 }
 
+/* Concertgegevens ophalen */
 async function laadConcerten() {
   try {
     const response = await fetch(
@@ -594,10 +661,14 @@ async function laadConcerten() {
 
     const data = await response.json();
 
-    artists = Array.isArray(data.artists) ? data.artists : [];
+    artists = Array.isArray(data.artists)
+      ? data.artists
+      : [];
 
     const events = artists.reduce(
-      (sum, artist) => sum + (artist.events || []).length, 0
+      (sum, artist) =>
+        sum + (artist.events || []).length,
+      0
     );
 
     const confirmed = artists.filter(
@@ -617,17 +688,22 @@ async function laadConcerten() {
 
     document.getElementById("updated").textContent =
       "Laatste automatische controle: " +
-      (Number.isNaN(updated.getTime())
-        ? "datum onbekend"
-        : updated.toLocaleString("nl-NL"));
+      (
+        Number.isNaN(updated.getTime())
+          ? "datum onbekend"
+          : updated.toLocaleString("nl-NL")
+      );
 
     render();
 
     laadArtiestenAfbeeldingen();
 
   } catch (error) {
-    grid.innerHTML =
-      '<div class="no-results">Concertgegevens tijdelijk niet beschikbaar.</div>';
+    grid.innerHTML = `
+      <div class="no-results">
+        Concertgegevens tijdelijk niet beschikbaar.
+      </div>
+    `;
   }
 }
 
