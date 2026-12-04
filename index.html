@@ -21,11 +21,12 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
   background:
     radial-gradient(ellipse at 10% 0%, #38245b, transparent 38%),
     radial-gradient(ellipse at 90% 10%, #19385e, transparent 35%),
     var(--bg);
-  color: white;
+  color: #fff;
   font-family: Arial, sans-serif;
 }
 
@@ -145,7 +146,7 @@ select {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  gap: 18px;
+  gap: 17px;
 }
 
 .card {
@@ -162,50 +163,39 @@ select {
   border-color: #a78bfa80;
 }
 
-.artist-photo {
-  height: 190px;
+.artist-image {
   position: relative;
+  height: 210px;
+  background: linear-gradient(135deg, #39265e, #182d4c, #542b58);
   overflow: hidden;
-  background: linear-gradient(135deg, #49306d, #172c51, #a04476);
 }
 
-.artist-photo img {
+.artist-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: none;
-}
-
-.artist-photo.loaded img {
   display: block;
 }
 
-.artist-photo::after {
-  content: "";
+.image-placeholder {
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 35%, #101528 100%);
-  pointer-events: none;
-}
-
-.photo-label {
-  position: absolute;
-  z-index: 1;
-  bottom: 14px;
-  left: 17px;
-  font-size: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 58px;
   font-weight: bold;
-  letter-spacing: 2px;
-  text-shadow: 0 2px 8px #000;
+  color: #ffffffb5;
+  background: linear-gradient(135deg, #39265e, #182d4c, #542b58);
 }
 
 .card-content {
-  padding: 18px;
+  padding: 20px;
 }
 
 .card h3 {
   font-size: 21px;
-  margin: 0 0 12px;
+  margin: 5px 0 14px;
 }
 
 .status {
@@ -223,90 +213,51 @@ select {
   background: #65e6a320;
 }
 
-.event-poster {
-  position: relative;
-  overflow: hidden;
-  min-height: 220px;
+.event {
   margin-top: 17px;
-  padding: 20px;
+  padding: 15px;
+  background: #090e20;
+  border: 1px solid #ffffff15;
   border-radius: 13px;
-  background:
-    radial-gradient(circle at 85% 15%, #f472b655, transparent 40%),
-    linear-gradient(145deg, #30204e, #111b38 70%);
-  border: 1px solid #ffffff20;
+  border-left: 3px solid var(--green);
 }
 
-.event-poster::before {
-  content: "LIVE";
-  position: absolute;
-  right: -13px;
-  top: 20px;
-  transform: rotate(35deg);
-  font-size: 48px;
-  font-weight: 900;
-  color: #ffffff0c;
+.event h4 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
-.poster-tag {
-  color: #e9d5ff;
-  font-size: 10px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-
-.event-poster h4 {
-  position: relative;
-  font-size: 22px;
-  line-height: 1.25;
-  margin: 15px 0;
-  max-width: 90%;
-}
-
-.poster-detail {
-  color: #d3d5e5;
+.event p {
+  color: #c4c9dc;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
-.event-poster a {
+.event a, .official-link {
   display: inline-block;
-  margin-top: 14px;
-  padding: 10px 13px;
-  background: linear-gradient(90deg, #8b5cf6, #d946ef);
-  color: white;
-  border-radius: 9px;
+  color: #c4b5fd;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: bold;
+  margin-top: 5px;
 }
 
-.event-poster a:hover {
-  filter: brightness(1.15);
+.event a:hover, .official-link:hover {
+  color: var(--pink);
+  text-decoration: underline;
 }
 
 .empty {
   color: var(--muted);
   font-size: 13px;
-  line-height: 1.6;
-  padding: 12px 0;
+  line-height: 1.5;
 }
 
 .card-footer {
   border-top: 1px solid #ffffff18;
   margin-top: 18px;
   padding-top: 13px;
-}
-
-.official-link {
-  color: #c4b5fd;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.official-link:hover {
-  color: var(--pink);
-  text-decoration: underline;
 }
 
 .no-results {
@@ -330,6 +281,7 @@ footer {
   .stats { gap: 7px; }
   .stat strong { font-size: 21px; }
   .stat span { font-size: 10px; }
+  .artist-image { height: 190px; }
 }
 </style>
 </head>
@@ -398,6 +350,17 @@ const searchInput = document.getElementById("search");
 const filterInput = document.getElementById("filter");
 
 let artists = [];
+const artistImages = {};
+
+const wikipediaTitles = {
+  "S3RL": "S3RL",
+  "Icon for Hire": "Icon for Hire",
+  "Lindsey Stirling": "Lindsey Stirling",
+  "Lily Allen": "Lily Allen",
+  "Shakira": "Shakira",
+  "Ado": "Ado (singer)",
+  "Stratovarius": "Stratovarius"
+};
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -419,6 +382,15 @@ function safeUrl(value) {
   }
 }
 
+function initials(name) {
+  return String(name || "?")
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(word => word.charAt(0))
+    .join("")
+    .toUpperCase();
+}
+
 function dateLabel(value) {
   const date = new Date(value + "T12:00:00");
 
@@ -434,50 +406,48 @@ function dateLabel(value) {
   });
 }
 
-/* Wikipedia-afbeeldingen ophalen */
-async function laadArtiestenFotos() {
-  const photos = document.querySelectorAll("[data-photo]");
+async function laadArtiestenAfbeeldingen() {
+  const entries = Object.entries(wikipediaTitles);
 
-  for (const photo of photos) {
-    const artist = photo.dataset.photo;
-
-    const wikipediaNames = {
-      "Ado": "Ado (singer)",
-      "S3RL": "S3RL",
-      "Icon for Hire": "Icon for Hire",
-      "Lindsey Stirling": "Lindsey Stirling",
-      "Lily Allen": "Lily Allen",
-      "Shakira": "Shakira",
-      "Stratovarius": "Stratovarius"
-    };
-
-    const title = wikipediaNames[artist] || artist;
-
+  await Promise.all(entries.map(async ([artist, title]) => {
     try {
-      const endpoint =
-        "https://en.wikipedia.org/w/api.php" +
-        "?action=query&format=json&origin=*" +
-        "&prop=pageimages&piprop=thumbnail&pithumbsize=700" +
-        "&titles=" + encodeURIComponent(title);
+      const url = new URL(
+        "https://en.wikipedia.org/w/api.php"
+      );
 
-      const response = await fetch(endpoint);
-      if (!response.ok) continue;
+      url.search = new URLSearchParams({
+        action: "query",
+        titles: title,
+        prop: "pageimages",
+        format: "json",
+        pithumbsize: "900",
+        redirects: "1",
+        origin: "*"
+      });
+
+      const response = await fetch(url.toString());
+
+      if (!response.ok) return;
 
       const data = await response.json();
-      const pages = data.query.pages;
+      const pages = data.query?.pages || {};
       const page = Object.values(pages)[0];
+      const image = page?.thumbnail?.source;
 
-      if (page && page.thumbnail && page.thumbnail.source) {
-        const image = photo.querySelector("img");
-        image.src = page.thumbnail.source;
-        image.alt = "Afbeelding van " + artist;
-
-        image.onload = () => photo.classList.add("loaded");
+      if (image && safeUrl(image)) {
+        artistImages[artist.toLowerCase()] = {
+          url: image,
+          source: page.fullurl ||
+            "https://en.wikipedia.org/wiki/" +
+            encodeURIComponent(title.replace(/ /g, "_"))
+        };
       }
     } catch (error) {
-      // De kaart blijft zichtbaar met de gekleurde achtergrond.
+      // De kaart blijft zichtbaar met een naam-placeholder.
     }
-  }
+  }));
+
+  render();
 }
 
 function render() {
@@ -517,14 +487,39 @@ function render() {
     const confirmed = artist.status === "Bevestigd";
     const events = artist.events || [];
     const official = safeUrl(artist.official);
+    const image = artistImages[
+      String(artist.name || "").toLowerCase()
+    ];
+
+    const imageMarkup = image
+      ? `
+        <a class="artist-image"
+           href="${esc(image.source)}"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Bron van de afbeelding">
+          <img
+            src="${esc(image.url)}"
+            alt="${esc(artist.name)}"
+            loading="lazy"
+            onerror="this.style.display='none'"
+          >
+          <span class="image-placeholder">
+            ${esc(initials(artist.name))}
+          </span>
+        </a>
+      `
+      : `
+        <div class="artist-image">
+          <span class="image-placeholder">
+            ${esc(initials(artist.name))}
+          </span>
+        </div>
+      `;
 
     return `
       <article class="card">
-
-        <div class="artist-photo" data-photo="${esc(artist.name)}">
-          <img alt="" loading="lazy">
-          <div class="photo-label">ARTIESTENPROFIEL</div>
-        </div>
+        ${imageMarkup}
 
         <div class="card-content">
           <h3>${esc(artist.name)}</h3>
@@ -539,15 +534,10 @@ function render() {
                 const ticket = safeUrl(event.url);
 
                 return `
-                  <div class="event-poster">
-                    <div class="poster-tag">CONCERT IN NEDERLAND</div>
+                  <div class="event">
                     <h4>${esc(event.title || artist.name)}</h4>
-
-                    <div class="poster-detail">
-                      📅 ${esc(dateLabel(event.date))}<br>
-                      📍 ${esc(event.venue)}, ${esc(event.city)}
-                    </div>
-
+                    <p>📅 ${esc(dateLabel(event.date))}</p>
+                    <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
                     ${
                       ticket
                       ? `<a href="${esc(ticket)}"
@@ -579,8 +569,6 @@ function render() {
       </article>
     `;
   }).join("");
-
-  laadArtiestenFotos();
 }
 
 async function laadConcerten() {
@@ -624,6 +612,8 @@ async function laadConcerten() {
         : updated.toLocaleString("nl-NL"));
 
     render();
+
+    laadArtiestenAfbeeldingen();
 
   } catch (error) {
     grid.innerHTML =
