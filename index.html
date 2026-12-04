@@ -606,6 +606,30 @@ function render() {
     }
 
     const imageMarkup = image
+  ? `
+    <div class="artist-image">
+      <img
+        src="${esc(image.url)}"
+        alt="${esc(artist.name)}"
+        style="${imageStyle}"
+        loading="lazy"
+        onerror="
+          this.style.display='none';
+          this.nextElementSibling.hidden=false;
+        "
+      >
+      <span class="image-placeholder" hidden>
+        ${esc(initials(artist.name))}
+      </span>
+    </div>
+  `
+  : `
+    <div class="artist-image">
+      <span class="image-placeholder">
+        ${esc(initials(artist.name))}
+      </span>
+    </div>
+  `;
       ? `
         <a class="artist-image"
            href="${esc(image.source)}"
