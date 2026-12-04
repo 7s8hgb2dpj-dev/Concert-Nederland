@@ -596,7 +596,9 @@ function render() {
             ${
               confirmed
                 ? "✓ JA – BEVESTIGD"
-                : "● Nog niet bevestigd"
+                : hasRumours
+                ? "⚠ GERUCHT – NIET BEVESTIGD"
+                : "● Geen concert gevonden"
             }
           </span>
 
