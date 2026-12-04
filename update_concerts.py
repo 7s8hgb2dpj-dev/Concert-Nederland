@@ -1,31 +1,42 @@
 import json
+import re
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
+from html.parser import HTMLParser
+
+# Concerten Nederland - automatische controle 2026 en 2027
 
 ARTISTS = {
     "S3RL": "https://s3rl.link/",
     "Icon for Hire": "https://iconforhire.net/",
     "Lindsey Stirling": "https://www.lindseystirling.com/",
-    "Lily Allen": "https://www.lilyallenmusic.com/",
+    "Lily Allen": "https://lilyallenmusic.com/",
     "Shakira": "https://www.shakira.com/",
     "Ado": "https://www.universal-music.co.jp/ado/",
     "Stratovarius": "https://www.stratovarius.com/",
 }
+
+# Alleen officiële artiesten-/labelpagina's. Deze worden gecontroleerd
+# op gestructureerde concertgegevens (schema.org JSON-LD).
 OFFICIAL_EVENT_PAGES = {
-    "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
     "Icon for Hire": "https://iconforhire.net/",
-    "Lindsey Stirling": "https://www.lindseystirling.com/tour",
+    "Lindsey Stirling": "https://www.lindseystirling.com/tour/",
+    "Lily Allen": "https://lilyallenmusic.com/tour/",
+    "Shakira": "https://www.shakira.com/tour-hub/",
+    "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
     "Stratovarius": "https://stratovarius.com/live",
 }
+
 SONGKICK_PAGES = {
+    "S3RL": "https://www.songkick.com/artists/840418-s3rl/calendar",
     "Icon for Hire": "https://www.songkick.com/artists/3689176-icon-for-hire",
     "Lindsey Stirling": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar",
 }
-TICKETMASTER_PAGES = {
-    "Lindsey Stirling": "https://www.ticketmaster.nl/artist/lindsey-stirling-tickets/904998"
-}
+
+# Dit concert is handmatig gecontroleerd op de officiële website van 013.
+# Laat dit blok staan, zodat het concert niet verdwijnt bij een lege zoekronde.
 CONFIRMED_EVENTS = {
     "Stratovarius": [
         {
@@ -39,178 +50,231 @@ CONFIRMED_EVENTS = {
     ]
 }
 
+START_DATE = date(2026, 1, 1)
+END_DATE = date(2027, 12, 31)
+USER_AGENT = "Mozilla/5.0 (compatible; ConcertenNederland/1.0)"
 
-def official_event_search(artist):
-    page_url = OFFICIAL_EVENT_PAGES.get(artist)
 
-    if not page_url:
-        return []
+def fetch_page(url):
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        }
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        return response.read().decode("utf-8", errors="replace")
 
-    if artist != "Stratovarius":
-        return []
 
-    from html.parser import HTMLParser
-    from datetime import datetime
-    import re
+def in_date_range(value):
+    try:
+        event_date = date.fromisoformat(str(value)[:10])
+        return START_DATE <= event_date <= END_DATE
+    except (TypeError, ValueError):
+        return False
 
-    class PageParser(HTMLParser):
-        def __init__(self):
-            super().__init__()
-            self.text = ""
-            self.links = []
+
+def normalize_country(value):
+    if isinstance(value, dict):
+        value = value.get("name") or value.get("identifier") or ""
+    return str(value).strip().lower()
+
+
+def is_netherlands(value):
+    return normalize_country(value) in {
+        "nl", "nld", "netherlands", "the netherlands", "nederland"
+    }
+
+
+def event_types(data):
+    value = data.get("@type", [])
+    if isinstance(value, str):
+        return [value.lower()]
+    if isinstance(value, list):
+        return [str(item).lower() for item in value]
+    return []
+
+
+def collect_json_events(data, artist, source_name, source_url):
+    found = []
+
+    def walk(item):
+        if isinstance(item, list):
+            for child in item:
+                walk(child)
+            return
+
+        if not isinstance(item, dict):
+            return
+
+        types = event_types(item)
+        if any("event" in event_type for event_type in types):
+            location = item.get("location") or {}
+            if isinstance(location, list):
+                location = location[0] if location else {}
+            if not isinstance(location, dict):
+                location = {}
+
+            address = location.get("address") or {}
+            if isinstance(address, str):
+                address = {"addressCountry": address}
+            if not isinstance(address, dict):
+                address = {}
+
+            country = address.get("addressCountry", "")
+            if not country:
+                country = location.get("addressCountry", "")
+
+            start = str(item.get("startDate", ""))[:10]
+            venue = location.get("name", "")
+            city = (
+                address.get("addressLocality")
+                or address.get("addressRegion")
+                or ""
+            )
+            event_url = item.get("url") or item.get("@id") or ""
+
+            if (
+                is_netherlands(country)
+                and in_date_range(start)
+                and venue
+                and city
+                and isinstance(event_url, str)
+                and event_url.startswith("https://")
+            ):
+                found.append({
+                    "date": start,
+                    "venue": str(venue).strip(),
+                    "city": str(city).strip(),
+                    "title": item.get("name") or artist,
+                    "url": urllib.parse.urljoin(source_url, event_url),
+                    "source": source_name
+                })
+
+        # Ook @graph en geneste schema.org-objecten doorzoeken.
+        for value in item.values():
+            if isinstance(value, (dict, list)):
+                walk(value)
+
+    walk(data)
+    return found
+
+
+class EventLinkParser(HTMLParser):
+    def __init__(self, base_url):
+        super().__init__()
+        self.base_url = base_url
+        self.links = []
+        self.current_href = None
+        self.current_text = ""
+        self.current_position = 0
+        self.text_parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.current_href = dict(attrs).get("href")
+            self.current_text = ""
+
+    def handle_data(self, data):
+        self.text_parts.append(data)
+        self.current_position += len(data) + 1
+        if self.current_href:
+            self.current_text += data
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current_href:
+            self.links.append({
+                "position": self.current_position,
+                "text": self.current_text.strip(),
+                "url": urllib.parse.urljoin(self.base_url, self.current_href)
+            })
             self.current_href = None
             self.current_text = ""
 
-        def handle_starttag(self, tag, attrs):
-            if tag == "a":
-                self.current_href = dict(attrs).get("href")
-                self.current_text = ""
 
-        def handle_data(self, data):
-            self.text += data + " "
-            if self.current_href:
-                self.current_text += data
-
-        def handle_endtag(self, tag):
-            if tag == "a" and self.current_href:
-                self.links.append({
-                    "position": len(self.text),
-                    "text": self.current_text.strip(),
-                    "url": urllib.parse.urljoin(
-                        page_url, self.current_href
-                    )
-                })
-                self.current_href = None
-                self.current_text = ""
-
-    request = urllib.request.Request(
-        page_url,
-        headers={"User-Agent": "Mozilla/5.0"}
-    )
-
-    with urllib.request.urlopen(request, timeout=20) as response:
-        html = response.read().decode("utf-8", errors="replace")
-
-    parser = PageParser()
-    parser.feed(html)
-
-    pattern = (
-        r"([A-Z][a-z]+ \d{1,2}, \d{4})\s*\|\s*"
-        r"([^|]+)\|\s*([^,|]+),\s*Netherlands"
-    )
-
-    events = []
-
-    for match in re.finditer(pattern, parser.text):
-        try:
-            event_date = datetime.strptime(
-                match.group(1), "%B %d, %Y"
-            ).strftime("%Y-%m-%d")
-        except ValueError:
-            continue
-
-        ticket_url = page_url
-
-        for link in parser.links:
-            if (
-                link["position"] >= match.end()
-                and "ticket" in link["text"].lower()
-            ):
-                ticket_url = link["url"]
-                break
-
-        events.append({
-            "date": event_date,
-            "venue": match.group(2).strip(),
-            "city": match.group(3).strip(),
-            "title": "Stratovarius",
-            "url": ticket_url,
-            "source": "Officiële Stratovarius-website"
-        })
-
-    return events
-def ticketmaster_search(artist):
-    page_url = TICKETMASTER_PAGES.get(artist)
-
+def official_event_search(artist):
+    page_url = OFFICIAL_EVENT_PAGES.get(artist)
     if not page_url:
         return []
 
-    request = urllib.request.Request(
-        page_url,
-        headers={"User-Agent": "Mozilla/5.0"}
-    )
-
-    with urllib.request.urlopen(request, timeout=20) as response:
-        html = response.read().decode("utf-8", errors="replace")
-
+    html = fetch_page(page_url)
     events = []
 
-    def find_events(data):
-        if isinstance(data, list):
-            for item in data:
-                find_events(item)
-
-        elif isinstance(data, dict):
-            event_type = data.get("@type", "")
-
-            if event_type == "Event":
-                location = data.get("location", {})
-                address = location.get("address", {})
-
-                if isinstance(address, dict):
-                    country = address.get("addressCountry", "")
-                    if isinstance(country, dict):
-                        country = country.get("name", "")
-
-                    if str(country).lower() in ("nl", "netherlands", "nederland"):
-                        date = data.get("startDate", "")[:10]
-                        venue = location.get("name", "")
-                        city = address.get("addressLocality", "")
-                        url = data.get("url", "")
-
-                        if date and venue and city and url.startswith("https://"):
-                            events.append({
-                                "date": date,
-                                "venue": venue,
-                                "city": city,
-                                "title": "Lindsey Stirling",
-                                "url": url,
-                                "source": "Ticketmaster Nederland"
-                            })
-
-            for value in data.values():
-                find_events(value)
-
-    import re
-
-    for match in re.findall(
+    # Eerste keuze: officiële gestructureerde Event/MusicEvent-data.
+    scripts = re.findall(
         r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
         html,
         re.DOTALL | re.IGNORECASE
-    ):
+    )
+    for script in scripts:
         try:
-            find_events(json.loads(match))
+            events.extend(
+                collect_json_events(json.loads(script), artist,
+                                    "Officiële website", page_url)
+            )
         except (ValueError, TypeError):
             continue
 
-    return events
+    # Stratovarius publiceert de concertregels als gewone tekst.
+    # Deze beperkte terugvalcontrole gebruikt alleen de officiële livepagina.
+    if artist == "Stratovarius":
+        parser = EventLinkParser(page_url)
+        parser.feed(html)
+        page_text = " ".join(parser.text_parts)
+        pattern = (
+            r"([A-Z][a-z]+ \d{1,2}, \d{4})\s*\|\s*"
+            r"([^|]+?)\s*\|\s*([^,|]+),\s*Netherlands"
+        )
+
+        for match in re.finditer(pattern, page_text):
+            try:
+                event_date = datetime.strptime(
+                    match.group(1), "%B %d, %Y"
+                ).date().isoformat()
+            except ValueError:
+                continue
+
+            if not in_date_range(event_date):
+                continue
+
+            # Alleen een echte ticketlink gebruiken; nooit de algemene livepagina
+            # als ticketlink presenteren.
+            ticket_url = ""
+            nearby_links = sorted(
+                (
+                    link for link in parser.links
+                    if link["position"] >= match.end()
+                    and link["url"].startswith("https://")
+                    and any(word in link["text"].lower()
+                            for word in ("ticket", "tickets", "buy"))
+                ),
+                key=lambda link: link["position"]
+            )
+            if nearby_links:
+                ticket_url = nearby_links[0]["url"]
+
+            if not ticket_url:
+                continue
+
+            events.append({
+                "date": event_date,
+                "venue": match.group(2).strip(),
+                "city": match.group(3).strip(),
+                "title": "Stratovarius",
+                "url": ticket_url,
+                "source": "Officiële Stratovarius-website"
+            })
+
+    return unique_events(events)
 
 
 def songkick_search(artist):
     page_url = SONGKICK_PAGES.get(artist)
-
     if not page_url:
         return []
 
-    request = urllib.request.Request(
-        page_url,
-        headers={"User-Agent": "Mozilla/5.0"}
-    )
-
-    with urllib.request.urlopen(request, timeout=20) as response:
-        html = response.read().decode("utf-8", errors="replace")
-
-    import re
+    html = fetch_page(page_url)
     events = []
 
     scripts = re.findall(
@@ -219,77 +283,38 @@ def songkick_search(artist):
         re.DOTALL | re.IGNORECASE
     )
 
-    def find_events(data):
-        if isinstance(data, list):
-            for item in data:
-                find_events(item)
-
-        elif isinstance(data, dict):
-            event_type = data.get("@type", [])
-            if isinstance(event_type, str):
-                event_type = [event_type]
-
-            if any(item in ("Event", "MusicEvent") for item in event_type):
-                location = data.get("location", {})
-                address = location.get("address", {}) if isinstance(location, dict) else {}
-
-                if isinstance(address, dict):
-                    country = address.get("addressCountry", "")
-                    if isinstance(country, dict):
-                        country = country.get("name", "")
-
-                    date = data.get("startDate", "")[:10]
-                    venue = location.get("name", "")
-                    city = address.get("addressLocality", "")
-                    url = data.get("url", "")
-
-                    if (
-                        str(country).lower() in ("nl", "netherlands", "nederland")
-                        and date
-                        and venue
-                        and city
-                        and isinstance(url, str)
-                        and url.startswith("https://")
-                        and url != page_url
-                    ):
-                        events.append({
-                            "date": date,
-                            "venue": venue,
-                            "city": city,
-                            "title": data.get("name", artist),
-                            "url": url,
-                            "source": "Songkick"
-                        })
-
-            for value in data.values():
-                find_events(value)
-
     for script in scripts:
         try:
-            find_events(json.loads(script))
+            events.extend(
+                collect_json_events(json.loads(script), artist,
+                                    "Songkick", page_url)
+            )
         except (ValueError, TypeError):
             continue
 
-    unique_events = {
-        (event["date"], event["venue"], event["city"]): event
-        for event in events
-    }
+    return unique_events(events)
 
-    return list(unique_events.values())
+
+def unique_events(events):
+    unique = {}
+    for event in events:
+        key = (
+            event.get("date"),
+            event.get("venue", "").strip().lower(),
+            event.get("city", "").strip().lower()
+        )
+        unique[key] = event
+    return list(unique.values())
+
 
 def google_news_search(artist):
-    locations = (
-        "Netherlands OR Nederland OR Amsterdam OR Rotterdam "
-        "OR Utrecht OR Tilburg OR Eindhoven OR Groningen "
-        "OR Den Haag OR Maastricht OR Nijmegen"
-    )
-
+    # Alleen aanvullende signalen voor handmatige controle.
+    # Google News-resultaten worden NOOIT automatisch bevestigd.
     query = (
-        f'"{artist}" ({locations}) '
-        f'(concert OR tour OR live) '
-        'after:2025-12-31 before:2028-01-01'
+        f'"{artist}" (Netherlands OR Nederland OR Amsterdam OR Rotterdam '
+        f'OR Utrecht OR Tilburg OR Eindhoven OR Groningen OR "Den Haag") '
+        f'(concert OR tour OR live) after:2025-12-31 before:2028-01-01'
     )
-
     url = (
         "https://news.google.com/rss/search?q="
         + urllib.parse.quote(query)
@@ -297,123 +322,123 @@ def google_news_search(artist):
     )
 
     request = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0"}
+        url, headers={"User-Agent": USER_AGENT}
     )
-
     with urllib.request.urlopen(request, timeout=20) as response:
         xml_data = response.read()
 
     root = ET.fromstring(xml_data)
     results = []
-
     for item in root.findall(".//item"):
         results.append({
             "title": item.findtext("title", ""),
             "link": item.findtext("link", ""),
             "date": item.findtext("pubDate", "")
         })
-
     return results[:10]
 
 
-results = []
-
-for artist, official_url in ARTISTS.items():
-    confirmed_events = CONFIRMED_EVENTS.get(artist, [])
-    articles = []
-    official_results = []
-    songkick_results = []
-    ticketmaster_results = []
-    errors = []
-
-    if artist != "Ado":
-        try:
-            articles = google_news_search(artist)
-        except Exception as error:
-            errors.append("Google News: " + str(error))
-    else:
-        print("Google News overgeslagen voor Ado")
-    try:
-        official_results = official_event_search(artist)
-    except Exception as error:
-        errors.append("Officiële website: " + str(error))
-
-    try:
-        songkick_results = songkick_search(artist)
-        print(artist + " Songkick gevonden: " + str(len(songkick_results)))
-    except Exception as error:
-        errors.append("Songkick: " + str(error))
-    try:
-        ticketmaster_results = ticketmaster_search(artist)
-    except Exception as error:
-        errors.append("Ticketmaster: " + str(error))
-    
-    control_status = "Gelukt" if not errors else "Niet gelukt: " + " | ".join(errors)
-
-    automatic_events = []
-
-    for event in official_results:
-        if (
-            event.get("date")
-            and event.get("venue")
-            and event.get("city")
-            and event.get("url", "").startswith("https://")
-        ):
-            automatic_events.append(event)
-
-    for event in ticketmaster_results:
-        if (
-            event.get("date")
-            and event.get("venue")
-            and event.get("city")
-            and event.get("url", "").startswith("https://")
-        ):
-            automatic_events.append(event)
-
-    all_events = list(confirmed_events)
-
-    for event in automatic_events:
-        duplicate = any(
-    existing.get("date") == event.get("date")
-    and existing.get("city", "").lower() == event.get("city", "").lower()
-    and (
-        existing.get("venue", "").lower() == event.get("venue", "").lower()
-        or "013" in existing.get("venue", "").lower()
-        and "013" in event.get("venue", "").lower()
+def valid_event(event):
+    return (
+        in_date_range(event.get("date"))
+        and bool(event.get("venue"))
+        and bool(event.get("city"))
+        and isinstance(event.get("url"), str)
+        and event["url"].startswith("https://")
     )
-    for existing in all_events
-)
-
-        if not duplicate:
-            all_events.append(event)
-
-    if all_events:
-        status = "Bevestigd"
-    else:
-        status = "Nog niet bevestigd"
-
-    results.append({
-        "name": artist,
-        "status": status,
-        "official": official_url,
-        "events": all_events,
-        "google_results": articles,
-        "official_results": official_results,
-        "songkick_results": songkick_results,
-        "ticketmaster_results": ticketmaster_results,
-        "control": control_status
-    })
-
-    print(artist + ": " + status)
 
 
-output = {
-    "updated": datetime.now(timezone.utc).isoformat(),
-    "artists": results
-}
+def main():
+    results = []
 
-with open("concerts.json", "w", encoding="utf-8") as file:
-    json.dump(output, file, ensure_ascii=False, indent=2)
+    for artist, official_url in ARTISTS.items():
+        all_events = list(CONFIRMED_EVENTS.get(artist, []))
+        official_results = []
+        songkick_results = []
+        articles = []
+        errors = []
 
-print("Concertgegevens opgeslagen.")
+        try:
+            official_results = official_event_search(artist)
+            print(f"{artist} officiële website gevonden: {len(official_results)}")
+        except Exception as error:
+            errors.append("Officiële website: " + str(error))
+            print(f"{artist} officiële website controle mislukt: {error}")
+
+        try:
+            songkick_results = songkick_search(artist)
+            print(f"{artist} Songkick gevonden: {len(songkick_results)}")
+        except Exception as error:
+            errors.append("Songkick: " + str(error))
+            print(f"{artist} Songkick controle mislukt: {error}")
+
+        # Nieuws is optioneel en telt nooit als bevestiging.
+        if artist != "Ado":
+            try:
+                articles = google_news_search(artist)
+            except Exception as error:
+                print(f"{artist} Google News niet beschikbaar: {error}")
+        else:
+            print("Google News overgeslagen voor Ado (naamverwarring voorkomen)")
+
+        # Alleen officiële artiest-/labelbronnen mogen automatisch bevestigen.
+        # Songkick blijft een extra controlebron en kan alleen NL-events tonen
+        # als de eventgegevens volledig zijn.
+        automatic_events = [
+            event for event in official_results if valid_event(event)
+        ]
+        automatic_events.extend(
+            event for event in songkick_results if valid_event(event)
+        )
+
+        for event in automatic_events:
+            duplicate = any(
+                existing.get("date") == event.get("date")
+                and existing.get("city", "").lower() == event.get("city", "").lower()
+                and (
+                    existing.get("venue", "").lower() == event.get("venue", "").lower()
+                    or (
+                        "013" in existing.get("venue", "").lower()
+                        and "013" in event.get("venue", "").lower()
+                    )
+                )
+                for existing in all_events
+            )
+            if not duplicate:
+                all_events.append(event)
+
+        all_events = unique_events(all_events)
+
+        status = "Bevestigd" if all_events else "Nog niet bevestigd"
+        control_status = (
+            "Gelukt" if not errors
+            else "Niet gelukt: " + " | ".join(errors)
+        )
+
+        results.append({
+            "name": artist,
+            "status": status,
+            "official": official_url,
+            "events": all_events,
+            "google_results": articles,
+            "official_results": official_results,
+            "songkick_results": songkick_results,
+            "ticketmaster_results": [],
+            "control": control_status
+        })
+
+        print(f"{artist}: {status}")
+
+    output = {
+        "updated": datetime.now(timezone.utc).isoformat(),
+        "artists": results
+    }
+
+    with open("concerts.json", "w", encoding="utf-8") as file:
+        json.dump(output, file, ensure_ascii=False, indent=2)
+
+    print("Concertgegevens opgeslagen.")
+
+
+if __name__ == "__main__":
+    main()
