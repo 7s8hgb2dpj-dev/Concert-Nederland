@@ -163,18 +163,22 @@ select {
   border-color: #a78bfa80;
 }
 
+
 .artist-image {
   position: relative;
-  height: 210px;
-  background: linear-gradient(135deg, #39265e, #182d4c, #542b58);
+  display: block;
+  width: 100%;
+  height: 160px;
   overflow: hidden;
+  background: linear-gradient(135deg, #39265e, #182d4c, #542b58);
 }
 
 .artist-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  object-position: center;
 }
 
 .image-placeholder {
