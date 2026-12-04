@@ -372,7 +372,7 @@ def main():
             errors.append("Songkick: " + str(error))
             print(f"{artist} Songkick controle mislukt: {error}")
 
-            # Nieuws is optioneel en telt nooit als bevestiging.
+        # Nieuws is optioneel en telt nooit als bevestiging.
         if artist == "Ado":
             print("Google News overgeslagen voor Ado (naamverwarring).")
         else:
