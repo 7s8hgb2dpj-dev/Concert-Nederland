@@ -228,7 +228,7 @@ def songkick_search(artist):
             event_type = data.get("@type", [])
             if isinstance(event_type, str):
                 event_type = [event_type]
-(
+
             if any(item in ("Event", "MusicEvent") for item in event_type):
                 location = data.get("location", {})
                 address = location.get("address", {}) if isinstance(location, dict) else {}
