@@ -341,6 +341,7 @@ for artist, official_url in ARTISTS.items():
 
     try:
         songkick_results = songkick_search(artist)
+        print(artist + " Songkick gevonden: " + str(len(songkick_results)))
     except Exception as error:
         errors.append("Songkick: " + str(error))
     try:
