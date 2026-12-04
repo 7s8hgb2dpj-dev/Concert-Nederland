@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T17:29:15.145339+00:00",
+  "updated": "2026-12-04T06:58:12.319996+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -21,10 +21,19 @@
       "official_results": [],
       "songkick_results": [
         {
+          "date": "2026-11-12",
           "source": "Songkick",
-          "url": "https://www.songkick.com/artists/3689176-icon-for-hire",
-          "page_loaded": true,
-          "mentions_artist": true
+          "url": "https://www.songkick.com/artists/3689176-icon-for-hire"
+        },
+        {
+          "date": "2026-11-11",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/3689176-icon-for-hire"
+        },
+        {
+          "date": "2026-11-13",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/3689176-icon-for-hire"
         }
       ],
       "ticketmaster_results": [],
@@ -37,7 +46,98 @@
       "events": [],
       "google_results": [],
       "official_results": [],
-      "songkick_results": [],
+      "songkick_results": [
+        {
+          "date": "2026-12-03",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-13",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-05",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-02",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2027-01-29",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-19",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-15",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-09",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-18",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-16",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-01",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-07",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        },
+        {
+          "date": "2026-12-08",
+          "source": "Songkick",
+          "url": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar"
+        }
+      ],
       "ticketmaster_results": [],
       "control": "Niet gelukt: Ticketmaster: HTTP Error 403: Forbidden"
     },
@@ -92,11 +192,6 @@
           "title": "Maite Hontelé vindt liefde voor muziek terug na burn-out: 'De trompetkoffer bleef jaren dicht' - Omroep West",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQmV5ZWlrNnhGeHZnYmN2bnpTREhFSk1BRmplR0dvYjA2SnhGeFJMajNGS0x0OUttNUhWRXRJYzJHOFJ4X1FEQmRFR21ZX3NNOUFjWllPWXJscXFZVHJXRWt3QVVuTkxwY2NacW9ZZjYwRnFULTYwTmlsLXpTWmJidmZWY240SDZnRHlQa0hLdG1DUXBBODB3UjFTQk1kdEo4UjZ0Y3hodktReUR1cHVTbTdVVk1OQVNLMzhMbHNnT0FKbDRINURpZ2tmRGs0dw?oc=5",
           "date": "Mon, 29 Jun 2026 07:00:00 GMT"
-        },
-        {
-          "title": "FIFA kondigt volgende wereldster aan voor halftime-show van WK-finale - VoetbalPrimeur",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQSWxNbDY1Vm5rQ2Z1emJhRTVITGpGb2tsNTdJR0JhWWtQaXU2enNMa0U1R21aZzZoNkVjcTJlZ2NvaGhVQXNXUXJFZUNpRFljaHQyMzZLbTRsMlBPYVlVbzEybnhrcWotcmlqRVR2Q2s0cUJHTE9La3lBTjIwVEJ6NnQ5czM3Wk9DalVWbUdQMjRqREhFcHN2MEdpRGdYY00xREhVYW5uN1locXJHaVNOSg?oc=5",
-          "date": "Wed, 08 Jul 2026 07:00:00 GMT"
         },
         {
           "title": "Sky Radio: Son Mieux zingt hits van Adele en Shakira in ‘Zing het woord dat je hoort’ - KIJK",
