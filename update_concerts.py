@@ -384,6 +384,9 @@ def main():
         # Alleen officiële artiest-/labelbronnen mogen automatisch bevestigen.
         # Songkick blijft een extra controlebron en kan alleen NL-events tonen
         # als de eventgegevens volledig zijn.
+                # Alleen officiële artiest-/labelbronnen mogen automatisch bevestigen.
+        # Songkick wordt uitsluitend als extra controlesignaal opgeslagen
+        # en kan nooit zelfstandig een concert als bevestigd markeren.
         automatic_events = [
             event for event in official_results if valid_event(event)
         ]
