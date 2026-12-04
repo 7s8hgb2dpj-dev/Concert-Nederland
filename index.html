@@ -630,36 +630,7 @@ function render() {
       </span>
     </div>
   `;
-        <a class="artist-image"
-           href="${esc(image.source)}"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Bron van de afbeelding">
-
-          <img
-            src="${esc(image.url)}"
-            alt="${esc(artist.name)}"
-            style="${imageStyle}"
-            loading="lazy"
-            onerror="
-              this.style.display='none';
-              this.nextElementSibling.hidden=false;
-            "
-          >
-
-          <span class="image-placeholder" hidden>
-            ${esc(initials(artist.name))}
-          </span>
-        </a>
-      `
-      : `
-        <div class="artist-image">
-          <span class="image-placeholder">
-            ${esc(initials(artist.name))}
-          </span>
-        </div>
-      `;
-
+    
     const eventMarkup = events.length
       ? events.map(event => {
           const ticket = safeUrl(event.url);
