@@ -195,6 +195,7 @@ def ticketmaster_search(artist):
 
     return events
 
+
 def songkick_search(artist):
     page_url = SONGKICK_PAGES.get(artist)
 
@@ -212,18 +213,69 @@ def songkick_search(artist):
     import re
     events = []
 
-    pattern = r'"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})'
+    scripts = re.findall(
+        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        html,
+        re.DOTALL | re.IGNORECASE
+    )
 
-    dates = re.findall(pattern, html)
+    def find_events(data):
+        if isinstance(data, list):
+            for item in data:
+                find_events(item)
 
-    for date in set(dates):
-        events.append({
-            "date": date,
-            "source": "Songkick",
-            "url": page_url
-        })
+        elif isinstance(data, dict):
+            event_type = data.get("@type", [])
+            if isinstance(event_type, str):
+                event_type = [event_type]
 
-    return events
+            if "Event" in event_type:
+                location = data.get("location", {})
+                address = location.get("address", {}) if isinstance(location, dict) else {}
+
+                if isinstance(address, dict):
+                    country = address.get("addressCountry", "")
+                    if isinstance(country, dict):
+                        country = country.get("name", "")
+
+                    date = data.get("startDate", "")[:10]
+                    venue = location.get("name", "")
+                    city = address.get("addressLocality", "")
+                    url = data.get("url", "")
+
+                    if (
+                        str(country).lower() in ("nl", "netherlands", "nederland")
+                        and date
+                        and venue
+                        and city
+                        and isinstance(url, str)
+                        and url.startswith("https://")
+                        and url != page_url
+                    ):
+                        events.append({
+                            "date": date,
+                            "venue": venue,
+                            "city": city,
+                            "title": data.get("name", artist),
+                            "url": url,
+                            "source": "Songkick"
+                        })
+
+            for value in data.values():
+                find_events(value)
+
+    for script in scripts:
+        try:
+            find_events(json.loads(script))
+        except (ValueError, TypeError):
+            continue
+
+    unique_events = {
+        (event["date"], event["venue"], event["city"]): event
+        for event in events
+    }
+
+    return list(unique_events.values())
 
 def google_news_search(artist):
     locations = (
