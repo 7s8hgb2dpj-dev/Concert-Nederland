@@ -429,6 +429,7 @@ footer a:hover { text-decoration: underline; }
   Controleer altijd de officiële bron voor de laatste informatie.
 </footer>
 
+
 <script>
 const grid = document.getElementById("concerten");
 const searchInput = document.getElementById("search");
@@ -447,6 +448,7 @@ const wikipediaTitles = {
   "Stratovarius": "Stratovarius"
 };
 
+/* HTML-tekens veilig weergeven */
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -457,6 +459,7 @@ function esc(value) {
   }[char]));
 }
 
+/* Veilige links controleren */
 function safeUrl(value) {
   try {
     const url = new URL(value);
@@ -469,6 +472,7 @@ function safeUrl(value) {
   }
 }
 
+/* Initialen maken voor ontbrekende foto's */
 function initials(name) {
   return String(name || "?")
     .split(/\s+/)
@@ -478,6 +482,7 @@ function initials(name) {
     .toUpperCase();
 }
 
+/* Datum netjes weergeven */
 function dateLabel(value) {
   if (!value) return "Datum volgt";
 
@@ -516,6 +521,7 @@ async function laadArtiestenAfbeeldingen() {
       });
 
       const response = await fetch(url.toString());
+
       if (!response.ok) return;
 
       const data = await response.json();
@@ -525,20 +531,21 @@ async function laadArtiestenAfbeeldingen() {
 
       if (image && safeUrl(image)) {
         artistImages[artist.toLowerCase()] = {
-          url: image,
-          source:
-            "https://en.wikipedia.org/wiki/" +
-            encodeURIComponent(title.replace(/ /g, "_"))
+          url: image
         };
       }
+
     } catch (error) {
-      console.warn("Afbeelding kon niet worden opgehaald:", artist);
+      console.warn(
+        "Afbeelding kon niet worden opgehaald:",
+        artist
+      );
     }
   }));
 
+  /* Ado-afbeelding */
   artistImages["ado"] = {
-    url: "https://shorefire.com/images/uploads/gallery/OLD%21_Ado_artistimage_mid.png",
-    source: "https://shorefire.com/images/uploads/gallery/OLD%21_Ado_artistimage_mid.png"
+    url: "https://shorefire.com/images/uploads/gallery/OLD%21_Ado_artistimage_mid.png"
   };
 
   render();
@@ -553,7 +560,7 @@ function render() {
     const events = artist.events || [];
     const rumours = artist.possible_results || [];
 
-    const text = [
+    const searchableText = [
       artist.name,
       ...events.flatMap(event => [
         event.title,
@@ -566,7 +573,7 @@ function render() {
     const confirmed = artist.status === "Bevestigd";
     const hasRumours = rumours.length > 0;
 
-    return text.includes(query) &&
+    return searchableText.includes(query) &&
       (
         mode === "all" ||
         (mode === "confirmed" && confirmed) ||
@@ -599,38 +606,43 @@ function render() {
 
     let imageStyle = "";
 
+    /* Bestaande uitsnedes behouden */
     if (artistName === "lindsey stirling") {
-      imageStyle = "object-position:center top;transform:translateY(-10%) scale(1.15);transform-origin:center top;";
+      imageStyle =
+        "object-position:center top;transform:translateY(-10%) scale(1.15);transform-origin:center top;";
     } else if (artistName === "ado") {
-      imageStyle = "object-position:center 24%;transform:scale(2.3);transform-origin:center 25%;";
+      imageStyle =
+        "object-position:center 24%;transform:scale(2.3);transform-origin:center 25%;";
     }
 
+    /* Foto's zijn niet aanklikbaar */
     const imageMarkup = image
-  ? `
-    <div class="artist-image">
-      <img
-        src="${esc(image.url)}"
-        alt="${esc(artist.name)}"
-        style="${imageStyle}"
-        loading="lazy"
-        onerror="
-          this.style.display='none';
-          this.nextElementSibling.hidden=false;
-        "
-      >
-      <span class="image-placeholder" hidden>
-        ${esc(initials(artist.name))}
-      </span>
-    </div>
-  `
-  : `
-    <div class="artist-image">
-      <span class="image-placeholder">
-        ${esc(initials(artist.name))}
-      </span>
-    </div>
-  `;
-    
+      ? `
+        <div class="artist-image">
+          <img
+            src="${esc(image.url)}"
+            alt="${esc(artist.name)}"
+            style="${imageStyle}"
+            loading="lazy"
+            onerror="
+              this.style.display='none';
+              this.nextElementSibling.hidden=false;
+            "
+          >
+          <span class="image-placeholder" hidden>
+            ${esc(initials(artist.name))}
+          </span>
+        </div>
+      `
+      : `
+        <div class="artist-image">
+          <span class="image-placeholder">
+            ${esc(initials(artist.name))}
+          </span>
+        </div>
+      `;
+
+    /* Bevestigde concerten */
     const eventMarkup = events.length
       ? events.map(event => {
           const ticket = safeUrl(event.url);
@@ -664,12 +676,14 @@ function render() {
         </p>
       `;
 
+    /* Onbevestigde berichten en geruchten */
     const rumourMarkup = rumours.map(article => {
       const source = safeUrl(article.link);
 
       return `
         <div class="event rumour">
           <h4>⚠ ${esc(article.title)}</h4>
+
           ${
             source
               ? `
@@ -685,6 +699,7 @@ function render() {
       `;
     }).join("");
 
+    /* Artiestenkaart */
     return `
       <article class="card">
         ${imageMarkup}
@@ -741,6 +756,7 @@ async function laadConcerten() {
       ? data.artists
       : [];
 
+    /* Aantallen berekenen */
     const events = artists.reduce(
       (sum, artist) =>
         sum + (artist.events || []).length,
@@ -751,6 +767,7 @@ async function laadConcerten() {
       artist => artist.status === "Bevestigd"
     ).length;
 
+    /* Aantallen op de website tonen */
     document.getElementById("artistCount").textContent =
       artists.length;
 
@@ -760,6 +777,7 @@ async function laadConcerten() {
     document.getElementById("confirmedCount").textContent =
       confirmed;
 
+    /* Laatste controledatum */
     const updated = new Date(data.updated);
 
     document.getElementById("updated").textContent =
@@ -770,7 +788,10 @@ async function laadConcerten() {
           : updated.toLocaleString("nl-NL")
       );
 
+    /* Artiesten tonen */
     render();
+
+    /* Foto's ophalen */
     laadArtiestenAfbeeldingen();
 
   } catch (error) {
@@ -785,11 +806,14 @@ async function laadConcerten() {
   }
 }
 
+/* Zoekfunctie en filters */
 searchInput.addEventListener("input", render);
 filterInput.addEventListener("change", render);
 
+/* Website starten */
 laadConcerten();
 </script>
+
 
 </body>
 </html>
