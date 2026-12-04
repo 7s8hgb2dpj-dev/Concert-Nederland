@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T07:36:11.144838+00:00",
+  "updated": "2026-12-04T07:38:15.609979+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -135,7 +135,7 @@
       ],
       "songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Niet gelukt: Google News: HTTP Error 429: Too Many Requests"
+      "control": "Gelukt"
     }
   ]
 }
