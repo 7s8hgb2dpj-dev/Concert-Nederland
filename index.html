@@ -539,6 +539,7 @@ function render() {
 
   grid.innerHTML = visible.map(artist => {
     const confirmed = artist.status === "Bevestigd";
+    const hasRumours = (artist.possible_results || []).length > 0;
     const events = artist.events || [];
     const official = safeUrl(artist.official);
 
