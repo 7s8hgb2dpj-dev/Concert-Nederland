@@ -557,7 +557,13 @@ function render() {
           <img
             src="${esc(image.url)}"
             alt="${esc(artist.name)}"
-            style="${String(artist.name || '').toLowerCase() === 'lindsey stirling' ? 'object-position: center top; transform: translateY(-10%) scale(1.15); transform-origin: center top;' : ''}"
+            style="${
+  String(artist.name || '').toLowerCase() === 'lindsey stirling'
+    ? 'object-position: center top; transform: translateY(-10%) scale(1.15); transform-origin: center top;'
+    : String(artist.name || '').toLowerCase() === 'ado'
+      ? 'object-position: center 24%; transform: scale(2.3); transform-origin: center 25%;'
+      : ''
+}"
             loading="lazy"
             onerror="
               this.style.display='none';
