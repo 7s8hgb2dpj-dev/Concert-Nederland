@@ -380,7 +380,24 @@ def main():
                 articles = google_news_search(artist)
             except Exception as error:
                 print(f"{artist} Google News niet beschikbaar: {error}")
+        # Alleen nieuws met een duidelijke concert- en Nederland-verwijzing tonen.
+        concert_words = (
+            "concert", "tour", "live", "festival",
+            "optreden", "show"
+        )
+        netherlands_words = (
+            "nederland", "netherlands", "amsterdam",
+            "rotterdam", "utrecht", "tilburg",
+            "eindhoven", "groningen", "den haag"
+        )
 
+        possible_results = [
+            article for article in articles
+            if any(word in article.get("title", "").lower()
+                   for word in concert_words)
+            and any(word in article.get("title", "").lower()
+                    for word in netherlands_words)
+        ]
         # Alleen officiële bronnen mogen automatisch bevestigen.
         # Songkick is uitsluitend een extra controlebron.
         automatic_events = [
