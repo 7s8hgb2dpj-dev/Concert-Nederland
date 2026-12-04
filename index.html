@@ -661,16 +661,19 @@ function render() {
                 }).join("")
               : ""
           }
-                    ${official ? `
-                  <a class="official-link"
-                     href="${esc(official)}"
-                     target="_blank"
-                     rel="noopener noreferrer">
-                    Officiële website ↗
-                  </a>
-                </div>
+                              ${
+            official
+              ? `
+                <a class="official-link"
+                   href="${esc(official)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  Officiële website ↗
+                </a>
               `
               : ""
+          }
+        </div>
           }
         </div>
       </article>
