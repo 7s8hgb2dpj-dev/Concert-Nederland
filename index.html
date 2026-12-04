@@ -4,138 +4,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b18">
-<title>Concerten Nederland 2026–2027</title>
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="Ontdek Nederlandse concerten van je favoriete artiesten in 2026 en 2027.">
+<title>Concerten Nederland | Concertagenda 2026–2027</title>
 
 <style>
 :root {
-  --bg: #090b18;
-  --panel: #171c33;
-  --purple: #a78bfa;
-  --pink: #f472b6;
-  --green: #65e6a3;
-  --muted: #a9aec7;
+  color-scheme: dark;
+  --bg: #080b14;
+  --panel: #111827;
+  --panel-light: #172236;
+  --line: #29374d;
+  --purple: #b7a0ff;
+  --pink: #f0abfc;
+  --green: #6ee7b7;
+  --yellow: #fcd477;
+  --muted: #9aa8bd;
 }
 
 * { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 10% 0%, #38245b, transparent 38%),
-    radial-gradient(ellipse at 90% 10%, #19385e, transparent 35%),
+    radial-gradient(ellipse at 50% -15%, #29345b 0, transparent 48%),
     var(--bg);
-  color: #fff;
-  font-family: Arial, sans-serif;
+  color: #f8fafc;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 header {
   text-align: center;
-  padding: 55px 20px 35px;
+  padding: 68px 20px 45px;
+  border-bottom: 1px solid #ffffff0d;
 }
 
 .eyebrow {
   display: inline-block;
-  padding: 8px 15px;
-  border: 1px solid #ffffff30;
-  border-radius: 30px;
-  color: #ded6ff;
-  font-size: 12px;
-  letter-spacing: 2px;
+  padding: 9px 15px;
+  border: 1px solid #a78bfa45;
+  border-radius: 999px;
+  color: #ded3ff;
+  background: #a78bfa12;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
 }
 
 h1 {
-  font-size: clamp(38px, 8vw, 65px);
-  margin: 20px 0 12px;
-  letter-spacing: -2px;
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 1.05;
+  margin: 23px 0 15px;
+  letter-spacing: -2.8px;
+  font-weight: 800;
 }
 
 h1 span {
-  background: linear-gradient(90deg, #c4b5fd, #f9a8d4, #93c5fd);
+  background: linear-gradient(95deg, #c4b5fd, #f0abfc 55%, #93c5fd);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .subtitle {
-  color: var(--muted);
-  line-height: 1.6;
+  color: #b2bfd2;
+  line-height: 1.7;
+  font-size: 15px;
+  max-width: 560px;
+  margin: auto;
 }
 
 .updated {
-  color: #9299b5;
+  color: #8493aa;
   font-size: 12px;
-  margin-top: 20px;
+  margin-top: 23px;
 }
 
 main {
-  width: min(1100px, calc(100% - 30px));
+  width: min(1120px, calc(100% - 36px));
   margin: auto;
-  padding-bottom: 60px;
+  padding: 32px 0 70px;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 20px 0 25px;
+  gap: 14px;
+  margin-bottom: 28px;
 }
 
 .stat {
-  background: #ffffff0c;
-  border: 1px solid #ffffff18;
-  border-radius: 15px;
-  padding: 16px 5px;
+  background: linear-gradient(145deg, #172236, #101827);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 21px 10px;
   text-align: center;
+  box-shadow: 0 12px 30px #00000020;
 }
 
 .stat strong {
   display: block;
-  font-size: 25px;
+  font-size: 28px;
+  margin-bottom: 5px;
 }
 
 .stat span {
   color: var(--muted);
   font-size: 12px;
+  font-weight: 600;
 }
 
 .toolbar {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
 }
 
 input, select {
-  min-height: 46px;
-  background: var(--panel);
-  border: 1px solid #ffffff25;
-  border-radius: 12px;
+  min-height: 49px;
+  background: #0b1220;
+  border: 1px solid #344258;
+  border-radius: 11px;
   color: white;
-  padding: 10px 14px;
+  padding: 11px 14px;
+  font: inherit;
   font-size: 14px;
+  outline: none;
 }
 
 input {
-  flex: 1 1 230px;
+  flex: 1 1 260px;
   min-width: 0;
 }
 
 select {
-  flex: 0 1 220px;
+  flex: 0 1 235px;
+  cursor: pointer;
+}
+
+input:focus, select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px #a78bfa20;
 }
 
 .section-heading {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
-  margin-bottom: 15px;
+  margin: 0 2px 18px;
 }
 
 .section-heading h2 {
   font-size: 21px;
+  letter-spacing: -.4px;
+  margin: 0;
 }
 
 .section-heading p {
@@ -145,33 +177,32 @@ select {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  gap: 17px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
 }
 
 .card {
   overflow: hidden;
-  background: linear-gradient(145deg, #202642, #12172b);
-  border: 1px solid #ffffff18;
+  background: linear-gradient(155deg, #172236, #101827 78%);
+  border: 1px solid #2a3950;
   border-radius: 18px;
-  box-shadow: 0 12px 30px #00000030;
-  transition: transform .2s, border-color .2s;
+  box-shadow: 0 14px 34px #00000024;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: #a78bfa80;
+  box-shadow: 0 18px 38px #00000038;
 }
 
-/* Artiestenfoto's */
 .artist-image {
   position: relative;
   display: block;
   width: 100%;
-  height: 150px;
-  max-height: 150px;
+  height: 174px;
   overflow: hidden;
-  background: linear-gradient(135deg, #39265e, #182d4c, #542b58);
+  background: linear-gradient(135deg, #30294e, #18304a, #492c50);
 }
 
 .artist-image img {
@@ -191,59 +222,63 @@ select {
   justify-content: center;
   align-items: center;
   font-size: 58px;
-  font-weight: bold;
+  font-weight: 800;
   color: #ffffffb5;
-  background: transparent;
-  z-index: 0;
 }
 
-.image-placeholder[hidden] {
-  display: none;
-}
+.image-placeholder[hidden] { display: none; }
 
-.card-content {
-  padding: 20px;
-}
+.card-content { padding: 21px; }
 
 .card h3 {
   font-size: 21px;
-  margin: 5px 0 14px;
+  letter-spacing: -.35px;
+  margin: 3px 0 14px;
 }
 
 .status {
-  display: inline-block;
-  border-radius: 30px;
-  padding: 7px 11px;
-  font-size: 11px;
-  font-weight: bold;
-  background: #ffffff10;
-  color: #facc75;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 8px 11px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .35px;
+  background: #fbbf2415;
+  color: var(--yellow);
+  border: 1px solid #fbbf2430;
 }
 
 .status.yes {
   color: var(--green);
-  background: #65e6a320;
+  background: #6ee7b715;
+  border-color: #6ee7b738;
 }
 
 .event {
-  margin-top: 17px;
+  margin-top: 16px;
   padding: 15px;
-  background: #090e20;
-  border: 1px solid #ffffff15;
+  background: #0b1422;
+  border: 1px solid #2a3950;
   border-radius: 13px;
   border-left: 3px solid var(--green);
 }
 
+.event.rumour {
+  border-left-color: var(--yellow);
+}
+
 .event h4 {
-  margin: 0 0 12px;
+  margin: 0 0 11px;
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .event p {
-  color: #c4c9dc;
+  color: #bdc9d9;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
+  margin: 7px 0;
 }
 
 .event a, .official-link {
@@ -251,8 +286,8 @@ select {
   color: #c4b5fd;
   text-decoration: none;
   font-size: 13px;
-  font-weight: bold;
-  margin-top: 5px;
+  font-weight: 700;
+  margin-top: 7px;
 }
 
 .event a:hover, .official-link:hover {
@@ -263,62 +298,68 @@ select {
 .empty {
   color: var(--muted);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-.card-footer {
-  border-top: 1px solid #ffffff18;
+.official-link {
   margin-top: 18px;
-  padding-top: 13px;
 }
 
 .no-results {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 35px;
-  border: 1px dashed #ffffff35;
+  padding: 38px 22px;
+  background: var(--panel);
+  border: 1px dashed #3a4960;
   border-radius: 15px;
   color: var(--muted);
 }
 
 footer {
   text-align: center;
-  color: #777e9b;
+  color: #8493aa;
   font-size: 12px;
-  padding: 20px;
+  padding: 26px 20px 34px;
+  border-top: 1px solid #ffffff0d;
+  line-height: 1.8;
 }
 
-@media(max-width: 520px) {
-  header {
-    padding-top: 40px;
-  }
+footer a {
+  color: #c4b5fd;
+  text-decoration: none;
+}
 
-  .stats {
-    gap: 7px;
-  }
+footer a:hover { text-decoration: underline; }
 
-  .stat strong {
-    font-size: 21px;
+@media(max-width: 600px) {
+  header { padding: 48px 18px 32px; }
+  h1 { letter-spacing: -1.8px; }
+  main {
+    width: calc(100% - 26px);
+    padding-top: 22px;
   }
-
-  .stat span {
-    font-size: 10px;
+  .stats { gap: 8px; }
+  .stat {
+    padding: 16px 5px;
+    border-radius: 13px;
   }
-
-  .artist-image {
-    height: 150px;
-    max-height: 150px;
+  .stat strong { font-size: 23px; }
+  .stat span { font-size: 10px; }
+  .toolbar {
+    padding: 10px;
+    gap: 9px;
   }
+  input, select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .artist-image { height: 165px; }
 }
 
 @media(prefers-reduced-motion: reduce) {
-  .card {
-    transition: none;
-  }
-
-  .card:hover {
-    transform: none;
-  }
+  html { scroll-behavior: auto; }
+  .card { transition: none; }
+  .card:hover { transform: none; }
 }
 </style>
 </head>
@@ -330,6 +371,7 @@ footer {
   <h1>Concerten <span>Nederland</span></h1>
   <p class="subtitle">
     Ontdek de nieuwste concerten van jouw favoriete artiesten.
+    Altijd op de hoogte van concerten in Nederland.
   </p>
   <p class="updated" id="updated">Concertgegevens ophalen...</p>
 </header>
@@ -357,7 +399,7 @@ footer {
     <input
       id="search"
       type="search"
-      placeholder="🔎 Zoek artiest, locatie of zaal..."
+      placeholder="🔎 Zoek artiest, locatie, zaal of gerucht..."
       aria-label="Zoeken"
     >
 
@@ -381,7 +423,10 @@ footer {
 </main>
 
 <footer>
-  Concerten Nederland · Automatisch bijgewerkt · 2026–2027
+  <strong>Concerten Nederland</strong><br>
+  Onafhankelijke concertagenda · 2026–2027<br>
+  Concertinformatie wordt automatisch gecontroleerd.
+  Controleer altijd de officiële bron voor de laatste informatie.
 </footer>
 
 <script>
@@ -450,16 +495,15 @@ function dateLabel(value) {
   });
 }
 
-/* Afbeeldingen ophalen */
+/* Artiestenafbeeldingen ophalen */
 async function laadArtiestenAfbeeldingen() {
   const entries = Object.entries(wikipediaTitles);
 
   await Promise.all(entries.map(async ([artist, title]) => {
     if (!title) return;
+
     try {
-      const url = new URL(
-        "https://en.wikipedia.org/w/api.php"
-      );
+      const url = new URL("https://en.wikipedia.org/w/api.php");
 
       url.search = new URLSearchParams({
         action: "query",
@@ -472,7 +516,6 @@ async function laadArtiestenAfbeeldingen() {
       });
 
       const response = await fetch(url.toString());
-
       if (!response.ok) return;
 
       const data = await response.json();
@@ -489,26 +532,26 @@ async function laadArtiestenAfbeeldingen() {
         };
       }
     } catch (error) {
-      console.warn(
-        "Afbeelding kon niet worden opgehaald:",
-        artist
-      );
+      console.warn("Afbeelding kon niet worden opgehaald:", artist);
     }
   }));
-artistImages["ado"] = {
-  url: "https://shorefire.com/images/uploads/gallery/OLD%21_Ado_artistimage_mid.png",
-  source: "https://shorefire.com/images/uploads/gallery/OLD%21_Ado_artistimage_mid.png"
-};
+
+  artistImages["ado"] = {
+    url: "https://shorefire.com/images/uploads/gallery/OLD%21_Ado_artistimage_mid.png",
+    source: "https://shorefire.com/images/uploads/gallery/OLD%21_Ado_artistimage_mid.png"
+  };
+
   render();
 }
 
-/* Website en artiestenkaarten weergeven */
+/* Artiesten en concerten weergeven */
 function render() {
   const query = searchInput.value.trim().toLowerCase();
   const mode = filterInput.value;
 
   const visible = artists.filter(artist => {
     const events = artist.events || [];
+    const rumours = artist.possible_results || [];
 
     const text = [
       artist.name,
@@ -516,11 +559,12 @@ function render() {
         event.title,
         event.venue,
         event.city
-      ])
+      ]),
+      ...rumours.map(article => article.title)
     ].join(" ").toLowerCase();
 
     const confirmed = artist.status === "Bevestigd";
-    const hasRumours = (artist.possible_results || []).length > 0;
+    const hasRumours = rumours.length > 0;
 
     return text.includes(query) &&
       (
@@ -536,19 +580,30 @@ function render() {
 
   if (!visible.length) {
     grid.innerHTML =
-      '<div class="no-results">Geen artiesten gevonden.</div>';
+      '<div class="no-results">Geen artiesten gevonden. Probeer een andere zoekopdracht.</div>';
     return;
   }
 
   grid.innerHTML = visible.map(artist => {
     const confirmed = artist.status === "Bevestigd";
-    const hasRumours = (artist.possible_results || []).length > 0;
+    const rumours = artist.possible_results || [];
+    const hasRumours = rumours.length > 0;
     const events = artist.events || [];
     const official = safeUrl(artist.official);
 
     const image = artistImages[
       String(artist.name || "").toLowerCase()
     ];
+
+    const artistName = String(artist.name || "").toLowerCase();
+
+    let imageStyle = "";
+
+    if (artistName === "lindsey stirling") {
+      imageStyle = "object-position:center top;transform:translateY(-10%) scale(1.15);transform-origin:center top;";
+    } else if (artistName === "ado") {
+      imageStyle = "object-position:center 24%;transform:scale(2.3);transform-origin:center 25%;";
+    }
 
     const imageMarkup = image
       ? `
@@ -561,13 +616,7 @@ function render() {
           <img
             src="${esc(image.url)}"
             alt="${esc(artist.name)}"
-            style="${
-  String(artist.name || '').toLowerCase() === 'lindsey stirling'
-    ? 'object-position: center top; transform: translateY(-10%) scale(1.15); transform-origin: center top;'
-    : String(artist.name || '').toLowerCase() === 'ado'
-      ? 'object-position: center 24%; transform: scale(2.3); transform-origin: center 25%;'
-      : ''
-}"
+            style="${imageStyle}"
             loading="lazy"
             onerror="
               this.style.display='none';
@@ -588,6 +637,60 @@ function render() {
         </div>
       `;
 
+    const eventMarkup = events.length
+      ? events.map(event => {
+          const ticket = safeUrl(event.url);
+
+          return `
+            <div class="event">
+              <h4>${esc(event.title || artist.name)}</h4>
+
+              <p>📅 ${esc(dateLabel(event.date))}</p>
+
+              <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
+
+              ${
+                ticket
+                  ? `
+                    <a href="${esc(ticket)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                      🎟️ Tickets / informatie ↗
+                    </a>
+                  `
+                  : ""
+              }
+            </div>
+          `;
+        }).join("")
+      : `
+        <p class="empty">
+          Nog geen Nederlands concert gevonden.
+          We blijven automatisch controleren.
+        </p>
+      `;
+
+    const rumourMarkup = rumours.map(article => {
+      const source = safeUrl(article.link);
+
+      return `
+        <div class="event rumour">
+          <h4>⚠ ${esc(article.title)}</h4>
+          ${
+            source
+              ? `
+                <a href="${esc(source)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  Bron van het gerucht ↗
+                </a>
+              `
+              : ""
+          }
+        </div>
+      `;
+    }).join("");
+
     return `
       <article class="card">
         ${imageMarkup}
@@ -600,70 +703,14 @@ function render() {
               confirmed
                 ? "✓ JA – BEVESTIGD"
                 : hasRumours
-                ? "⚠ GERUCHT – NIET BEVESTIGD"
-                : "● Geen concert gevonden"
+                  ? "⚠ GERUCHT – NIET BEVESTIGD"
+                  : "● Geen concert gevonden"
             }
           </span>
 
-          ${
-            events.length
-              ? events.map(event => {
-                  const ticket = safeUrl(event.url);
+          ${eventMarkup}
+          ${rumourMarkup}
 
-                  return `
-                    <div class="event">
-                      <h4>${esc(event.title || artist.name)}</h4>
-
-                      <p>
-                        📅 ${esc(dateLabel(event.date))}
-                      </p>
-
-                      <p>
-                        📍 ${esc(event.venue)}, ${esc(event.city)}
-                      </p>
-
-                      ${
-                        ticket
-                          ? `
-                            <a href="${esc(ticket)}"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                              🎟️ Tickets / informatie ↗
-                            </a>
-                          `
-                          : ""
-                      }
-                    </div>
-                  `;
-                }).join("")
-              : `
-                <p class="empty">
-                  Nog geen Nederlands concert gevonden.
-                  We blijven automatisch controleren.
-                </p>
-              `
-          }
-
-                   ${
-            hasRumours
-              ? artist.possible_results.map(article => {
-                  const source = safeUrl(article.link);
-
-                  return `
-                    <div class="event">
-                      <h4>⚠ ${esc(article.title)}</h4>
-                      ${
-                        source
-                          ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">
-                               Bron van het gerucht ↗
-                             </a>`
-                          : ""
-                      }
-                    </div>
-                  `;
-                }).join("")
-              : ""
-          }
           ${
             official
               ? `
@@ -730,13 +777,15 @@ async function laadConcerten() {
       );
 
     render();
-
     laadArtiestenAfbeeldingen();
 
   } catch (error) {
+    console.error(error);
+
     grid.innerHTML = `
       <div class="no-results">
         Concertgegevens tijdelijk niet beschikbaar.
+        Probeer het later opnieuw.
       </div>
     `;
   }
