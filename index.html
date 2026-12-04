@@ -641,10 +641,26 @@ function render() {
               `
           }
 
-          ${
-            official
-              ? `
-                <div class="card-footer">
+                   ${
+            hasRumours
+              ? artist.possible_results.map(article => {
+                  const source = safeUrl(article.link);
+
+                  return `
+                    <div class="event">
+                      <h4>⚠ ${esc(article.title)}</h4>
+                      ${
+                        source
+                          ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">
+                               Bron van het gerucht ↗
+                             </a>`
+                          : ""
+                      }
+                    </div>
+                  `;
+                }).join("")
+              : ""
+          }
                   <a class="official-link"
                      href="${esc(official)}"
                      target="_blank"
