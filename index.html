@@ -520,12 +520,14 @@ function render() {
     ].join(" ").toLowerCase();
 
     const confirmed = artist.status === "Bevestigd";
+    const hasRumours = (artist.possible_results || []).length > 0;
 
     return text.includes(query) &&
       (
         mode === "all" ||
         (mode === "confirmed" && confirmed) ||
-        (mode === "waiting" && !confirmed)
+        (mode === "rumours" && !confirmed && hasRumours) ||
+        (mode === "waiting" && !confirmed && !hasRumours)
       );
   });
 
