@@ -553,7 +553,7 @@ function render() {
           <img
             src="${esc(image.url)}"
             alt="${esc(artist.name)}"
-            style="${String(artist.name || '').toLowerCase() === 'lindsey stirling' ? 'object-position: center 0%;' : ''}"
+            style="${String(artist.name || '').toLowerCase() === 'lindsey stirling' ? 'object-position: center top; transform: translateY(-10%) scale(1.15); transform-origin: center top;' : ''}"
             loading="lazy"
             onerror="
               this.style.display='none';
