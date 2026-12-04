@@ -378,10 +378,14 @@ def main():
                 articles = google_news_search(artist)
             except Exception as error:
                 print(f"{artist} Google News niet beschikbaar: {error}")
-        else:
-            print("Google News overgeslagen voor Ado (naamverwarring 
-            event for event in songkick_results if valid_event(event)
-        )
+                else:
+            print("Google News overgeslagen voor Ado (naamverwarring).")
+
+        # Alleen officiële bronnen mogen automatisch bevestigen.
+        # Songkick is uitsluitend een extra controlebron.
+        automatic_events = [
+            event for event in official_results if valid_event(event)
+        ]
 
         for event in automatic_events:
             duplicate = any(
