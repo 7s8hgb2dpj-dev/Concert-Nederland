@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T06:54:14.141020+00:00",
+  "updated": "2026-12-05T09:05:31.036075+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -69,11 +69,6 @@
           "date": "Sun, 31 May 2026 07:00:00 GMT"
         },
         {
-          "title": "Lily Allen, Lady Di, Rihanna: waarom beroemdheden na een breuk voor 'wraakjurk' kiezen - VRT",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMjgwYVRkUmZPRjZHSVBsSmVLaUd5a2hkWjNjaFdjdjdnOF9zNXJyeGxNMEhYcUdzdXFWd3dMY1RFRFlrczVlbEx2RmZGRjBkR1NLdlUtR0tVemg2VEtsdEZKM1Z5MXdpQ0s3c3RFV2RyMzRTZ1RkbkZiNHR1N1ZpdG9tZVhUMTNVYWxMS2RxRkpNQ0JFUzZ2TU9R?oc=5",
-          "date": "Fri, 13 Mar 2026 07:00:00 GMT"
-        },
-        {
           "title": "Lewis Capaldi eerste naam voor Hullabaloo Festival in Groningen - Festivalinfo",
           "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPenVUUTh3S3NqcDZTMFoxNFpielZ1R2xOekdvSndWQmtGTTdQTEVtcVZEOU9LcVRwVkUxSDRtVlJ3dG1tcGpwaF9veG5XNXVBRDBhMDJNaFdjRkplX0pzTFJ5Mkctblhic2t5VzVTRl84WHNWdUQyaFE5MnpYSHI5Wkk1NGZJT01fSGtqVW1wQjdkUER3UTRtR25YQ0Q0S2JDQ1d1dlN3?oc=5",
           "date": "Mon, 02 Mar 2026 08:00:00 GMT"
@@ -84,22 +79,21 @@
           "date": "Wed, 15 Jul 2026 07:00:00 GMT"
         },
         {
+          "title": "Ze ging ooit in therapie voor haar koopverslaving, maar nu geeft Lily Allen 50.000 euro uit aan sieraden - GVA",
+          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNdTc1WFhsRWlBYnN3eEk3ZElzU1VpWVFINHZCQ1F5c29pdktVYzlRMW9FWDhmZ0hvaDZ6bmdtVkVHTHV0Q2l4a3FER3E4RjBNazBJVGd5aUMxYlFkR2VJSUJ4Y0NiT2wzN2lRMTU1Z2t0M2RrSXhqbXo5MjdJdXRpeXQ1enNxNHFfRXhMd05nS2xFSnBKdlNRdTFaNEZHU2t0UkprTEFINFR3RFRrX0VWbkhOUDFQNHZVZDV1RXhMSjdPNWJ5N0EwTEJhSXM2blpJNHpfZTVDTjFKYXRTcHFpdkxwZnhHQnlxeVE?oc=5",
+          "date": "Fri, 24 Apr 2026 07:00:00 GMT"
+        },
+        {
           "title": "Pukkelpop dropt maandag eerste naam: wordt het Tyler, Florence, Turnstile of iemand helemaal anders? - HBVL",
           "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPa1F2Q1V5YXJUMWNENDlKOFh1bEtMbmtkZW5NLV9ObEo1cktpa2dvb2VQdk03S3pGbzNSVk04MGpiTE5tV1daN1A2REtMYWF2bUpqalhScnRjVmU1ZEVEanRpMHRBQ1VYT1Z1UWhYOGI0UXdpYXpyQWJneDQwdDVVeFBFUHRvVzZwZ2hZbGM0RXR0dDR6bGhwSzlUMnktN2pOeDZaQVFPTUVMSU5uakpUWnR1Smo0SmxfMjVRUnZOUnN3ekpjQzE3TzhHY3I3Mno3NXNjR3k0RWo2UjNZZlpDcmtn?oc=5",
           "date": "Thu, 29 Jan 2026 08:00:00 GMT"
         }
       ],
-      "possible_results": [
-        {
-          "title": "Lewis Capaldi eerste naam voor Hullabaloo Festival in Groningen - Festivalinfo",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPenVUUTh3S3NqcDZTMFoxNFpielZ1R2xOekdvSndWQmtGTTdQTEVtcVZEOU9LcVRwVkUxSDRtVlJ3dG1tcGpwaF9veG5XNXVBRDBhMDJNaFdjRkplX0pzTFJ5Mkctblhic2t5VzVTRl84WHNWdUQyaFE5MnpYSHI5Wkk1NGZJT01fSGtqVW1wQjdkUER3UTRtR25YQ0Q0S2JDQ1d1dlN3?oc=5",
-          "date": "Mon, 02 Mar 2026 08:00:00 GMT"
-        }
-      ],
+      "possible_results": [],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Niet gelukt: Officiële website: Remote end closed connection without response"
+      "control": "Gelukt"
     },
     {
       "name": "Shakira",
