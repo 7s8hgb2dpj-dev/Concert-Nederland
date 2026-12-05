@@ -775,7 +775,57 @@ function render() {
     `;
   }).join("");
 }
+/* Europese tourgeruchten als meldingen tonen */
+function renderNotifications() {
+  const notificationList = document.getElementById("notificationList");
+  const notificationCount = document.getElementById("notificationCount");
 
+  const notifications = artists.flatMap(artist =>
+    (artist.possible_results || [])
+      .filter(item => item.type === "Europese tour")
+      .map(item => ({
+        artist: artist.name,
+        title: item.title,
+        link: item.link,
+        id: artist.name + "|" + (item.link || item.title)
+      }))
+  );
+
+  let seen = [];
+
+  try {
+    seen = JSON.parse(
+      localStorage.getItem("concertNederlandSeenNotifications") || "[]"
+    );
+  } catch {
+    seen = [];
+  }
+
+  const unread = notifications.filter(item => !seen.includes(item.id));
+
+  notificationCount.textContent = unread.length;
+  notificationCount.hidden = unread.length === 0;
+
+  if (notifications.length === 0) {
+    notificationList.innerHTML =
+      "<p>Nog geen Europese tourgeruchten gevonden.</p>";
+    return;
+  }
+
+  notificationList.innerHTML = notifications.map(item => {
+    const link = safeUrl(item.link);
+
+    return `
+      <article class="notification-item">
+        <strong>${esc(item.artist)}</strong>
+        <p>${esc(item.title)}</p>
+        <p><strong>GERUCHT – geen bevestigd Nederlands concert</strong></p>
+        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Bron bekijken</a>` : ""}
+        ${!seen.includes(item.id) ? "<span> • Nieuw</span>" : ""}
+      </article>
+    `;
+  }).join("");
+}
 /* Concertgegevens ophalen */
 async function laadConcerten() {
   try {
