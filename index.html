@@ -969,7 +969,7 @@ function renderNotifications() {
          : translations[currentLanguage].unknownDate
 }</p>
         <p><strong>${translations[currentLanguage].rumourWarning}</strong></p>
-        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Bron bekijken</a>` : ""}
+        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${translations[currentLanguage].source}</a>` : ""}
         ${!seen.includes(item.id) ? "<span> • Nieuw</span>" : ""}
       </article>
     `;
