@@ -308,6 +308,82 @@ def unique_events(events):
 
 
 def google_news_search(artist):
+    
+def europe_tour_search(artist, official_url):
+    # Europese tournees zijn geruchten over mogelijke Nederlandse data.
+    # Ze worden nooit automatisch als Nederlands concert bevestigd.
+
+    if artist == "Ado":
+        artist_query = '"Ado" (singer OR Japanese OR singer-songwriter)'
+    else:
+        artist_query = f'"{artist}"'
+
+    query = (
+        f'{artist_query} '
+        f'("Europe tour" OR "European tour" OR "Europe dates" '
+        f'OR "European dates" OR "European leg") '
+        f'after:2025-12-31 before:2028-01-01'
+    )
+
+    url = (
+        "https://news.google.com/rss/search?q="
+        + urllib.parse.quote(query)
+        + "&hl=en&gl=US&ceid=US:en"
+    )
+
+    request = urllib.request.Request(
+        url, headers={"User-Agent": USER_AGENT}
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        xml_data = response.read()
+
+    root = ET.fromstring(xml_data)
+    results = []
+
+    trusted_sources = (
+        "billboard", "nme", "pollstar", "consequence",
+        "kerrang", "metal hammer", "louder",
+        "festileaks", "rolling stone"
+    )
+
+    official_domain = urllib.parse.urlparse(official_url).netloc.lower()
+
+    for item in root.findall(".//item"):
+        title = item.findtext("title", "")
+        link = item.findtext("link", "")
+        source_element = item.find("source")
+
+        source = source_element.text if source_element is not None else ""
+        source_url = (
+            source_element.get("url", "")
+            if source_element is not None else ""
+        )
+
+        source_domain = urllib.parse.urlparse(source_url).netloc.lower()
+
+        trusted = (
+            any(name in source.lower() for name in trusted_sources)
+            or (
+                official_domain
+                and (
+                    source_domain == official_domain
+                    or source_domain.endswith("." + official_domain)
+                )
+            )
+        )
+
+        if trusted:
+            results.append({
+                "title": title,
+                "link": link,
+                "date": item.findtext("pubDate", ""),
+                "source": source,
+                "source_url": source_url,
+                "type": "Europese tour"
+            })
+
+    return results[:10]
+
     # Alleen aanvullende signalen voor handmatige controle.
     # Google News-resultaten worden NOOIT automatisch bevestigd.
     query = (
