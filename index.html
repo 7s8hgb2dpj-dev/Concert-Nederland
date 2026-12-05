@@ -830,6 +830,7 @@ function renderNotifications() {
       .filter(item => item.type === "Europese tour")
       .map(item => ({
         artist: artist.name,
+        image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
         title: item.title,
         link: item.link,
         date: item.date,
