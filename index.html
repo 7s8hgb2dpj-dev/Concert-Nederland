@@ -845,6 +845,12 @@ async function laadConcerten() {
 }
 
 /* Zoekfunctie en filters */
+const notificationButton = document.getElementById("notificationButton");
+const notificationPanel = document.getElementById("notificationPanel");
+
+notificationButton.addEventListener("click", () => {
+  notificationPanel.hidden = !notificationPanel.hidden;
+});
 searchInput.addEventListener("input", render);
 filterInput.addEventListener("change", render);
 
