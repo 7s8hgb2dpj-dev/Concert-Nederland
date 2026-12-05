@@ -1106,6 +1106,7 @@ function applyLanguage() {
   stats[2].textContent = t.confirmedLabel;
 
   document.querySelector(".section-heading h2").textContent = t.artists;
+  document.querySelector("#notificationPanel h2").textContent = t.notifications;
   document.getElementById("notificationButton").setAttribute(
   "aria-label",
   t.notifications.replace("🔔 ", "")
