@@ -881,14 +881,14 @@ function render() {
           <h3>${esc(artist.name)}</h3>
 
           <span class="status ${confirmed ? "yes" : ""}">
-            ${
-              confirmed
-                ? t.confirmedStatus
-                : hasRumours
-                  : t.noConcert
-                  : "● Geen concert gevonden"
-            }
-          </span>
+  ${
+    confirmed
+      ? t.confirmedStatus
+      : hasRumours
+        ? t.rumourStatus
+        : t.noConcert
+  }
+</span>
 
           ${eventMarkup}
           ${mode === "rumours" ? rumourMarkup : ""}
