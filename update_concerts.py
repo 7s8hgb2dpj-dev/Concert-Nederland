@@ -338,9 +338,10 @@ def google_news_search(artist):
     return results[:10]
 
 
+
 def europe_tour_search(artist, official_url):
-    # Europese tournees zijn geruchten over mogelijke Nederlandse data.
-    # Ze worden nooit automatisch als Nederlands concert bevestigd.
+    # Alleen relevante Europese touraankondigingen tonen.
+    # Dit blijft een gerucht over mogelijke Nederlandse data.
 
     if artist == "Ado":
         artist_query = '"Ado" (singer OR Japanese OR singer-songwriter)'
@@ -380,8 +381,9 @@ def europe_tour_search(artist, official_url):
     for item in root.findall(".//item"):
         title = item.findtext("title", "")
         link = item.findtext("link", "")
-        source_element = item.find("source")
+        title_lower = title.lower()
 
+        source_element = item.find("source")
         source = source_element.text if source_element is not None else ""
         source_url = (
             source_element.get("url", "")
@@ -401,7 +403,24 @@ def europe_tour_search(artist, official_url):
             )
         )
 
-        if trusted:
+        europe_mentioned = any(
+            word in title_lower
+            for word in ("europe", "european")
+        )
+
+        tour_mentioned = any(
+            word in title_lower
+            for word in (
+                "tour", "touring", "dates", "touring",
+                "world tour", "european leg"
+            )
+        )
+
+        artist_mentioned = (
+            artist.lower() in title_lower
+        )
+
+        if trusted and europe_mentioned and tour_mentioned and artist_mentioned:
             results.append({
                 "title": title,
                 "link": link,
@@ -412,7 +431,6 @@ def europe_tour_search(artist, official_url):
             })
 
     return results[:10]
-
 
 def valid_event(event):
     return (
