@@ -963,7 +963,7 @@ function renderNotifications() {
 ` : ""}
 <strong>${esc(item.artist)}</strong>
         <p>${esc(item.title)}</p>
-        <p>📅 Gepubliceerd: ${
+        <p>${translations[currentLanguage].published} ${
          item.date && !Number.isNaN(new Date(item.date).getTime())
          ? new Date(item.date).toLocaleDateString("nl-NL")
           : "Datum onbekend"
