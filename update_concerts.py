@@ -339,9 +339,10 @@ def google_news_search(artist):
 
 
 
+
 def europe_tour_search(artist, official_url):
-    # Alleen relevante Europese touraankondigingen tonen.
-    # Dit blijft een gerucht over mogelijke Nederlandse data.
+    # Zoek ook naar worldtours waarbij Europese data worden aangekondigd.
+    # Dit blijft altijd een gerucht, nooit een bevestigd Nederlands concert.
 
     if artist == "Ado":
         artist_query = '"Ado" (singer OR Japanese OR singer-songwriter)'
@@ -350,9 +351,10 @@ def europe_tour_search(artist, official_url):
 
     query = (
         f'{artist_query} '
-        f'("Europe tour" OR "European tour" OR "Europe dates" '
-        f'OR "European dates" OR "European leg") '
-        f'after:2025-12-31 before:2028-01-01'
+        '("Europe tour" OR "European tour" OR "Europe dates" '
+        'OR "European dates" OR "European leg" '
+        'OR ("world tour" Europe) OR ("world tour" European)) '
+        'after:2025-12-31 before:2028-01-01'
     )
 
     url = (
@@ -370,13 +372,22 @@ def europe_tour_search(artist, official_url):
     root = ET.fromstring(xml_data)
     results = []
 
-    trusted_sources = (
-        "billboard", "nme", "pollstar", "consequence",
-        "kerrang", "metal hammer", "louder",
-        "festileaks", "rolling stone"
+    trusted_domains = (
+        "billboard.com",
+        "nme.com",
+        "pollstar.com",
+        "consequence.net",
+        "kerrang.com",
+        "metalhammer.com",
+        "loudersound.com",
+        "festileaks.com",
+        "rollingstone.com",
     )
 
-    official_domain = urllib.parse.urlparse(official_url).netloc.lower()
+    official_domain = (
+        urllib.parse.urlparse(official_url).netloc.lower()
+        .removeprefix("www.")
+    )
 
     for item in root.findall(".//item"):
         title = item.findtext("title", "")
@@ -390,10 +401,17 @@ def europe_tour_search(artist, official_url):
             if source_element is not None else ""
         )
 
-        source_domain = urllib.parse.urlparse(source_url).netloc.lower()
+        source_domain = (
+            urllib.parse.urlparse(source_url).netloc.lower()
+            .removeprefix("www.")
+        )
 
         trusted = (
-            any(name in source.lower() for name in trusted_sources)
+            any(
+                source_domain == domain
+                or source_domain.endswith("." + domain)
+                for domain in trusted_domains
+            )
             or (
                 official_domain
                 and (
@@ -410,17 +428,20 @@ def europe_tour_search(artist, official_url):
 
         tour_mentioned = any(
             word in title_lower
-            for word in (
-                "tour", "touring", "dates", "touring",
-                "world tour", "european leg"
-            )
+            for word in ("tour", "touring", "dates", "leg")
         )
 
         artist_mentioned = (
             artist.lower() in title_lower
         )
 
-        if trusted and europe_mentioned and tour_mentioned and artist_mentioned:
+        if (
+            trusted
+            and europe_mentioned
+            and tour_mentioned
+            and artist_mentioned
+            and link
+        ):
             results.append({
                 "title": title,
                 "link": link,
