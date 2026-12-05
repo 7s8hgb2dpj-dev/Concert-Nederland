@@ -391,10 +391,13 @@ def main():
             "eindhoven", "groningen", "den haag"
         )
 
+        artist_name = artist.lower()
+
         possible_results = [
             article for article in articles
-            if any(word in article.get("title", "").lower()
-                   for word in concert_words)
+            if artist_name in article.get("title", "").lower()
+            and any(word in article.get("title", "").lower()
+                    for word in concert_words)
             and any(word in article.get("title", "").lower()
                     for word in netherlands_words)
         ]
