@@ -864,7 +864,14 @@ function renderNotifications() {
 
     return `
       <article class="notification-item">
-        <strong>${esc(item.artist)}</strong>
+        ${item.image ? `
+  <img
+    src="${esc(item.image)}"
+    alt="${esc(item.artist)}"
+    style="width:90px;height:90px;object-fit:cover;border-radius:10px;"
+  >
+` : ""}
+<strong>${esc(item.artist)}</strong>
         <p>${esc(item.title)}</p>
         <p>📅 Gepubliceerd: ${
          item.date && !Number.isNaN(new Date(item.date).getTime())
