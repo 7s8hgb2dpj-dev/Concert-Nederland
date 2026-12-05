@@ -1029,7 +1029,7 @@ async function laadConcerten() {
       (
         Number.isNaN(updated.getTime())
           ? "datum onbekend"
-          : updated.toLocaleString("nl-NL")
+          : updated.toLocaleString(currentLanguage === "en" ? "en-GB" : "nl-NL")
       );
 
     /* Artiesten tonen */
