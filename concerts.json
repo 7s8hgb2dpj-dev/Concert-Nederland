@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T17:06:21.337847+00:00",
+  "updated": "2026-12-05T06:54:14.141020+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -7,6 +7,7 @@
       "official": "https://s3rl.link/",
       "events": [],
       "google_results": [],
+      "possible_results": [],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
@@ -18,6 +19,7 @@
       "official": "https://iconforhire.net/",
       "events": [],
       "google_results": [],
+      "possible_results": [],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
@@ -29,6 +31,7 @@
       "official": "https://www.lindseystirling.com/",
       "events": [],
       "google_results": [],
+      "possible_results": [],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
@@ -81,20 +84,22 @@
           "date": "Wed, 15 Jul 2026 07:00:00 GMT"
         },
         {
-          "title": "Over de uitvinder van de Womanizer: hoe Michael Lenke het vrouwelijk genot veranderde - ed.nl",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd2xHLWdoMVJGOExScGJPbGpPTllaM2E0cW1nUE51Q3I4R2RlVHktbVpzam9BV2gxZUREX3BENWVOQ0NFMGx6VlliTzZpaTZWT2d1anRGMGVWNHJoOTBmeklXVjZabm1WZF9FMVI2VkRNeVgtU2ZwRGdGM1czWGtoZEZQazRrVWpHbnc3Y2diOVdIbTlqVFNKYlFMeHBhX2dJSlpzdDRYM3paZ2w1UVRlYUxsZldqekI0Y0E?oc=5",
-          "date": "Tue, 08 Sep 2026 07:00:00 GMT"
-        },
+          "title": "Pukkelpop dropt maandag eerste naam: wordt het Tyler, Florence, Turnstile of iemand helemaal anders? - HBVL",
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPa1F2Q1V5YXJUMWNENDlKOFh1bEtMbmtkZW5NLV9ObEo1cktpa2dvb2VQdk03S3pGbzNSVk04MGpiTE5tV1daN1A2REtMYWF2bUpqalhScnRjVmU1ZEVEanRpMHRBQ1VYT1Z1UWhYOGI0UXdpYXpyQWJneDQwdDVVeFBFUHRvVzZwZ2hZbGM0RXR0dDR6bGhwSzlUMnktN2pOeDZaQVFPTUVMSU5uakpUWnR1Smo0SmxfMjVRUnZOUnN3ekpjQzE3TzhHY3I3Mno3NXNjR3k0RWo2UjNZZlpDcmtn?oc=5",
+          "date": "Thu, 29 Jan 2026 08:00:00 GMT"
+        }
+      ],
+      "possible_results": [
         {
-          "title": "Ze ging ooit in therapie voor haar koopverslaving, maar nu geeft Lily Allen 50.000 euro uit aan sieraden - GVA",
-          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNdTc1WFhsRWlBYnN3eEk3ZElzU1VpWVFINHZCQ1F5c29pdktVYzlRMW9FWDhmZ0hvaDZ6bmdtVkVHTHV0Q2l4a3FER3E4RjBNazBJVGd5aUMxYlFkR2VJSUJ4Y0NiT2wzN2lRMTU1Z2t0M2RrSXhqbXo5MjdJdXRpeXQ1enNxNHFfRXhMd05nS2xFSnBKdlNRdTFaNEZHU2t0UkprTEFINFR3RFRrX0VWbkhOUDFQNHZVZDV1RXhMSjdPNWJ5N0EwTEJhSXM2blpJNHpfZTVDTjFKYXRTcHFpdkxwZnhHQnlxeVE?oc=5",
-          "date": "Fri, 24 Apr 2026 07:00:00 GMT"
+          "title": "Lewis Capaldi eerste naam voor Hullabaloo Festival in Groningen - Festivalinfo",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPenVUUTh3S3NqcDZTMFoxNFpielZ1R2xOekdvSndWQmtGTTdQTEVtcVZEOU9LcVRwVkUxSDRtVlJ3dG1tcGpwaF9veG5XNXVBRDBhMDJNaFdjRkplX0pzTFJ5Mkctblhic2t5VzVTRl84WHNWdUQyaFE5MnpYSHI5Wkk1NGZJT01fSGtqVW1wQjdkUER3UTRtR25YQ0Q0S2JDQ1d1dlN3?oc=5",
+          "date": "Mon, 02 Mar 2026 08:00:00 GMT"
         }
       ],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt"
+      "control": "Niet gelukt: Officiële website: Remote end closed connection without response"
     },
     {
       "name": "Shakira",
@@ -103,9 +108,9 @@
       "events": [],
       "google_results": [
         {
-          "title": "Shakira verkoopt meer dan half miljoen tickets voor shows in Madrid - AD.nl",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTnRwT2M4c2t1Z2xfTFdMNnBKdWdHR0dSVDR5eXBuYm1MM1lnYXFPOVBrRFFZWlYwMGpaYVdIVVBDZWpaQm55RmQySjBFUDVEdzRCd1ctS3NwczJ5cHZRWHBZY2ZQMFppajJnWFVMaUdXdWxsWmd4OUVQUWlzQXZFOC1lNGlRb1dsTl9PZXlQRmdXV3dTS2hVQ0Q0aXhnZTE4Wmc?oc=5",
-          "date": "Sat, 28 Mar 2026 07:00:00 GMT"
+          "title": "Shakira geeft concert voor bijna twee miljoen mensen op strand Rio - AD.nl",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMGFqNWh4M2FKdDZ6SkZoWW8zVF82bDJJM19TQVRRRWkxenF3ejRpOUp5Sm1ISFpmRkN4cEI0NTV1M0pEMUpWZXJtbkQ5eVRRaDhlVHJ5cldLN0swYTBBTlhCTE5VZkZqT1plZVhmcXhTMXB2eXNfQ2tCYUktSU4tUkY4cE9PTDBNTzhwbTFLNnAyRnRRbUFseFJ6ZDZfM2ZaMndNTmlZeXpDWmNfVUE?oc=5",
+          "date": "Sun, 03 May 2026 07:00:00 GMT"
         },
         {
           "title": "Twee miljoen mensen bezochten gratis concert Shakira in Brazilië: 'Komen deze mensen voor mij?' - RTL.nl",
@@ -118,9 +123,9 @@
           "date": "Mon, 30 Mar 2026 07:00:00 GMT"
         },
         {
-          "title": "Shownieuws: Shakira krijgt harde kritiek op playbacken tijdens WK-optreden - KIJK",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Db0FHU1Y2ZEdLTkppNi1OTE11amsyQzZXdnB6SHJsc2tkQ3BOMWJGZDB0bmQ3U0xMbHcyZTgxRTRuRDZZME55SkRSYnFYOTZFa1E4V1ZLV1pWRUtCRmhrRXhfZGFqYnc?oc=5",
-          "date": "Fri, 12 Jun 2026 07:00:00 GMT"
+          "title": "Video | Shakira geeft concert voor bijna twee miljoen mensen op strand Rio - NU",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUTNLUExyNHdPZzItcjdhelo5cGJPNTRVNzUyajZuN2lsNGc3M0Q3bmhJV3NTUWxZUWRNNDdJanV2TG9kSnd6OXNFSWZaNVl4UHNNOHZPdWdTdTI5RkpBbDNhcTJJX2ZYU05wY3FwZ3FvVnliY0YxdlhmTEtMQTNrQ3NleUMxbHdSZEZGaTRqcXJSeHQzRktNNzFfdHBxTVRwSmNweQ?oc=5",
+          "date": "Sun, 03 May 2026 07:00:00 GMT"
         },
         {
           "title": "Artiesten allereerste halftimeshow van WK-finale bekend: Madonna, Shakira en BTS - NOS",
@@ -128,9 +133,19 @@
           "date": "Thu, 14 May 2026 07:00:00 GMT"
         },
         {
+          "title": "Shownieuws: Shakira krijgt harde kritiek op playbacken tijdens WK-optreden - KIJK",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Db0FHU1Y2ZEdLTkppNi1OTE11amsyQzZXdnB6SHJsc2tkQ3BOMWJGZDB0bmQ3U0xMbHcyZTgxRTRuRDZZME55SkRSYnFYOTZFa1E4V1ZLV1pWRUtCRmhrRXhfZGFqYnc?oc=5",
+          "date": "Fri, 12 Jun 2026 07:00:00 GMT"
+        },
+        {
           "title": "Geen pakkende melodielijn? Het lied van Shakira en Burna Boy is alsnog het populairste WK-nummer ooit - Het Parool",
           "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOLVE1X1I1Q0EzREloN2hPNGhXNlV5ZW9IMTdaWktfZGhGTUVES2dESDlwc3BIQWYtQWU0NjVDZ21UanBoX3lUMEhvWUZ1MHJRTG1iWkowNTV1UFpMYmp6c25DM2tjX2Q4aGl1UThKQmcxVzhPT2xpelpfQTZVRGQ5cmoycXl1UEJsUmRHUmM5d0xjdm9FU2pacmdDdG1yYzg5emVFYnRNay1qUlhIOHpNTVFhT09DOGswMUpHWUVkZGxqS20wbWdGQUZrSGRGdjdjTHMtUWJ4bmNlYms?oc=5",
           "date": "Sat, 20 Jun 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Shakira verkoopt meer dan half miljoen tickets voor shows in Madrid - AD.nl",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPTnRwT2M4c2t1Z2xfTFdMNnBKdWdHR0dSVDR5eXBuYm1MM1lnYXFPOVBrRFFZWlYwMGpaYVdIVVBDZWpaQm55RmQySjBFUDVEdzRCd1ctS3NwczJ5cHZRWHBZY2ZQMFppajJnWFVMaUdXdWxsWmd4OUVQUWlzQXZFOC1lNGlRb1dsTl9PZXlQRmdXV3dTS2hVQ0Q0aXhnZTE4Wmc?oc=5",
+          "date": "Sat, 28 Mar 2026 07:00:00 GMT"
         },
         {
           "title": "Shakira verlaat veld met moeite na WK-opening: blijft maar dansen - LINDA.",
@@ -138,21 +153,12 @@
           "date": "Fri, 12 Jun 2026 07:00:00 GMT"
         },
         {
-          "title": "Céline Dion, Adele, Shakira, Harry Styles, Oasis: waarom supersterren niet meer op tour gaan door Europa - De Telegraaf",
-          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPMFppODBIR2stRGpIaU9YUGc5bWpJa0dNQnc2ZGVJV25rdkN5Y2dLdnlHSHFBVDM2clUtSFZ5a0JVYzVvY2ZLYkE2aGxWem9YOWJlcmpqN1RnclUwQXZZbTg3NWFnMTdzWFBmY2RIWndBUHVzRGtMR3BRaGpxWmdDa3c1VEVqWVVtZi1rT1AtMXdwa01FRElnc29HQk8xVzhQcmVfX1FkcjFCNk5oZ2RHTlRrSVF1bkdlVHBxenhKSW1BSWNaNXltWE5IdU55eFZybVotRkQtSlkxbmRZY0lMcVJSX0o3cEYt?oc=5",
-          "date": "Thu, 02 Apr 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Shakira verkoopt meer dan half miljoen tickets voor Madrid-shows - RTL.nl",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPX2xoem5uNXYxenl0eS1mcTl4Z0xfa0F6MXVQTFduQWk1a3FfYVZWQWNkUDBmemtYdU8ybENKbHJ0cHZybFU1eWxCc0JnTlF6SE9nRlZvNTRKWVNIWDZfU2J1Wmp0emV3VUpFOVR6UXAxdERKa2wtU0I2VW5ZWGpwck9ZajBXbW9ZNmU1ZVJoVjFDa1RYSkE1TGt2aUhGMkZaOGp1SXZObC1FR0hpR3c?oc=5",
-          "date": "Sat, 28 Mar 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Shakira breekt livestreamrecord op Amazon met concert Madrid - RTL.nl",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRGo5VGZKcktpTHVBMWMtSGtfOF9ZUnJOYWdMUHlSeWdRRUhORF81WEJHU0Y5QmhVUldFRFVQTW5rMFhOS0ZJMWRERGZWSENtWW1Tc1NzOU9NZmltak8zNlFtMjVtUm42cU1XRk83d2U2aUVrSzRUbS1LNU5KLV80NWtFLWpfODlKeUQwUmp1Z2g5SE5JVnpvSmpROHVXaktPTTBfTldkeHo?oc=5",
-          "date": "Sun, 04 Oct 2026 07:00:00 GMT"
+          "title": "Unieke show in Madrid van een triomferende Shakira is een heerlijke viering van de Latijns-Amerikaanse cultuur - de Volkskrant",
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNOW1WN0NjQXVFbFhXcGxtWXI3YlV5a0xSdHIyeUZ3dDRyaUdlY0JULV9SSXQ3SHozenEzd0tYWjZJWlFGem5zbEE1cXl6NnREQXcwcGFoYnY0SUIzd2NlTVNNQUdLdUpIWjZDS2pxOHZkS3VuMTFxTzI1SFhZN0JrbnA1WnpJRTBkaWhwMnZpcnVPNWwwaGhlUkEwUUNwYXY0aFdwZEMtb2hLT3Rxb3RCRDB4QU5VVUE1YlJ0cDZacVdoTzFodGFZUHFUSXp0clJ2VFMzUjJ5TWR1QnJZSl9sM1pIbC05bWZa?oc=5",
+          "date": "Sun, 20 Sep 2026 07:00:00 GMT"
         }
       ],
+      "possible_results": [],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
@@ -164,6 +170,7 @@
       "official": "https://www.universal-music.co.jp/ado/",
       "events": [],
       "google_results": [],
+      "possible_results": [],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
@@ -193,6 +200,13 @@
           "title": "STRATOVARIUS to celebrate 30th anniversary of 'Visions' album on May-June 2027 European tour - Arrow Lords of Metal",
           "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1MejNRQ2duZTgydFFsdXluQ0xxTWVQM3ZENFpLaGRFR0p6LVVrTm1YdThGYncyZ2tVTjNWd1Fka3Fwd3JZTW1jY1lKN1VOdDVtN09FeWxXU2ExSDgwX1J6dS1VU0padjJ2b0d0RUpWU1BicV9fTjcyeW56YUZXUQ?oc=5",
           "date": "Thu, 26 Nov 2026 16:17:10 GMT"
+        }
+      ],
+      "possible_results": [
+        {
+          "title": "Stratovarius + Fabio Lione's Dawn of Victory Visions: The 30th Anniversary Tour - 14 mei - 013 Poppodium Tilburg",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONGJvZWYzU2FtMEJSNmMtb0kxQWlyYWVQUjRTMUhkT3ZMNWJYLWsxamlNU2ZwczROTHF1aEM1a29fRTQ0TTBNTGVLV0V0ODRicUlmWURLVlJQUmVFRGM0U21wUF9aeXo0bEE5RmxWazQ5N2t2ODFHUVpqSXp2cnE2VHpEaw?oc=5",
+          "date": "Tue, 24 Nov 2026 15:01:08 GMT"
         }
       ],
       "official_results": [
