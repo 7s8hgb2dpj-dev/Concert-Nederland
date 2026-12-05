@@ -308,7 +308,36 @@ def unique_events(events):
 
 
 def google_news_search(artist):
-    
+    # Alleen aanvullende signalen voor handmatige controle.
+    # Google News-resultaten worden NOOIT automatisch bevestigd.
+    query = (
+        f'"{artist}" (Netherlands OR Nederland OR Amsterdam OR Rotterdam '
+        f'OR Utrecht OR Tilburg OR Eindhoven OR Groningen OR "Den Haag") '
+        f'(concert OR tour OR live) after:2025-12-31 before:2028-01-01'
+    )
+    url = (
+        "https://news.google.com/rss/search?q="
+        + urllib.parse.quote(query)
+        + "&hl=nl&gl=NL&ceid=NL:nl"
+    )
+
+    request = urllib.request.Request(
+        url, headers={"User-Agent": USER_AGENT}
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        xml_data = response.read()
+
+    root = ET.fromstring(xml_data)
+    results = []
+    for item in root.findall(".//item"):
+        results.append({
+            "title": item.findtext("title", ""),
+            "link": item.findtext("link", ""),
+            "date": item.findtext("pubDate", "")
+        })
+    return results[:10]
+
+
 def europe_tour_search(artist, official_url):
     # Europese tournees zijn geruchten over mogelijke Nederlandse data.
     # Ze worden nooit automatisch als Nederlands concert bevestigd.
@@ -382,35 +411,6 @@ def europe_tour_search(artist, official_url):
                 "type": "Europese tour"
             })
 
-    return results[:10]
-
-    # Alleen aanvullende signalen voor handmatige controle.
-    # Google News-resultaten worden NOOIT automatisch bevestigd.
-    query = (
-        f'"{artist}" (Netherlands OR Nederland OR Amsterdam OR Rotterdam '
-        f'OR Utrecht OR Tilburg OR Eindhoven OR Groningen OR "Den Haag") '
-        f'(concert OR tour OR live) after:2025-12-31 before:2028-01-01'
-    )
-    url = (
-        "https://news.google.com/rss/search?q="
-        + urllib.parse.quote(query)
-        + "&hl=nl&gl=NL&ceid=NL:nl"
-    )
-
-    request = urllib.request.Request(
-        url, headers={"User-Agent": USER_AGENT}
-    )
-    with urllib.request.urlopen(request, timeout=20) as response:
-        xml_data = response.read()
-
-    root = ET.fromstring(xml_data)
-    results = []
-    for item in root.findall(".//item"):
-        results.append({
-            "title": item.findtext("title", ""),
-            "link": item.findtext("link", ""),
-            "date": item.findtext("pubDate", "")
-        })
     return results[:10]
 
 
