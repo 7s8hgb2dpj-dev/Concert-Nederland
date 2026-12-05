@@ -502,14 +502,6 @@ def main():
                 seen_links.add(link)
 
 
-        possible_results = [
-            article for article in articles
-            if artist_name in article.get("title", "").lower()
-            and any(word in article.get("title", "").lower()
-                    for word in concert_words)
-            and any(word in article.get("title", "").lower()
-                    for word in netherlands_words)
-        ]
         # Alleen officiële bronnen mogen automatisch bevestigen.
         # Songkick is uitsluitend een extra controlebron.
         automatic_events = [
