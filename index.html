@@ -1099,6 +1099,9 @@ function applyLanguage() {
   const t = translations[currentLanguage];
 
   document.querySelector(".eyebrow").textContent = t.eyebrow;
+  document.getElementById("footerTitle").textContent = t.footerTitle;
+  document.getElementById("footerSubtitle").textContent = t.footerSubtitle;
+  document.getElementById("footerInfo").textContent = t.footerInfo;
   document.querySelector(".subtitle").textContent = t.subtitle;
   document.getElementById("search").placeholder = t.search;
 
