@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T09:05:31.036075+00:00",
+  "updated": "2026-12-05T10:28:32.253331+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -89,11 +89,36 @@
           "date": "Thu, 29 Jan 2026 08:00:00 GMT"
         }
       ],
-      "possible_results": [],
+      "possible_results": [
+        {
+          "title": "ØYA 2026: Lily Allen, TOMORA and Band Of Horses among latest names for huge line-up - NME",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNM1hoaGo1cGZuTENSeF9kblR2dnRmRFZ6WmhzX3dpakJjWHV5VFZLd3ZQWHhBLWtoU0NnZXhyREI5NmRvdWE4TF9fT0hadnJyeHNheEpfMHVFT1RHNFprZ25ZN1B1X2JVTV91eGdQT2VRY05aRkVFWldLMTZsb0gxN2JBQkFCekJIeG9BQTUwUkJIcXRoNmJYSHBoRjBETDVPR3Rv?oc=5",
+          "date": "Thu, 29 Jan 2026 08:00:00 GMT",
+          "source": "NME",
+          "source_url": "https://www.nme.com",
+          "type": "Europese tour"
+        },
+        {
+          "title": "Lily Allen leads the Suffragettes in ‘Virginia Woolf's Night And Day’ clip - NME",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUGthOEZ0QWZKQWo3dTJwV1pJa1k5YUtJWDREdUJNM1RPZF9Ed19TQkJJUTlBZlRfQzVDTFJoOVh2bFVDaHp5dk9BQm5FNEgtVVc5RDBxc24xb0dkTVYtcFg2M3BzWU1wUm44QUM3ZFVUcENVTWlaNDJnQndGQkZwaC1LU1JpRWFhOGxsOV9nM2ZFeW0yVE5jRTJsY1Q?oc=5",
+          "date": "Fri, 12 Jun 2026 07:00:00 GMT",
+          "source": "NME",
+          "source_url": "https://www.nme.com",
+          "type": "Europese tour"
+        },
+        {
+          "title": "Lily Allen talks returning to UK as single mum after whirlwind year with 'West End Girl': \"It's a lot\" - NME",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTjFqSmQ2dVVZZTUxdTQ0MUNTLXlrNWZfMC00SmZnUVY3TkZfcmlvQkd1Zno3djB5SVMyMjJJZjI0aFhaLXFkOU5DZDN5UlgxWENubUNjcG55R3JlZzZRaXFJWWRtMDlteXVpTXhZdWtmVVRUd0Y4Q2FVZUZWRXNpMDdSWlBfWFZ3cVUzOXBKMFl3bVdaYmZQbk5aRFdHMkRxelJRN2ZJVFlobUlOeDF1N0R4aGtCZmZRRlE4UVlmSXA4c0xhblVEMXc5dWd3dTRJ?oc=5",
+          "date": "Mon, 05 Jan 2026 08:00:00 GMT",
+          "source": "NME",
+          "source_url": "https://www.nme.com",
+          "type": "Europese tour"
+        }
+      ],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt"
+      "control": "Niet gelukt: Officiële website: Remote end closed connection without response"
     },
     {
       "name": "Shakira",
@@ -152,7 +177,24 @@
           "date": "Sun, 20 Sep 2026 07:00:00 GMT"
         }
       ],
-      "possible_results": [],
+      "possible_results": [
+        {
+          "title": "Venue Pulse: Shakira Stadium, Madison Square Garden Top 100K In Ticket Sales - Pollstar News",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSEl6SGhvUzc3TC1vNzlVNHR3Z2c1eWo5d1VMQWt2MGt1NDNxZzFRX3lFQXRGSE9CbkFDYU9HRVFXUElub05rc2pTVTh1eW1OQ3FLZTV5a05zb2V2QUMzVjJ2LV9IN1JsU3hvNHVib0ZmVWhnRWVGLUJvQlNILWtRMEQ0VlVLRmt6WERjNS1fN2xhTUU2X1Z2U1lKMUVpVkFYY0lqUTh4amJlWHRGVzFJR3Bn?oc=5",
+          "date": "Wed, 21 Oct 2026 07:00:00 GMT",
+          "source": "Pollstar News",
+          "source_url": "https://news.pollstar.com",
+          "type": "Europese tour"
+        },
+        {
+          "title": "‘There Was Never Any Fraud’: Shakira Wins Tax Battle in Spain After More Than Eight Years - Billboard",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOR29GOWNKS3dpUHREREFpNU1TTWczbWZWdzlkZTJ4a3lGVTNOdk1CN3FPMS1NZHFDTWI1LU1xZTJpM240dmZadFZYMG9jWWFhVnZXYVJaNXpsUTVRMWN2RUxqdHB3ckFIMnltaVQ1X2syQUx2QWlSeVlDWlgwcDJyN3FXcU0td1lpc0FjcEtZTGt5X3drRkRmb19mX2l4LVNUbHVEejJGdGJVQ0xmMmRkMw?oc=5",
+          "date": "Mon, 18 May 2026 07:00:00 GMT",
+          "source": "Billboard",
+          "source_url": "https://www.billboard.com",
+          "type": "Europese tour"
+        }
+      ],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
