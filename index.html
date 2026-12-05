@@ -883,7 +883,7 @@ function render() {
           <span class="status ${confirmed ? "yes" : ""}">
             ${
               confirmed
-                ? "✓ JA – BEVESTIGD"
+                ? t.confirmedStatus
                 : hasRumours
                   : t.noConcert
                   : "● Geen concert gevonden"
