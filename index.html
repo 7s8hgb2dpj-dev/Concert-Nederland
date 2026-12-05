@@ -967,7 +967,7 @@ function renderNotifications() {
         <p>${esc(item.title)}</p>
         <p>${translations[currentLanguage].published} ${
          item.date && !Number.isNaN(new Date(item.date).getTime())
-         ? new Date(item.date).toLocaleDateString("nl-NL")
+         ? new Date(item.date).toLocaleDateString(currentLanguage === "en" ? "en-GB" : "nl-NL")
          : translations[currentLanguage].unknownDate
 }</p>
         <p><strong>${translations[currentLanguage].rumourWarning}</strong></p>
