@@ -793,7 +793,10 @@ async function laadConcerten() {
     artists = Array.isArray(data.artists)
       ? data.artists
       : [];
-
+      
+      /* Meldingen met Europese tourgeruchten bijwerken */
+      renderNotifications();
+      
     /* Aantallen berekenen */
     const events = artists.reduce(
       (sum, artist) =>
