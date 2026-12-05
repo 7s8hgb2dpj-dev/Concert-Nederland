@@ -945,7 +945,7 @@ function renderNotifications() {
 
   if (notifications.length === 0) {
     notificationList.innerHTML =
-      "<p>Nog geen Europese tourgeruchten gevonden.</p>";
+      `<p>${translations[currentLanguage].noNotifications}</p>`;
     return;
   }
 
