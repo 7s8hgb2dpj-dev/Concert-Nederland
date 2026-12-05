@@ -570,7 +570,7 @@ const translations = {
     artists: "🎤 Artiesten",
     notifications: "🔔 Meldingen",
     noNotifications: "Nog geen Europese tourgeruchten gevonden.",
-    noConcert: "● Geen concert gevonden",
+    noConcert: : t.noConcert
     noDutchConcert: "Nog geen Nederlands concert gevonden. We blijven automatisch controleren.",
     confirmedStatus: "✓ JA – BEVESTIGD",
     rumourStatus: "⚠ GERUCHT – NIET BEVESTIGD",
@@ -728,6 +728,7 @@ async function laadArtiestenAfbeeldingen() {
 function render() {
   const query = searchInput.value.trim().toLowerCase();
   const mode = filterInput.value;
+  const t = translations[currentLanguage];
 
   const visible = artists.filter(artist => {
     const events = artist.events || [];
