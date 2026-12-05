@@ -718,7 +718,7 @@ function render() {
           </span>
 
           ${eventMarkup}
-          ${rumourMarkup}
+          ${mode === "rumours" ? rumourMarkup : ""}
 
           ${
             official
