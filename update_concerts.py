@@ -448,7 +448,10 @@ def main():
             errors.append("Songkick: " + str(error))
             print(f"{artist} Songkick controle mislukt: {error}")
 
-        # Nieuws is optioneel en telt nooit als bevestiging.
+        
+        # Nederlandse nieuwsberichten en Europese touraankondigingen.
+        europe_articles = []
+
         if artist == "Ado":
             print("Google News overgeslagen voor Ado (naamverwarring).")
         else:
@@ -456,7 +459,17 @@ def main():
                 articles = google_news_search(artist)
             except Exception as error:
                 print(f"{artist} Google News niet beschikbaar: {error}")
-        # Alleen nieuws met een duidelijke concert- en Nederland-verwijzing tonen.
+
+        try:
+            europe_articles = europe_tour_search(artist, official_url)
+            print(
+                f"{artist} Europese tourberichten gevonden: "
+                f"{len(europe_articles)}"
+            )
+        except Exception as error:
+            print(f"{artist} Europese tourcontrole mislukt: {error}")
+
+        # Alleen duidelijke Nederlandse concertberichten tonen.
         concert_words = (
             "concert", "tour", "live", "festival",
             "optreden", "show"
@@ -468,6 +481,26 @@ def main():
         )
 
         artist_name = artist.lower()
+
+        dutch_rumours = [
+            article for article in articles
+            if artist_name in article.get("title", "").lower()
+            and any(word in article.get("title", "").lower()
+                    for word in concert_words)
+            and any(word in article.get("title", "").lower()
+                    for word in netherlands_words)
+        ]
+
+        # Europese tourberichten toevoegen aan dezelfde geruchtenlijst.
+        possible_results = []
+        seen_links = set()
+
+        for article in dutch_rumours + europe_articles:
+            link = article.get("link", "")
+            if link and link not in seen_links:
+                possible_results.append(article)
+                seen_links.add(link)
+
 
         possible_results = [
             article for article in articles
