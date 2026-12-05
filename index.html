@@ -665,7 +665,7 @@ function dateLabel(value) {
     return "Datum volgt";
   }
 
-  return date.toLocaleDateString("nl-NL", {
+    return date.toLocaleDateString(currentLanguage === "en" ? "en-GB" : "nl-NL", {
     weekday: "long",
     day: "numeric",
     month: "long",
