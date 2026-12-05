@@ -865,6 +865,11 @@ function renderNotifications() {
       <article class="notification-item">
         <strong>${esc(item.artist)}</strong>
         <p>${esc(item.title)}</p>
+        <p>📅 Gepubliceerd: ${
+         item.date && !Number.isNaN(new Date(item.date).getTime())
+         ? new Date(item.date).toLocaleDateString("nl-NL")
+          : "Datum onbekend"
+}</p>
         <p><strong>GERUCHT – geen bevestigd Nederlands concert</strong></p>
         ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Bron bekijken</a>` : ""}
         ${!seen.includes(item.id) ? "<span> • Nieuw</span>" : ""}
