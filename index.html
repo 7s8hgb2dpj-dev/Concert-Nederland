@@ -1121,10 +1121,10 @@ if (updatedText) {
   const datePart = updatedText.textContent.substring(
     updatedText.textContent.indexOf(":") + 1
   ).trim();
-
+  
   updatedText.textContent = t.lastChecked + " " + datePart;
 }
-
+}
 
 document.getElementById("languageButton").addEventListener("click", () => {
   currentLanguage = currentLanguage === "nl" ? "en" : "nl";
