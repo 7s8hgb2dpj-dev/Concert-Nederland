@@ -903,6 +903,31 @@ const notificationPanel = document.getElementById("notificationPanel");
 
 notificationButton.addEventListener("click", () => {
   notificationPanel.hidden = !notificationPanel.hidden;
+
+  if (!notificationPanel.hidden) {
+    let seen = [];
+
+    try {
+      seen = JSON.parse(
+        localStorage.getItem("concertNederlandSeenNotifications") || "[]"
+      );
+    } catch {
+      seen = [];
+    }
+
+    const currentIds = artists.flatMap(artist =>
+      (artist.possible_results || [])
+        .filter(item => item.type === "Europese tour")
+        .map(item => artist.name + "|" + (item.link || item.title))
+    );
+
+    localStorage.setItem(
+      "concertNederlandSeenNotifications",
+      JSON.stringify([...new Set([...seen, ...currentIds])])
+    );
+
+    renderNotifications();
+  }
 });
 searchInput.addEventListener("input", render);
 filterInput.addEventListener("change", render);
