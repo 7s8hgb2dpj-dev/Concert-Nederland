@@ -1023,7 +1023,7 @@ async function laadConcerten() {
     const updated = new Date(data.updated);
 
     document.getElementById("updated").textContent =
-      "Laatste automatische controle: " +
+      translations[currentLanguage].lastChecked + " " +
       (
         Number.isNaN(updated.getTime())
           ? "datum onbekend"
