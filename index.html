@@ -1115,12 +1115,11 @@ document.getElementById("languageButton").addEventListener("click", () => {
 
   localStorage.setItem("concertNederlandLanguage", currentLanguage);
   applyLanguage();
+  render();
+  renderNotifications();
 });
 
 applyLanguage();
-document.getElementById("languageButton").addEventListener("click", () => {
-render();
-renderNotifications();
 </script>
 
 
