@@ -757,7 +757,9 @@ function render() {
   });
 
   document.getElementById("resultLabel").textContent =
-    visible.length + " van " + artists.length + " artiesten";
+    currentLanguage === "nl"
+  ? visible.length + " van " + artists.length + " artiesten"
+  : visible.length + " of " + artists.length + " artists";
 
   if (!visible.length) {
     grid.innerHTML =
