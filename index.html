@@ -966,7 +966,7 @@ function renderNotifications() {
         <p>${translations[currentLanguage].published} ${
          item.date && !Number.isNaN(new Date(item.date).getTime())
          ? new Date(item.date).toLocaleDateString("nl-NL")
-          : "Datum onbekend"
+         : translations[currentLanguage].unknownDate
 }</p>
         <p><strong>GERUCHT – geen bevestigd Nederlands concert</strong></p>
         ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Bron bekijken</a>` : ""}
