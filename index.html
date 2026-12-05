@@ -968,7 +968,7 @@ function renderNotifications() {
          ? new Date(item.date).toLocaleDateString("nl-NL")
          : translations[currentLanguage].unknownDate
 }</p>
-        <p><strong>GERUCHT – geen bevestigd Nederlands concert</strong></p>
+        <p><strong>${translations[currentLanguage].rumourWarning}</strong></p>
         ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Bron bekijken</a>` : ""}
         ${!seen.includes(item.id) ? "<span> • Nieuw</span>" : ""}
       </article>
