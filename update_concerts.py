@@ -391,7 +391,7 @@ def europe_tour_search(artist, official_url):
 
     for item in root.findall(".//item"):
         title = item.findtext("title", "")
-        descriptief = item.findtext("description", "")
+        description = item.findtext("description", "")
         link = item.findtext("link", "")
         article_text = (title + " " + description).lower()
 
