@@ -424,10 +424,16 @@ def europe_tour_search(artist, official_url):
         )
 
         europe_mentioned = any(
-            word in article_text
-            for word in ("europe", "european")
+            phrase in article_text
+            for phrase in (
+                "europe",
+                "european",
+                "across europe",
+                "throughout europe",
+                "european dates",
+                "european leg",
+            )
         )
-
         tour_mentioned = any(
             phrase in article_text
             for phrase in (
