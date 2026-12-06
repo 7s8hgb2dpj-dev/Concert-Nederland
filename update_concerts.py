@@ -414,14 +414,7 @@ def europe_tour_search(artist, official_url):
             or source_domain.endswith("." + domain)
             for domain in trusted_domains
         )
-            or (
-                official_domain
-                and (
-                    source_domain == official_domain
-                    or source_domain.endswith("." + official_domain)
-                )
-            )
-        )
+            
 
         europe_mentioned = any(
             phrase in article_text
