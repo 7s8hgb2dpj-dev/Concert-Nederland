@@ -468,7 +468,7 @@ def europe_tour_search(artist, official_url):
         if (
             trusted
             and europe_mentioned
-            and tour_mentioned
+            and (tour_mentioned or tour_hint_mentioned)
             and artist_mentioned
             and link
         ):
