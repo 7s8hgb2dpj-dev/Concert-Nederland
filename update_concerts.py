@@ -100,7 +100,7 @@ def event_types(data):
     return []
 
 
-def collect_json_events(data, artist, source_name, source_url):
+def collect_json_events(data, artist, source_name, source_url, country_check=is_netherlands):
     found = []
 
     def walk(item):
