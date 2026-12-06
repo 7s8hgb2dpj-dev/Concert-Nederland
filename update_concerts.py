@@ -594,7 +594,7 @@ def main():
 
         for article in dutch_rumours + europe_articles:
             if not recent_rumour(article):
-            continue
+                continue
             link = article.get("link", "")
             if link and link not in seen_links:
                 possible_results.append(article)
