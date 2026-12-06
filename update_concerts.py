@@ -140,7 +140,7 @@ def collect_json_events(data, artist, source_name, source_url, country_check=is_
             event_url = item.get("url") or item.get("@id") or ""
 
             if (
-                is_netherlands(country)
+                country_check(country)
                 and in_date_range(start)
                 and venue
                 and city
