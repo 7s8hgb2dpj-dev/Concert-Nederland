@@ -197,7 +197,7 @@ class EventLinkParser(HTMLParser):
             self.current_text = ""
 
 
-def official_event_search(artist):
+def official_event_search(artist, country_check=is_netherlands):
     page_url = OFFICIAL_EVENT_PAGES.get(artist)
     if not page_url:
         return []
