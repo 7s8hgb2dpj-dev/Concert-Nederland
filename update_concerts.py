@@ -619,6 +619,7 @@ def main():
             "status": status,
             "official": official_url,
             "events": all_events,
+            "nearby_events": nearby_events,
             "google_results": articles,
             "possible_results": possible_results,
             "official_results": official_results,
