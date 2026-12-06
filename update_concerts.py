@@ -215,7 +215,8 @@ def official_event_search(artist, country_check=is_netherlands):
         try:
             events.extend(
                 collect_json_events(json.loads(script), artist,
-                                    "Officiële website", page_url)
+                                    "Officiële website", page_url,
+                                    country_check=country_check)
             )
         except (ValueError, TypeError):
             continue
