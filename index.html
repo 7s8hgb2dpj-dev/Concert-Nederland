@@ -925,18 +925,32 @@ function renderNotifications() {
   const notificationList = document.getElementById("notificationList");
   const notificationCount = document.getElementById("notificationCount");
 
-  const notifications = artists.flatMap(artist =>
-    (artist.possible_results || [])
-      .filter(item => item.type === "Europese tour")
-      .map(item => ({
-        artist: artist.name,
-        image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
-        title: item.title,
-        link: item.link,
-        date: item.date,
-        id: artist.name + "|" + (item.link || item.title)
-      }))
-  );
+  const notifications = artists.flatMap(artist => [
+  ...(artist.possible_results || [])
+    .filter(item => item.type === "Europese tour")
+    .map(item => ({
+      artist: artist.name,
+      image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
+      title: item.title,
+      link: item.link,
+      date: item.date,
+      type: "Europese tour",
+      id: artist.name + "|" + (item.link || item.title)
+    })),
+
+  ...(artist.nearby_events || [])
+    .map(item => ({
+      artist: artist.name,
+      image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
+      title: item.title || item.venue,
+      link: item.url,
+      date: item.date,
+      city: item.city,
+      venue: item.venue,
+      type: "Bevestigd concert (België/Duitsland)",
+      id: artist.name + "|nearby|" + item.date + "|" + item.venue
+    }))
+]);
 
   let seen = [];
 
