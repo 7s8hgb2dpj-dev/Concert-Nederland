@@ -3,7 +3,8 @@ import re
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone, date
+from datetime import datetime, timezone, date, timedelta
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 
 # Concerten Nederland - automatische controle 2026 en 2027
