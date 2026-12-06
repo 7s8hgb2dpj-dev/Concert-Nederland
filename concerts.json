@@ -1,11 +1,12 @@
 {
-  "updated": "2026-12-06T17:40:46.404788+00:00",
+  "updated": "2026-12-06T22:37:03.720817+00:00",
   "artists": [
     {
       "name": "S3RL",
       "status": "Nog niet bevestigd",
       "official": "https://s3rl.link/",
       "events": [],
+      "nearby_events": [],
       "google_results": [],
       "possible_results": [],
       "official_results": [],
@@ -18,6 +19,7 @@
       "status": "Nog niet bevestigd",
       "official": "https://iconforhire.net/",
       "events": [],
+      "nearby_events": [],
       "google_results": [],
       "possible_results": [],
       "official_results": [],
@@ -30,17 +32,9 @@
       "status": "Nog niet bevestigd",
       "official": "https://www.lindseystirling.com/",
       "events": [],
+      "nearby_events": [],
       "google_results": [],
-      "possible_results": [
-        {
-          "title": "Lindsey Stirling Adds European Dates To ‘Duality’ World Tour - Pollstar News",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOc2QtdHJfWjY4QTR0UjZlTjFoUXlXV0NjY0NYSkpIYnFsaEVXc1oya01WWE9pVl9odHI0TUVXbDNidTBhZElXX2ttSVVsUXV0MzRoREdDeVk3TnVabmUwNjhMMXlMcDRuSEhBdlNZbF9vc1BZTTRnRnZVR0NIS28yMk8ybGVPUFpzNHNGcy1DZmlMcDJhNjdlbldnR0g?oc=5",
-          "date": "Tue, 21 May 2024 07:00:00 GMT",
-          "source": "Pollstar News",
-          "source_url": "https://news.pollstar.com",
-          "type": "Europese tour"
-        }
-      ],
+      "possible_results": [],
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
@@ -51,6 +45,7 @@
       "status": "Nog niet bevestigd",
       "official": "https://lilyallenmusic.com/",
       "events": [],
+      "nearby_events": [],
       "google_results": [
         {
           "title": "Nieuwe kanshebbers Lowlands en Pukkelpop 2026: Lily Allen en meer naar Øyafestivalen - Festileaks.com",
@@ -63,14 +58,14 @@
           "date": "Wed, 21 Oct 2026 07:00:00 GMT"
         },
         {
-          "title": "Lily Allen krijgt een intieme documentaire op Prime Video en dít is alles wat we al weten - JAN Magazine",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPb25FbS1PVlZVRXFyak5Jb0lKYzhkb0tqamFGVFRSN2V6c3QwLVBiUVc2dVJZRGRNTTlSdkUtWlg5QU8zdzRWekg0UExMTEZQRVhLWmpLOXltdVJ3M2NCcTZjZDRUMDBCYXphUVdkVUJYT29SZEV5SG5UWlM1cFdSdlRFajNBQ3pFUG9mdmRR?oc=5",
-          "date": "Sun, 26 Jul 2026 07:00:00 GMT"
-        },
-        {
           "title": "Lily Allen draagt jurk met 'bonnetjes van ex' bij optreden in Glasgow - AD.nl",
           "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTmRKUjV5enBMempMdV8zYXduRGdGbEk5ZE5xRWFtN0xlRktqVG1QYW50RWpnc2tsdi1XYk45bHZBVG1BMVlFbUNxcmUzdEhrd3phMnF2UUIzRGhEZlZTTFJKb1Rpb2g3MUN0aWlOelJ4RzBNbklERGd4Nm53b2NNVGJBbWt1VC02Z1BjZDdjN25QNFRxVnA1TU92M194b1BjMHdTUGp0dlNLTlExeVE?oc=5",
           "date": "Thu, 05 Mar 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Lily Allen krijgt een intieme documentaire op Prime Video en dít is alles wat we al weten - JAN Magazine",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPb25FbS1PVlZVRXFyak5Jb0lKYzhkb0tqamFGVFRSN2V6c3QwLVBiUVc2dVJZRGRNTTlSdkUtWlg5QU8zdzRWekg0UExMTEZQRVhLWmpLOXltdVJ3M2NCcTZjZDRUMDBCYXphUVdkVUJYT29SZEV5SG5UWlM1cFdSdlRFajNBQ3pFUG9mdmRR?oc=5",
+          "date": "Sun, 26 Jul 2026 07:00:00 GMT"
         },
         {
           "title": "Tieneridool PinkPantheress oogt blasé op het podium, maar is bloedserieus in haar vak en Britser dan Brits - de Volkskrant",
@@ -109,6 +104,7 @@
       "status": "Nog niet bevestigd",
       "official": "https://www.shakira.com/",
       "events": [],
+      "nearby_events": [],
       "google_results": [
         {
           "title": "Shakira verkoopt meer dan half miljoen tickets voor shows in Madrid - AD.nl",
@@ -126,14 +122,14 @@
           "date": "Mon, 30 Mar 2026 07:00:00 GMT"
         },
         {
-          "title": "Shownieuws: Shakira krijgt harde kritiek op playbacken tijdens WK-optreden - KIJK",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Db0FHU1Y2ZEdLTkppNi1OTE11amsyQzZXdnB6SHJsc2tkQ3BOMWJGZDB0bmQ3U0xMbHcyZTgxRTRuRDZZME55SkRSYnFYOTZFa1E4V1ZLV1pWRUtCRmhrRXhfZGFqYnc?oc=5",
-          "date": "Fri, 12 Jun 2026 07:00:00 GMT"
-        },
-        {
           "title": "Video | Shakira geeft concert voor bijna twee miljoen mensen op strand Rio - NU",
           "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUTNLUExyNHdPZzItcjdhelo5cGJPNTRVNzUyajZuN2lsNGc3M0Q3bmhJV3NTUWxZUWRNNDdJanV2TG9kSnd6OXNFSWZaNVl4UHNNOHZPdWdTdTI5RkpBbDNhcTJJX2ZYU05wY3FwZ3FvVnliY0YxdlhmTEtMQTNrQ3NleUMxbHdSZEZGaTRqcXJSeHQzRktNNzFfdHBxTVRwSmNweQ?oc=5",
           "date": "Sun, 03 May 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Shownieuws: Shakira krijgt harde kritiek op playbacken tijdens WK-optreden - KIJK",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Db0FHU1Y2ZEdLTkppNi1OTE11amsyQzZXdnB6SHJsc2tkQ3BOMWJGZDB0bmQ3U0xMbHcyZTgxRTRuRDZZME55SkRSYnFYOTZFa1E4V1ZLV1pWRUtCRmhrRXhfZGFqYnc?oc=5",
+          "date": "Fri, 12 Jun 2026 07:00:00 GMT"
         },
         {
           "title": "Artiesten allereerste halftimeshow van WK-finale bekend: Madonna, Shakira en BTS - NOS",
@@ -172,6 +168,7 @@
       "status": "Nog niet bevestigd",
       "official": "https://www.universal-music.co.jp/ado/",
       "events": [],
+      "nearby_events": [],
       "google_results": [],
       "possible_results": [],
       "official_results": [],
@@ -191,6 +188,16 @@
           "title": "Stratovarius + Fabio Lione's Dawn of Victory",
           "url": "https://www.013.nl/programma/163906/stratovarius-fabio-liones-dawn-of-victory",
           "source": "Officiële website 013"
+        }
+      ],
+      "nearby_events": [
+        {
+          "date": "2027-05-14",
+          "venue": "013",
+          "city": "Tilburg",
+          "title": "Stratovarius",
+          "url": "https://tickets.013.nl/72a019e7617f46bea322c18bfb9f8b1e",
+          "source": "Officiële Stratovarius-website"
         }
       ],
       "google_results": [
