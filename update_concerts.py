@@ -81,9 +81,10 @@ def normalize_country(value):
     return str(value).strip().lower()
 
 
-def is_netherlands(value):
+def is_nearby_country(value):
     return normalize_country(value) in {
-        "nl", "nld", "netherlands", "the netherlands", "nederland"
+        "be", "bel", "belgium", "belgië",
+        "de", "deu", "germany", "duitsland"
     }
 
 
