@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T17:29:34.667071+00:00",
+  "updated": "2026-12-06T17:34:01.285223+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -212,10 +212,19 @@
           "date": "Tue, 24 Nov 2026 15:01:08 GMT"
         }
       ],
-      "official_results": [],
+      "official_results": [
+        {
+          "date": "2027-05-14",
+          "venue": "013",
+          "city": "Tilburg",
+          "title": "Stratovarius",
+          "url": "https://tickets.013.nl/72a019e7617f46bea322c18bfb9f8b1e",
+          "source": "Officiële Stratovarius-website"
+        }
+      ],
       "songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Niet gelukt: Officiële website: <urlopen error timed out>"
+      "control": "Gelukt"
     }
   ]
 }
