@@ -290,10 +290,10 @@ def songkick_search(artist):
 
     for script in scripts:
         try:
-    events.extend(
-        collect_json_events(json.loads(script), artist,
-            "Songkick", page_url)
-    )
+            events.extend(
+                collect_json_events(json.loads(script), artist,
+                    "Songkick", page_url)
+            )
         except (ValueError, TypeError):
             continue
 
