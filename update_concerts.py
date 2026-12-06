@@ -456,13 +456,14 @@ def europe_tour_search(artist, official_url):
         tour_hint_mentioned = any(
             phrase in article_text
             for phrase in (
-                "dates coming soon",
-                "more dates to be announced",
-                "dates to be announced",
+                "european dates coming soon",
+                "europe dates coming soon",
+                "european leg coming soon",
+                "european dates to be announced",
+                "europe dates to be announced",
+                "european leg to be announced",
                 "european dates confirmed",
                 "europe dates announced",
-                "european dates announced",
-                "more dates soon",
             )
         )
         if (
