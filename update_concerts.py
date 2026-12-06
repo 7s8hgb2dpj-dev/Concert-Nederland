@@ -345,11 +345,11 @@ def europe_tour_search(artist, official_url):
     # Dit blijft altijd een gerucht, nooit een bevestigd Nederlands concert.
 
     if artist == "Ado":
-    artist_query = '"Ado" (singer OR Japanese OR singer-songwriter)'
+        artist_query = '"Ado" (singer OR Japanese OR singer-songwriter)'
     else:
-    artist_query = f'"{artist}"'
+        artist_query = f'"{artist}"'
 
-        query = (
+    query = (
         f'{artist_query} '
         '("Europe tour" OR "European tour" OR "Europe dates" '
         'OR "European dates" OR "European leg" '
