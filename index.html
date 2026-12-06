@@ -1113,11 +1113,14 @@ notificationButton.addEventListener("click", () => {
       seen = [];
     }
 
-    const currentIds = artists.flatMap(artist =>
-      (artist.possible_results || [])
-        .filter(item => item.type === "Europese tour")
-        .map(item => artist.name + "|" + (item.link || item.title))
-    );
+const currentIds = artists.flatMap(artist => [
+  ...(artist.possible_results || [])
+    .filter(item => item.type === "Europese tour")
+    .map(item => artist.name + "|" + (item.link || item.title)),
+
+  ...(artist.nearby_events || [])
+    .map(item => artist.name + "|nearby|" + item.date + "|" + item.venue)
+]);
 
     localStorage.setItem(
       "concertNederlandSeenNotifications",
