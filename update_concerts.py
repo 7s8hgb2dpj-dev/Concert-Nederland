@@ -449,7 +449,7 @@ def europe_tour_search(artist, official_url):
             )
         )
 
-                artist_mentioned = (
+        artist_mentioned = (
             artist.lower() in article_text
         )
 
