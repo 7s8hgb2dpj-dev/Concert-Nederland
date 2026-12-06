@@ -603,7 +603,10 @@ def main():
             if not duplicate:
                 all_events.append(event)
 
-        all_events = unique_events(all_events)
+        nearby_events = unique_events([
+            event for event in nearby_events
+            if valid_event(event)
+        ])
 
         status = "Bevestigd" if all_events else "Nog niet bevestigd"
         control_status = (
