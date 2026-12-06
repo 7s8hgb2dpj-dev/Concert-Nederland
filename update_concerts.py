@@ -345,7 +345,24 @@ def google_news_search(artist):
 
 
 
+def recent_rumour(article, months=12):
+    published = article.get("date", "")
 
+    if not published:
+        return False
+
+    try:
+        published_date = parsedate_to_datetime(published)
+
+        if published_date.tzinfo is None:
+            published_date = published_date.replace(tzinfo=timezone.utc)
+
+        cutoff = datetime.now(timezone.utc) - timedelta(days=months * 30)
+
+        return published_date >= cutoff
+
+    except (TypeError, ValueError, OverflowError):
+        return False
 def europe_tour_search(artist, official_url):
     # Zoek ook naar worldtours waarbij Europese data worden aangekondigd.
     # Dit blijft altijd een gerucht, nooit een bevestigd Nederlands concert.
