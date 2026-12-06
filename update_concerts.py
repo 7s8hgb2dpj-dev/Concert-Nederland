@@ -508,7 +508,18 @@ def main():
         except Exception as error:
             errors.append("Officiële website: " + str(error))
             print(f"{artist} officiële website controle mislukt: {error}")
-
+        try:
+            nearby_events = official_event_search(
+                artist, country_check=is_nearby_country
+            )
+            print(
+                f"{artist} België/Duitsland gevonden: "
+                f"{len(nearby_events)}"
+            )
+        except Exception as error:
+            print(
+                f"{artist} België/Duitsland controle mislukt: {error}"
+            )
         try:
             songkick_results = songkick_search(artist)
             print(f"{artist} Songkick gevonden: {len(songkick_results)}")
