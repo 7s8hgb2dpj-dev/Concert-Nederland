@@ -423,7 +423,7 @@ def europe_tour_search(artist, official_url):
         )
 
         europe_mentioned = any(
-            word in title_lower
+            word in article_text.
             for word in ("europe", "european")
         )
 
