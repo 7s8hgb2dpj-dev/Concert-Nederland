@@ -354,10 +354,11 @@ def europe_tour_search(artist, official_url):
         '("Europe tour" OR "European tour" OR "Europe dates" '
         'OR "European dates" OR "European leg" '
         'OR "Europe 2027" OR "UK and Europe" '
-        'OR "world tour" OR "Europe leg") '
+        'OR "world tour" OR "Europe leg" '
+        'OR "European dates soon" OR "dates coming soon" '
+        'OR "more dates soon" OR "European dates announced") '
         'after:2025-12-31 before:2028-01-01'
     )
-
     url = (
         "https://news.google.com/rss/search?q="
         + urllib.parse.quote(query)
