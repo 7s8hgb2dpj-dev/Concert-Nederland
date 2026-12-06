@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T14:23:01.996268+00:00",
+  "updated": "2026-12-06T14:25:23.499121+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -88,7 +88,7 @@
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt"
+      "control": "Niet gelukt: Officiële website: Remote end closed connection without response"
     },
     {
       "name": "Shakira",
