@@ -409,12 +409,11 @@ def europe_tour_search(artist, official_url):
             .removeprefix("www.")
         )
 
-        trusted = (
-            any(
-                source_domain == domain
-                or source_domain.endswith("." + domain)
-                for domain in trusted_domains
-            )
+        trusted = any(
+            source_domain == domain
+            or source_domain.endswith("." + domain)
+            for domain in trusted_domains
+        )
             or (
                 official_domain
                 and (
