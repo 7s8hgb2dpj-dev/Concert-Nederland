@@ -496,6 +496,7 @@ def main():
 
     for artist, official_url in ARTISTS.items():
         all_events = list(CONFIRMED_EVENTS.get(artist, []))
+        nearby_events = []
         official_results = []
         songkick_results = []
         articles = []
