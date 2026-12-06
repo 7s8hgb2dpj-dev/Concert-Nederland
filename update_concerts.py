@@ -224,7 +224,7 @@ def official_event_search(artist, country_check=is_netherlands):
 
     # Stratovarius publiceert de concertregels als gewone tekst.
     # Deze beperkte terugvalcontrole gebruikt alleen de officiële livepagina.
-    if artist == "Stratovarius":
+    if artist == "Stratovarius" and country_check("Netherlands"):
         parser = EventLinkParser(page_url)
         parser.feed(html)
         page_text = " ".join(parser.text_parts)
