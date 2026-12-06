@@ -349,11 +349,12 @@ def europe_tour_search(artist, official_url):
     else:
         artist_query = f'"{artist}"'
 
-    query = (
+        query = (
         f'{artist_query} '
         '("Europe tour" OR "European tour" OR "Europe dates" '
         'OR "European dates" OR "European leg" '
-        'OR ("world tour" Europe) OR ("world tour" European)) '
+        'OR "Europe 2027" OR "UK and Europe" '
+        'OR "world tour" OR "Europe leg") '
         'after:2025-12-31 before:2028-01-01'
     )
 
