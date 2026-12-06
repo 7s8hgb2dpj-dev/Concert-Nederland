@@ -921,36 +921,38 @@ function render() {
   }).join("");
 }
 /* Europese tourgeruchten als meldingen tonen */
+
+/* Europese tourgeruchten en concerten in buurlanden als meldingen tonen */
 function renderNotifications() {
   const notificationList = document.getElementById("notificationList");
   const notificationCount = document.getElementById("notificationCount");
 
   const notifications = artists.flatMap(artist => [
-  ...(artist.possible_results || [])
-    .filter(item => item.type === "Europese tour")
-    .map(item => ({
-      artist: artist.name,
-      image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
-      title: item.title,
-      link: item.link,
-      date: item.date,
-      type: "Europese tour",
-      id: artist.name + "|" + (item.link || item.title)
-    })),
+    ...(artist.possible_results || [])
+      .filter(item => item.type === "Europese tour")
+      .map(item => ({
+        artist: artist.name,
+        image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
+        title: item.title,
+        link: item.link,
+        date: item.date,
+        type: "Europese tour",
+        id: artist.name + "|" + (item.link || item.title)
+      })),
 
-  ...(artist.nearby_events || [])
-    .map(item => ({
-      artist: artist.name,
-      image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
-      title: item.title || item.venue,
-      link: item.url,
-      date: item.date,
-      city: item.city,
-      venue: item.venue,
-      type: "Bevestigd concert (België/Duitsland)",
-      id: artist.name + "|nearby|" + item.date + "|" + item.venue
-    }))
-]);
+    ...(artist.nearby_events || [])
+      .map(item => ({
+        artist: artist.name,
+        image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
+        title: item.title || item.venue,
+        link: item.url,
+        date: item.date,
+        city: item.city,
+        venue: item.venue,
+        type: "Bevestigd concert (België/Duitsland)",
+        id: artist.name + "|nearby|" + item.date + "|" + item.venue
+      }))
+  ]);
 
   let seen = [];
 
@@ -975,29 +977,53 @@ function renderNotifications() {
 
   notificationList.innerHTML = notifications.map(item => {
     const link = safeUrl(item.link);
+    const isRumour = item.type === "Europese tour";
+
+    const typeLabel = isRumour
+      ? (currentLanguage === "nl" ? "Europese tourgerucht" : "European tour rumour")
+      : (currentLanguage === "nl" ? "Bevestigd concert (België/Duitsland)" : "Confirmed concert (Belgium/Germany)");
+
+    const dateLabel = isRumour
+      ? translations[currentLanguage].published
+      : (currentLanguage === "nl" ? "📅 Concertdatum:" : "📅 Concert date:");
+
+    const sourceLabel = isRumour
+      ? translations[currentLanguage].source
+      : translations[currentLanguage].tickets;
 
     return `
       <article class="notification-item">
         ${item.image ? `
-  <img
-    src="${esc(item.image)}"
-    alt="${esc(item.artist)}"
-    style="width:90px;height:90px;object-fit:cover;border-radius:10px;"
-  >
-` : ""}
-<strong>${esc(item.artist)}</strong>
+          <img
+            src="${esc(item.image)}"
+            alt="${esc(item.artist)}"
+            style="width:90px;height:90px;object-fit:cover;border-radius:10px;"
+          >
+        ` : ""}
+
+        <strong>${esc(item.artist)}</strong>
+        <p><strong>${typeLabel}</strong></p>
         <p>${esc(item.title)}</p>
-        <p>${translations[currentLanguage].published} ${
-         item.date && !Number.isNaN(new Date(item.date).getTime())
-         ? new Date(item.date).toLocaleDateString(currentLanguage === "en" ? "en-GB" : "nl-NL")
-         : translations[currentLanguage].unknownDate
-}</p>
-        <p><strong>${translations[currentLanguage].rumourWarning}</strong></p>
-        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${translations[currentLanguage].source}</a>` : ""}
+
+        ${!isRumour && item.venue ? `<p>📍 ${esc(item.venue)}</p>` : ""}
+        ${!isRumour && item.city ? `<p>${esc(item.city)}</p>` : ""}
+
+        <p>${dateLabel} ${
+          item.date && !Number.isNaN(new Date(item.date).getTime())
+            ? new Date(item.date).toLocaleDateString(currentLanguage === "en" ? "en-GB" : "nl-NL")
+            : translations[currentLanguage].unknownDate
+        }</p>
+
+        ${isRumour ? `<p><strong>${translations[currentLanguage].rumourWarning}</strong></p>` : ""}
+
+        ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a>` : ""}
+
         ${!seen.includes(item.id) ? `<span> • ${translations[currentLanguage].new}</span>` : ""}
       </article>
     `;
   }).join("");
+}
+
 }
 /* Concertgegevens ophalen */
 async function laadConcerten() {
