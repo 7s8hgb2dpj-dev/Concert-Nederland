@@ -449,10 +449,22 @@ def europe_tour_search(artist, official_url):
             )
         )
 
-        artist_mentioned = (
+                artist_mentioned = (
             artist.lower() in article_text
         )
 
+        tour_hint_mentioned = any(
+            phrase in article_text
+            for phrase in (
+                "dates coming soon",
+                "more dates to be announced",
+                "dates to be announced",
+                "european dates confirmed",
+                "europe dates announced",
+                "european dates announced",
+                "more dates soon",
+            )
+        )
         if (
             trusted
             and europe_mentioned
