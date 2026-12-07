@@ -878,6 +878,26 @@ function render() {
         </div>
       `
       : "";
+      
+    /* Songkick België en Duitsland – niet officieel bevestigd */
+    const nearbySongkickMarkup = (artist.nearby_songkick_results || []).length
+      ? `
+        <div class="event rumour">
+          <h4>ℹ️ ${currentLanguage === "nl"
+            ? "Extra bron – Songkick België/Duitsland (niet officieel bevestigd)"
+            : "Extra source – Songkick Belgium/Germany (not officially confirmed)"}</h4>
+
+          ${(artist.nearby_songkick_results || []).map(event => `
+            <p>${esc(event.title || artist.name)}</p>
+            <p>📅 ${esc(dateLabel(event.date))}</p>
+            <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
+            <a href="${esc(safeUrl(event.url))}"
+               target="_blank"
+               rel="noopener noreferrer">Songkick ↗</a>
+          `).join("")}
+        </div>
+      `
+      : "";
 
     /* Onbevestigde berichten en geruchten */
     const rumourMarkup = rumours.map(article => {
