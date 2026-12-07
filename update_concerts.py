@@ -37,6 +37,9 @@ SONGKICK_PAGES = {
     "Lindsey Stirling": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar",
     "Lily Allen": "https://www.songkick.com/artists/425814-lily-allen",
 }
+BANDSINTOWN_PAGES = {
+    "Lily Allen": "https://www.bandsintown.com/a/53025-lily-allen",
+}
 
 # Dit concert is handmatig gecontroleerd op de officiële website van 013.
 # Laat dit blok staan, zodat het concert niet verdwijnt bij een lege zoekronde.
