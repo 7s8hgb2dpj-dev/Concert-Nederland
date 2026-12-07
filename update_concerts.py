@@ -57,6 +57,7 @@ END_DATE = date(2027, 12, 31)
 USER_AGENT = "Mozilla/5.0 (compatible; ConcertenNederland/1.0)"
 
 
+
 def fetch_page(url):
     request = urllib.request.Request(
         url,
@@ -65,9 +66,15 @@ def fetch_page(url):
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
         }
     )
-    with urllib.request.urlopen(request, timeout=25) as response:
-        return response.read().decode("utf-8", errors="replace")
 
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                return response.read().decode("utf-8", errors="replace")
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 def in_date_range(value):
     try:
