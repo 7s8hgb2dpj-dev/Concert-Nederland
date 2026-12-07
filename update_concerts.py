@@ -641,6 +641,15 @@ def main():
         except Exception as error:
             errors.append("Songkick: " + str(error))
             print(f"{artist} Songkick controle mislukt: {error}")
+        try:
+            live_nation_results = live_nation_search(artist)
+            print(
+                f"{artist} Live Nation gevonden: "
+                f"{len(live_nation_results)}"
+            )
+        except Exception as error:
+            errors.append("Live Nation: " + str(error))
+            print(f"{artist} Live Nation mislukt: {error}")
         
         try:
             nearby_songkick_results = songkick_search(
