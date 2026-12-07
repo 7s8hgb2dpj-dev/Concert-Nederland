@@ -1032,11 +1032,13 @@ function renderNotifications() {
   notificationList.innerHTML = notifications.map(item => {
     const link = safeUrl(item.link);
     const isRumour = item.type === "Europese tour";
+    const isSongkick = item.type === "Songkick (niet officieel bevestigd)";
 
-    const typeLabel = isRumour
-      ? (currentLanguage === "nl" ? "Europese tourgerucht" : "European tour rumour")
-      : (currentLanguage === "nl" ? "Bevestigd concert (België/Duitsland)" : "Confirmed concert (Belgium/Germany)");
-
+    const typeLabel = isSongkick
+      ? (currentLanguage === "nl" ? "Songkick – niet officieel bevestigd" : "Songkick – not officially confirmed")
+      : isRumour
+        ? (currentLanguage === "nl" ? "Europese tourgerucht" : "European tour rumour")
+        : (currentLanguage === "nl" ? "Bevestigd concert (België/Duitsland)" : "Confirmed concert (Belgium/Germany)");
     const dateLabel = isRumour
       ? translations[currentLanguage].published
       : (currentLanguage === "nl" ? "📅 Concertdatum:" : "📅 Concert date:");
