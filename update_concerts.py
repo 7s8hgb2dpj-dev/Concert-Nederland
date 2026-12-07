@@ -610,6 +610,7 @@ def main():
         nearby_events = []
         official_results = []
         songkick_results = []
+        live_nation_results = []
         bandsintown_results = []
         nearby_songkick_results = []
         articles = []
