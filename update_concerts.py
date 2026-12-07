@@ -731,6 +731,7 @@ def main():
             "possible_results": possible_results,
             "official_results": official_results,
             "songkick_results": songkick_results,
+            "bandsintown_results": bandsintown_results,
             "nearby_songkick_results": nearby_songkick_results,
             "ticketmaster_results": [],
             "control": control_status
