@@ -381,7 +381,6 @@ def live_nation_search(artist, country_check=is_netherlands):
 
     return unique_events(events)
 
-    return unique_events(events)
 def unique_events(events):
     unique = {}
     for event in events:
