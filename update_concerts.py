@@ -556,6 +556,7 @@ def main():
             try:
                 articles = google_news_search(artist)
             except Exception as error:
+                errors.append("Google News: " + str(error))
                 print(f"{artist} Google News niet beschikbaar: {error}")
 
         try:
