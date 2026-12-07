@@ -59,6 +59,7 @@ USER_AGENT = "Mozilla/5.0 (compatible; ConcertenNederland/1.0)"
 
 
 
+
 def fetch_page(url):
     request = urllib.request.Request(
         url,
@@ -70,11 +71,19 @@ def fetch_page(url):
 
     for attempt in range(3):
         try:
+            print(f"Bron ophalen (poging {attempt + 1}/3): {url}")
+
             with urllib.request.urlopen(request, timeout=25) as response:
+                print(f"Bron succesvol opgehaald: {url}")
                 return response.read().decode("utf-8", errors="replace")
-        except Exception:
+
+        except Exception as error:
+            print(f"Poging {attempt + 1}/3 mislukt voor {url}: {error}")
+
             if attempt == 2:
+                print(f"Bron definitief niet bereikbaar: {url}")
                 raise
+
             time.sleep(5 * (attempt + 1))
 
 def in_date_range(value):
