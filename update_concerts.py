@@ -535,6 +535,7 @@ def main():
                 f"{len(nearby_events)}"
             )
         except Exception as error:
+            errors.append("België/Duitsland: " + str(error))
             print(
                 f"{artist} België/Duitsland controle mislukt: {error}"
             )
