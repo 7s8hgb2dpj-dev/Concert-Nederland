@@ -993,9 +993,21 @@ function renderNotifications() {
         venue: item.venue,
         type: "Bevestigd concert (België/Duitsland)",
         id: artist.name + "|nearby|" + item.date + "|" + item.venue
+            })),
+
+    ...(artist.nearby_songkick_results || [])
+      .map(item => ({
+        artist: artist.name,
+        image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
+        title: item.title || item.venue,
+        link: item.url,
+        date: item.date,
+        city: item.city,
+        venue: item.venue,
+        type: "Songkick (niet officieel bevestigd)",
+        id: artist.name + "|nearby-songkick|" + item.date + "|" + item.venue
       }))
   ]);
-
   let seen = [];
 
   try {
