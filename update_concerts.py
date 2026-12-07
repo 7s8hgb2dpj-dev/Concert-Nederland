@@ -40,6 +40,9 @@ SONGKICK_PAGES = {
 BANDSINTOWN_PAGES = {
     "Lily Allen": "https://www.bandsintown.com/a/53025-lily-allen",
 }
+LIVE_NATION_PAGES = {
+    "Lily Allen": "https://www.livenation.nl/lily-allen-tickets-adp11025",
+}
 
 # Dit concert is handmatig gecontroleerd op de officiële website van 013.
 # Laat dit blok staan, zodat het concert niet verdwijnt bij een lege zoekronde.
