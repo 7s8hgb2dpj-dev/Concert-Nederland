@@ -579,6 +579,7 @@ def main():
         nearby_events = []
         official_results = []
         songkick_results = []
+        bandsintown_results = []
         nearby_songkick_results = []
         articles = []
         errors = []
