@@ -859,6 +859,25 @@ function render() {
           ${t.noDutchConcert}
         </p>
       `;
+          /* Extra Songkick-bron, niet officieel bevestigd */
+    const songkickMarkup = songkickResults.length
+      ? `
+        <div class="event rumour">
+          <h4>ℹ️ ${currentLanguage === "nl"
+            ? "Extra bron – Songkick (niet officieel bevestigd)"
+            : "Extra source – Songkick (not officially confirmed)"}</h4>
+
+          ${songkickResults.map(event => `
+            <p>${esc(event.title || artist.name)}</p>
+            <p>📅 ${esc(dateLabel(event.date))}</p>
+            <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
+            <a href="${esc(safeUrl(event.url))}"
+               target="_blank"
+               rel="noopener noreferrer">Songkick ↗</a>
+          `).join("")}
+        </div>
+      `
+      : "";
 
     /* Onbevestigde berichten en geruchten */
     const rumourMarkup = rumours.map(article => {
