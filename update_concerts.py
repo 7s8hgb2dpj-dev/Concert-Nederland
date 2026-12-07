@@ -293,7 +293,7 @@ def official_event_search(artist, country_check=is_netherlands):
     return unique_events(events)
 
 
-def songkick_search(artist):
+def songkick_search(artist, country_check=is_netherlands):
     page_url = SONGKICK_PAGES.get(artist)
     if not page_url:
         return []
