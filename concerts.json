@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T08:07:17.012580+00:00",
+  "updated": "2026-12-07T08:18:03.266370+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -38,7 +38,7 @@
       "official_results": [],
       "songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Niet gelukt: Europese tourcontrole: HTTP Error 429: Too Many Requests"
+      "control": "Gelukt"
     },
     {
       "name": "Lily Allen",
@@ -127,14 +127,14 @@
           "date": "Sun, 03 May 2026 07:00:00 GMT"
         },
         {
-          "title": "Artiesten allereerste halftimeshow van WK-finale bekend: Madonna, Shakira en BTS - NOS",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOY3VVbVoxZ0tKX3g4OGxRWWp3NW14b2dBRmNwbUFBSUlZQVFteGlCY3oxQTVSSTdqUzlkblMxTDVXbXVfTS01MUpjX054UEtPUHpxdG5vQkgxX1pqLXNFTmhmLWs3MDctX19xS1cyeDdrT3hsVlNKQ0RSUGE0V08za3Y5QWpOOW1ZQlZ0ZFRTMTNKQVlMU2cxLWxsU0JQRFhSeTNCOFVRSDBoQ0E2YlE?oc=5",
-          "date": "Thu, 14 May 2026 07:00:00 GMT"
-        },
-        {
           "title": "Shownieuws: Shakira krijgt harde kritiek op playbacken tijdens WK-optreden - KIJK",
           "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Db0FHU1Y2ZEdLTkppNi1OTE11amsyQzZXdnB6SHJsc2tkQ3BOMWJGZDB0bmQ3U0xMbHcyZTgxRTRuRDZZME55SkRSYnFYOTZFa1E4V1ZLV1pWRUtCRmhrRXhfZGFqYnc?oc=5",
           "date": "Fri, 12 Jun 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Artiesten allereerste halftimeshow van WK-finale bekend: Madonna, Shakira en BTS - NOS",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOY3VVbVoxZ0tKX3g4OGxRWWp3NW14b2dBRmNwbUFBSUlZQVFteGlCY3oxQTVSSTdqUzlkblMxTDVXbXVfTS01MUpjX054UEtPUHpxdG5vQkgxX1pqLXNFTmhmLWs3MDctX19xS1cyeDdrT3hsVlNKQ0RSUGE0V08za3Y5QWpOOW1ZQlZ0ZFRTMTNKQVlMU2cxLWxsU0JQRFhSeTNCOFVRSDBoQ0E2YlE?oc=5",
+          "date": "Thu, 14 May 2026 07:00:00 GMT"
         },
         {
           "title": "Geen pakkende melodielijn? Het lied van Shakira en Burna Boy is alsnog het populairste WK-nummer ooit - Het Parool",
