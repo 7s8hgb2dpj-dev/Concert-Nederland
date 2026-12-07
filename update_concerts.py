@@ -577,7 +577,7 @@ def main():
         except Exception as error:
             errors.append("Songkick: " + str(error))
             print(f"{artist} Songkick controle mislukt: {error}")
-                    try:
+            try:
             nearby_songkick_results = songkick_search(
                 artist, country_check=is_nearby_country
             )
