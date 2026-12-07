@@ -35,6 +35,7 @@ SONGKICK_PAGES = {
     "S3RL": "https://www.songkick.com/artists/840418-s3rl/calendar",
     "Icon for Hire": "https://www.songkick.com/artists/3689176-icon-for-hire",
     "Lindsey Stirling": "https://www.songkick.com/artists/5429218-lindsey-stirling/calendar",
+    "Lily Allen": "https://www.songkick.com/artists/425814-lily-allen",
 }
 
 # Dit concert is handmatig gecontroleerd op de officiële website van 013.
