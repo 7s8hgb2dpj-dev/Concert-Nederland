@@ -331,9 +331,15 @@ def google_news_search(artist):
     request = urllib.request.Request(
         url, headers={"User-Agent": USER_AGENT}
     )
-    with urllib.request.urlopen(request, timeout=20) as response:
-        xml_data = response.read()
-
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                xml_data = response.read()
+            break
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
     root = ET.fromstring(xml_data)
     results = []
     for item in root.findall(".//item"):
