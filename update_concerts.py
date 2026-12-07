@@ -566,6 +566,7 @@ def main():
                 f"{len(europe_articles)}"
             )
         except Exception as error:
+            errors.append("Europese tourcontrole: " + str(error))
             print(f"{artist} Europese tourcontrole mislukt: {error}")
 
         # Alleen duidelijke Nederlandse concertberichten tonen.
