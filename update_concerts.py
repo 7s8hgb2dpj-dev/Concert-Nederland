@@ -14,7 +14,7 @@ ARTISTS = {
     "S3RL": "https://s3rl.link/",
     "Icon for Hire": "https://iconforhire.net/",
     "Lindsey Stirling": "https://www.lindseystirling.com/",
-    "Lily Allen": "https://lilyallenmusic.com/",
+    "Lily Allen": "https://www.lilyallenmusic.com/",
     "Shakira": "https://www.shakira.com/",
     "Ado": "https://www.universal-music.co.jp/ado/",
     "Stratovarius": "https://www.stratovarius.com/",
