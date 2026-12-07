@@ -1045,8 +1045,9 @@ function renderNotifications() {
 
     const sourceLabel = isRumour
       ? translations[currentLanguage].source
-      : translations[currentLanguage].tickets;
-
+      : isSongkick
+        ? "Songkick ↗"
+        : translations[currentLanguage].tickets;
     return `
       <article class="notification-item">
         ${item.image ? `
