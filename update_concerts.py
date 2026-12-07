@@ -351,6 +351,35 @@ def bandsintown_search(artist, country_check=is_netherlands):
             )
         except (ValueError, TypeError):
             continue
+def live_nation_search(artist, country_check=is_netherlands):
+    page_url = LIVE_NATION_PAGES.get(artist)
+    if not page_url:
+        return []
+
+    html = fetch_page(page_url)
+    events = []
+
+    scripts = re.findall(
+        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        html,
+        re.DOTALL | re.IGNORECASE
+    )
+
+    for script in scripts:
+        try:
+            events.extend(
+                collect_json_events(
+                    json.loads(script),
+                    artist,
+                    "Live Nation (officiële ticketbron)",
+                    page_url,
+                    country_check=country_check
+                )
+            )
+        except (ValueError, TypeError):
+            continue
+
+    return unique_events(events)
 
     return unique_events(events)
 def unique_events(events):
