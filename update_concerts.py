@@ -43,6 +43,8 @@ BANDSINTOWN_PAGES = {
 LIVE_NATION_PAGES = {
     "Lily Allen": "https://www.livenation.nl/lily-allen-tickets-adp11025",
     "Lindsey Stirling": "https://www.livenation.nl/lindsey-stirling-tickets-adp376064",
+    "Shakira": "https://www.livenation.nl/shakira-tickets-adp41381",
+    "Ado": "https://www.livenation.nl/en/ado-tickets-adp1416505",
 }
 
 # Dit concert is handmatig gecontroleerd op de officiële website van 013.
