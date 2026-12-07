@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T22:02:44.119922+00:00",
+  "updated": "2026-12-07T22:13:44.554996+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -11,6 +11,7 @@
       "possible_results": [],
       "official_results": [],
       "songkick_results": [],
+      "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
@@ -26,10 +27,11 @@
       "possible_results": [],
       "official_results": [],
       "songkick_results": [],
+      "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Niet gelukt: Google News: HTTP Error 429: Too Many Requests"
+      "control": "Gelukt"
     },
     {
       "name": "Lindsey Stirling",
@@ -41,6 +43,7 @@
       "possible_results": [],
       "official_results": [],
       "songkick_results": [],
+      "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
@@ -59,14 +62,9 @@
           "date": "Fri, 30 Jan 2026 08:00:00 GMT"
         },
         {
-          "title": "Lily Allen schaalt optredens Amerikaanse tournee af - RTL.nl",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSzJmb0p3bWUzelJ4WjRXV1BLSmNGQ1FyMXFEVWZUMl9Od0pXVG1BVFJWQXEyNkxzdGpRMU90cXhkR1ZfbW1FcWxIaVpBTWlHVDhqRlNGRGlNMEFhSWJ2dWRqUDJnU0pwd2l2NVB5R0lNb0g3LUwtRDJ2VDNBVWlTYVRJemt3blpWM0NxQkc1c1pNWmRLcHQwN09DV3Y?oc=5",
-          "date": "Wed, 15 Jul 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Tieneridool PinkPantheress oogt blasé op het podium, maar is bloedserieus in haar vak en Britser dan Brits - de Volkskrant",
-          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMFl0N0xpWVczU1liOFNHRi1mOGxwQllwTXFtWEo3MnlzamY1WnY2bVJoSHp2eU5BTDRvUmw5NDd4SS04Mk90UFM5TTZmdENMcFJ3a0Fva0tCOFhqbVFzcU9NUE9rLUtDWXd3SDBTWlVYb3NncTdJLTY5Sk9HSmhMYklZVVJNMUM4Y3pJMkl0a1hDcHhtUFlaUlJ0N3E5VXMxSU1rMGl4VXdrQzFnaks2eHRmQW1NT29YaDgtSzNucURzSFZtTjJaNENHakhlMTdxVGlQMWUwQ2JyNTZ0SVdybmdn?oc=5",
-          "date": "Sun, 31 May 2026 07:00:00 GMT"
+          "title": "Lily Allen moet concert afzeggen door virusinfectie - RTL.nl",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeGw4eWdBaXNQTllEM1dxZmN0Ukltc2VVREM0ZnJBN2Jtd1hOcGxCajdVUnFwcHhzUTNKVFJmUUM0QmJBYkNsMVoxRDJfRm9OYVFPeXRIMEwtYndpRTFSVTB4VTNQcUZhLVVIUW84Q19LWnVBSWVrOW5hVloxdTdnOFhHS3JWZTlXYXpGeklOWTRqdUU5dUR6LWEwZGs?oc=5",
+          "date": "Wed, 21 Oct 2026 07:00:00 GMT"
         },
         {
           "title": "Lily Allen krijgt een intieme documentaire op Prime Video en dít is alles wat we al weten - JAN Magazine",
@@ -79,14 +77,19 @@
           "date": "Thu, 05 Mar 2026 08:00:00 GMT"
         },
         {
+          "title": "Tieneridool PinkPantheress oogt blasé op het podium, maar is bloedserieus in haar vak en Britser dan Brits - de Volkskrant",
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMFl0N0xpWVczU1liOFNHRi1mOGxwQllwTXFtWEo3MnlzamY1WnY2bVJoSHp2eU5BTDRvUmw5NDd4SS04Mk90UFM5TTZmdENMcFJ3a0Fva0tCOFhqbVFzcU9NUE9rLUtDWXd3SDBTWlVYb3NncTdJLTY5Sk9HSmhMYklZVVJNMUM4Y3pJMkl0a1hDcHhtUFlaUlJ0N3E5VXMxSU1rMGl4VXdrQzFnaks2eHRmQW1NT29YaDgtSzNucURzSFZtTjJaNENHakhlMTdxVGlQMWUwQ2JyNTZ0SVdybmdn?oc=5",
+          "date": "Sun, 31 May 2026 07:00:00 GMT"
+        },
+        {
           "title": "Lewis Capaldi eerste naam voor Hullabaloo Festival in Groningen - Festivalinfo",
           "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPenVUUTh3S3NqcDZTMFoxNFpielZ1R2xOekdvSndWQmtGTTdQTEVtcVZEOU9LcVRwVkUxSDRtVlJ3dG1tcGpwaF9veG5XNXVBRDBhMDJNaFdjRkplX0pzTFJ5Mkctblhic2t5VzVTRl84WHNWdUQyaFE5MnpYSHI5Wkk1NGZJT01fSGtqVW1wQjdkUER3UTRtR25YQ0Q0S2JDQ1d1dlN3?oc=5",
           "date": "Mon, 02 Mar 2026 08:00:00 GMT"
         },
         {
-          "title": "Lily Allen moet concert afzeggen door virusinfectie - RTL.nl",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeGw4eWdBaXNQTllEM1dxZmN0Ukltc2VVREM0ZnJBN2Jtd1hOcGxCajdVUnFwcHhzUTNKVFJmUUM0QmJBYkNsMVoxRDJfRm9OYVFPeXRIMEwtYndpRTFSVTB4VTNQcUZhLVVIUW84Q19LWnVBSWVrOW5hVloxdTdnOFhHS3JWZTlXYXpGeklOWTRqdUU5dUR6LWEwZGs?oc=5",
-          "date": "Wed, 21 Oct 2026 07:00:00 GMT"
+          "title": "Lily Allen schaalt optredens Amerikaanse tournee af - RTL.nl",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSzJmb0p3bWUzelJ4WjRXV1BLSmNGQ1FyMXFEVWZUMl9Od0pXVG1BVFJWQXEyNkxzdGpRMU90cXhkR1ZfbW1FcWxIaVpBTWlHVDhqRlNGRGlNMEFhSWJ2dWRqUDJnU0pwd2l2NVB5R0lNb0g3LUwtRDJ2VDNBVWlTYVRJemt3blpWM0NxQkc1c1pNWmRLcHQwN09DV3Y?oc=5",
+          "date": "Wed, 15 Jul 2026 07:00:00 GMT"
         },
         {
           "title": "Ze ging ooit in therapie voor haar koopverslaving, maar nu geeft Lily Allen 50.000 euro uit aan sieraden - GVA",
@@ -102,6 +105,7 @@
       "possible_results": [],
       "official_results": [],
       "songkick_results": [],
+      "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
@@ -130,9 +134,14 @@
           "date": "Mon, 30 Mar 2026 07:00:00 GMT"
         },
         {
-          "title": "Video | Shakira geeft concert voor bijna twee miljoen mensen op strand Rio - NU",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUTNLUExyNHdPZzItcjdhelo5cGJPNTRVNzUyajZuN2lsNGc3M0Q3bmhJV3NTUWxZUWRNNDdJanV2TG9kSnd6OXNFSWZaNVl4UHNNOHZPdWdTdTI5RkpBbDNhcTJJX2ZYU05wY3FwZ3FvVnliY0YxdlhmTEtMQTNrQ3NleUMxbHdSZEZGaTRqcXJSeHQzRktNNzFfdHBxTVRwSmNweQ?oc=5",
-          "date": "Sun, 03 May 2026 07:00:00 GMT"
+          "title": "Shownieuws: Shakira krijgt harde kritiek op playbacken tijdens WK-optreden - KIJK",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Db0FHU1Y2ZEdLTkppNi1OTE11amsyQzZXdnB6SHJsc2tkQ3BOMWJGZDB0bmQ3U0xMbHcyZTgxRTRuRDZZME55SkRSYnFYOTZFa1E4V1ZLV1pWRUtCRmhrRXhfZGFqYnc?oc=5",
+          "date": "Fri, 12 Jun 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Rust WK-finale duurt 25 minuten door halftimeshow, FIFA schendt eigen regels | WK voetbal | NU.nl - NU",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUGlENkJsaHRtXzBDMGdFa0xzQXpva3Jvd2liam9kNEpGQzNQSmlab01NemhQVGN6V1lmTE9PS1ZOMWdZTUE2d1gxcWhhTTBnWFBndHdzbUxaNFJpZDY0cV9leUkwTG9YMkp4djVFZTNXMjhHWXBvR2paNkx1a0hMOVY5WEpnbHNIUW01TlhOcFdET2hXWXZRbzVNa0RIb1ZhNHNlWW1LTl9HRU5ZcnlfVVBhNVR0eFFz?oc=5",
+          "date": "Fri, 17 Jul 2026 07:00:00 GMT"
         },
         {
           "title": "Artiesten allereerste halftimeshow van WK-finale bekend: Madonna, Shakira en BTS - NOS",
@@ -140,24 +149,19 @@
           "date": "Thu, 14 May 2026 07:00:00 GMT"
         },
         {
-          "title": "Shownieuws: Shakira krijgt harde kritiek op playbacken tijdens WK-optreden - KIJK",
-          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Db0FHU1Y2ZEdLTkppNi1OTE11amsyQzZXdnB6SHJsc2tkQ3BOMWJGZDB0bmQ3U0xMbHcyZTgxRTRuRDZZME55SkRSYnFYOTZFa1E4V1ZLV1pWRUtCRmhrRXhfZGFqYnc?oc=5",
-          "date": "Fri, 12 Jun 2026 07:00:00 GMT"
-        },
-        {
           "title": "Geen pakkende melodielijn? Het lied van Shakira en Burna Boy is alsnog het populairste WK-nummer ooit - Het Parool",
           "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOLVE1X1I1Q0EzREloN2hPNGhXNlV5ZW9IMTdaWktfZGhGTUVES2dESDlwc3BIQWYtQWU0NjVDZ21UanBoX3lUMEhvWUZ1MHJRTG1iWkowNTV1UFpMYmp6c25DM2tjX2Q4aGl1UThKQmcxVzhPT2xpelpfQTZVRGQ5cmoycXl1UEJsUmRHUmM5d0xjdm9FU2pacmdDdG1yYzg5emVFYnRNay1qUlhIOHpNTVFhT09DOGswMUpHWUVkZGxqS20wbWdGQUZrSGRGdjdjTHMtUWJ4bmNlYms?oc=5",
           "date": "Sat, 20 Jun 2026 07:00:00 GMT"
         },
         {
+          "title": "Shakira verlaat veld met moeite na WK-opening: blijft maar dansen - LINDA.",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZzVWNHc4d2czVTR3c0NFU1FPRUk5Q0REd3JrTTNDWlJuZWNmRGZ3UFVqUU5Qc2pVYXJSWm9yVlZfazg4UnB5eE1RVzQ3NVk4RkxJVXRjdkEzZHRmMFFxMm9UQ0VrMzYydjVHQkpQdnB0NG93czhReDY4REstXy14MmlvUjBKVGtyRGlya2tR?oc=5",
+          "date": "Fri, 12 Jun 2026 07:00:00 GMT"
+        },
+        {
           "title": "Unieke show in Madrid van een triomferende Shakira is een heerlijke viering van de Latijns-Amerikaanse cultuur - de Volkskrant",
           "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNOW1WN0NjQXVFbFhXcGxtWXI3YlV5a0xSdHIyeUZ3dDRyaUdlY0JULV9SSXQ3SHozenEzd0tYWjZJWlFGem5zbEE1cXl6NnREQXcwcGFoYnY0SUIzd2NlTVNNQUdLdUpIWjZDS2pxOHZkS3VuMTFxTzI1SFhZN0JrbnA1WnpJRTBkaWhwMnZpcnVPNWwwaGhlUkEwUUNwYXY0aFdwZEMtb2hLT3Rxb3RCRDB4QU5VVUE1YlJ0cDZacVdoTzFodGFZUHFUSXp0clJ2VFMzUjJ5TWR1QnJZSl9sM1pIbC05bWZa?oc=5",
           "date": "Sun, 20 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "title": "Shakira geeft concert voor bijna twee miljoen mensen op strand Rio - AD.nl",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMGFqNWh4M2FKdDZ6SkZoWW8zVF82bDJJM19TQVRRRWkxenF3ejRpOUp5Sm1ISFpmRkN4cEI0NTV1M0pEMUpWZXJtbkQ5eVRRaDhlVHJ5cldLN0swYTBBTlhCTE5VZkZqT1plZVhmcXhTMXB2eXNfQ2tCYUktSU4tUkY4cE9PTDBNTzhwbTFLNnAyRnRRbUFseFJ6ZDZfM2ZaMndNTmlZeXpDWmNfVUE?oc=5",
-          "date": "Sun, 03 May 2026 07:00:00 GMT"
         },
         {
           "title": "Céline Dion, Adele, Shakira, Harry Styles, Oasis: waarom supersterren niet meer op tour gaan door Europa - De Telegraaf",
@@ -168,6 +172,7 @@
       "possible_results": [],
       "official_results": [],
       "songkick_results": [],
+      "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
@@ -183,6 +188,7 @@
       "possible_results": [],
       "official_results": [],
       "songkick_results": [],
+      "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
@@ -233,6 +239,7 @@
         }
       ],
       "songkick_results": [],
+      "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
