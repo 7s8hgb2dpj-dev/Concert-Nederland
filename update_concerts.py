@@ -311,7 +311,7 @@ def songkick_search(artist, country_check=is_netherlands):
         try:
             events.extend(
                 collect_json_events(json.loads(script), artist,
-                    "Songkick", page_url)
+                    "Songkick", page_url, country_check=country_check)
             )
         except (ValueError, TypeError):
             continue
