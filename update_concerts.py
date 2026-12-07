@@ -15,7 +15,6 @@ ARTISTS = {
     "Icon for Hire": "https://iconforhire.net/",
     "Lindsey Stirling": "https://www.lindseystirling.com/",
     "Lily Allen": "https://www.lilyallenmusic.com/",
-    "Lindsey Stirling": "https://www.livenation.nl/lindsey-stirling-tickets-adp376064",
     "Shakira": "https://www.shakira.com/",
     "Ado": "https://www.universal-music.co.jp/ado/",
     "Stratovarius": "https://www.stratovarius.com/",
@@ -43,6 +42,7 @@ BANDSINTOWN_PAGES = {
 }
 LIVE_NATION_PAGES = {
     "Lily Allen": "https://www.livenation.nl/lily-allen-tickets-adp11025",
+    "Lindsey Stirling": "https://www.livenation.nl/lindsey-stirling-tickets-adp376064",
 }
 
 # Dit concert is handmatig gecontroleerd op de officiële website van 013.
