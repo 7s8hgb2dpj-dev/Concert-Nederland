@@ -929,6 +929,9 @@ function render() {
 
         <div class="card-content">
           <h3>${esc(artist.name)}</h3>
+          <p class="control-status">
+  ${esc(artist.control || "Status onbekend")}
+</p>
 
           <span class="status ${confirmed ? "yes" : ""}">
   ${
