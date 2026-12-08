@@ -763,6 +763,7 @@ def main():
             if valid_event(event)
         ])
 
+        status = "Bevestigd" if all_events else "Nog niet bevestigd"
         warning_errors = []
         if artist == "Lily Allen":
             warning_errors = [
