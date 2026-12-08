@@ -653,7 +653,7 @@ def main():
         except Exception as error:
             errors.append("Live Nation: " + str(error))
             print(f"{artist} Live Nation mislukt: {error}")
-                try:
+        try:
             bandsintown_results = bandsintown_search(artist)
             print(
                 f"{artist} Bandsintown gevonden: "
