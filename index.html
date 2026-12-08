@@ -1044,12 +1044,15 @@ function renderNotifications() {
     const link = safeUrl(item.link);
     const isRumour = item.type === "Europese tour";
     const isSongkick = item.type === "Songkick (niet officieel bevestigd)";
+    const isDutchEvent = item.type === "Bevestigd concert (Nederland)";
 
     const typeLabel = isSongkick
       ? (currentLanguage === "nl" ? "Songkick – niet officieel bevestigd" : "Songkick – not officially confirmed")
       : isRumour
         ? (currentLanguage === "nl" ? "Europese tourgerucht" : "European tour rumour")
-        : (currentLanguage === "nl" ? "Bevestigd concert (België/Duitsland)" : "Confirmed concert (Belgium/Germany)");
+        : isDutchEvent
+          ? (currentLanguage === "nl" ? "Bevestigd concert (Nederland)" : "Confirmed concert (Netherlands)")
+          : (currentLanguage === "nl" ? "Bevestigd concert (België/Duitsland)" : "Confirmed concert (Belgium/Germany)");
     const dateLabel = isRumour
       ? translations[currentLanguage].published
       : (currentLanguage === "nl" ? "📅 Concertdatum:" : "📅 Concert date:");
