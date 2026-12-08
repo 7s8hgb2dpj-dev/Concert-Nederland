@@ -25,7 +25,7 @@ ARTISTS = {
 OFFICIAL_EVENT_PAGES = {
     "Icon for Hire": "https://iconforhire.net/",
     "Lindsey Stirling": "https://www.lindseystirling.com/tour/",
-    "Lily Allen": "https://lilyallenmusic.com/tour/",
+    "Lily Allen": "https://www.lilyallenmusic.com/tour/",
     "Shakira": "https://www.shakira.com/tour-hub/",
     "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
     "Stratovarius": "https://stratovarius.com/live",
