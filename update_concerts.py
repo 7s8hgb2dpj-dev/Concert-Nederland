@@ -660,8 +660,11 @@ def main():
                 f"{len(bandsintown_results)}"
             )
         except Exception as error:
-            errors.append("Bandsintown: " + str(error))
-            print(f"{artist} Bandsintown controle mislukt: {error}")
+            bandsintown_results = []
+            print(
+                f"WAARSCHUWING: {artist} Bandsintown is tijdelijk niet bereikbaar: "
+                f"{error}. De overige controles gaan door."
+            )
         try:
             nearby_songkick_results = songkick_search(
                 artist, country_check=is_nearby_country
