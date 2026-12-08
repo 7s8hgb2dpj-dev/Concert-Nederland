@@ -757,6 +757,9 @@ def main():
             else "Niet gelukt: " + " | ".join(errors)
         )
 
+        if errors:
+            print(f"WAARSCHUWING: {artist} heeft mislukte controles.")
+
         results.append({
             "name": artist,
             "status": status,
