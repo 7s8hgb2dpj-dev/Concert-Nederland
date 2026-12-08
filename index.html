@@ -969,6 +969,18 @@ function renderNotifications() {
   const notificationCount = document.getElementById("notificationCount");
 
   const notifications = artists.flatMap(artist => [
+        ...(artist.events || [])
+      .map(item => ({
+        artist: artist.name,
+        image: artistImages[String(artist.name || "").toLowerCase()]?.url || "",
+        title: item.title || item.venue,
+        link: item.url,
+        date: item.date,
+        city: item.city,
+        venue: item.venue,
+        type: "Bevestigd concert (Nederland)",
+        id: artist.name + "|nl|" + item.date + "|" + item.venue
+      })),
     ...(artist.possible_results || [])
       .filter(item => item.type === "Europese tour")
       .map(item => ({
