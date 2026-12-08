@@ -1185,12 +1185,18 @@ notificationButton.addEventListener("click", () => {
     }
 
 const currentIds = artists.flatMap(artist => [
+  ...(artist.events || [])
+    .map(item => artist.name + "|nl|" + item.date + "|" + item.venue),
+
   ...(artist.possible_results || [])
     .filter(item => item.type === "Europese tour")
     .map(item => artist.name + "|" + (item.link || item.title)),
 
   ...(artist.nearby_events || [])
-    .map(item => artist.name + "|nearby|" + item.date + "|" + item.venue)
+    .map(item => artist.name + "|nearby|" + item.date + "|" + item.venue),
+
+  ...(artist.nearby_songkick_results || [])
+    .map(item => artist.name + "|nearby-songkick|" + item.date + "|" + item.venue)
 ]);
 
     localStorage.setItem(
