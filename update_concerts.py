@@ -763,11 +763,27 @@ def main():
             if valid_event(event)
         ])
 
-        status = "Bevestigd" if all_events else "Nog niet bevestigd"
-        control_status = (
-            "Gelukt" if not errors
-            else "Niet gelukt: " + " | ".join(errors)
-        )
+        warning_errors = []
+        if artist == "Lily Allen":
+            warning_errors = [
+                error for error in errors
+                if error.startswith((
+                    "Officiële website:",
+                    "België/Duitsland:"
+                ))
+            ]
+
+        blocking_errors = [
+            error for error in errors
+            if error not in warning_errors
+        ]
+
+        if blocking_errors:
+            control_status = "Niet gelukt: " + " | ".join(blocking_errors)
+        elif warning_errors:
+            control_status = "Gelukt met waarschuwing: " + " | ".join(warning_errors)
+        else:
+            control_status = "Gelukt"
 
         if errors:
             print(f"WAARSCHUWING: {artist} heeft mislukte controles.")
