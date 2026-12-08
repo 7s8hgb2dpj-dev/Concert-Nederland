@@ -354,6 +354,7 @@ def bandsintown_search(artist, country_check=is_netherlands):
             )
         except (ValueError, TypeError):
             continue
+                return unique_events(events)
 def live_nation_search(artist, country_check=is_netherlands):
     page_url = LIVE_NATION_PAGES.get(artist)
     if not page_url:
