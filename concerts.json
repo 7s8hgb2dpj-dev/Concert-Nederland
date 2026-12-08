@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T15:25:24.028798+00:00",
+  "updated": "2026-12-08T15:30:21.650248+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -109,7 +109,7 @@
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Niet gelukt: Officiële website: Remote end closed connection without response | België/Duitsland: Remote end closed connection without response | Bandsintown: HTTP Error 403: Forbidden"
+      "control": "Gelukt"
     },
     {
       "name": "Shakira",
