@@ -755,6 +755,9 @@ function render() {
 
     const confirmed = artist.status === "Bevestigd";
     const hasRumours = rumours.length > 0;
+    const hasAbroad =
+      (artist.nearby_events || []).length > 0 ||
+      (artist.nearby_songkick_results || []).length > 0;
 
     return searchableText.includes(query) &&
       (
