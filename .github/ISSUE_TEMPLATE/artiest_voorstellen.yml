@@ -1,0 +1,27 @@
+name: Artiest voorstellen
+description: Stel een artiest voor aan Concert-Nederland.
+title: "Nieuw artiestenvoorstel"
+body:
+  - type: input
+    id: artist
+    attributes:
+      label: Naam van de artiest
+      placeholder: Bijvoorbeeld Coldplay
+    validations:
+      required: true
+
+  - type: input
+    id: website
+    attributes:
+      label: Officiële website
+      placeholder: https://...
+    validations:
+      required: false
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Extra informatie
+      placeholder: Waarom hoort deze artiest op Concert-Nederland?
+    validations:
+      required: false
