@@ -805,7 +805,15 @@ function render() {
 
   grid.innerHTML = visible.map(artist => {
     const confirmed = artist.status === "Bevestigd";
-    const rumours = artist.possible_results || [];
+    const rumours = (artist.possible_results || []).filter(article => {
+      const title = (article.title || "").toLowerCase();
+
+      return !(
+        artist.name === "Stratovarius" &&
+        title.includes("14 mei") &&
+        (title.includes("013") || title.includes("tilburg"))
+      );
+    });
     const hasRumours = rumours.length > 0;
     const events = artist.events || [];
     const nearbyEvents = artist.nearby_events || [];
