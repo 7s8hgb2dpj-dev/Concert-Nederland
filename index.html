@@ -962,6 +962,7 @@ function render() {
 </span>
 
           ${eventMarkup}
+          ${mode === "abroad" ? nearbyEventMarkup : ""}
           ${songkickMarkup}
           ${nearbySongkickMarkup}
           ${mode === "rumours" ? rumourMarkup : ""}
