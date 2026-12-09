@@ -1,6 +1,7 @@
 name: Artiest voorstellen
 description: Stel een artiest voor aan Concert-Nederland.
 title: "Nieuw artiestenvoorstel"
+labels: ["enhancement"]
 body:
   - type: input
     id: artist
