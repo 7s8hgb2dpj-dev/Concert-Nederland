@@ -741,6 +741,7 @@ function render() {
 
   const visible = artists.filter(artist => {
     const events = artist.events || [];
+    const nearbyEvents = artist.nearby_events || [];
     const rumours = artist.possible_results || [];
 
     const searchableText = [
