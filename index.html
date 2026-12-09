@@ -710,7 +710,10 @@ function dateLabel(value) {
 
 /* Artiestenafbeeldingen ophalen */
 async function laadArtiestenAfbeeldingen() {
-  const entries = Object.entries(wikipediaTitles);
+  const entries = artists.map(artist => [
+  artist.name,
+  wikipediaTitles[artist.name] ?? artist.name
+]);
 
   await Promise.all(entries.map(async ([artist, title]) => {
     if (!title) return;
