@@ -865,6 +865,22 @@ function render() {
           ${t.noDutchConcert}
         </p>
       `;
+      /* Bevestigde concerten in België en Duitsland */
+      const nearbyEventMarkup = nearbyEvents.length
+        ? `
+          <div class="event">
+            <h4>🌍 Bevestigd concert – buitenland</h4>
+            ${nearbyEvents.map(event => `
+              <p><strong>${esc(event.title || artist.name)}</strong></p>
+              <p>📅 ${esc(dateLabel(event.date))}</p>
+              <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
+              ${safeUrl(event.url)
+                ? `<a href="${esc(safeUrl(event.url))}" target="_blank" rel="noopener noreferrer">🎟️ Tickets / informatie ↗</a>`
+                : ""}
+            `).join("")}
+          </div>
+        `
+        : "";
           /* Extra Songkick-bron, niet officieel bevestigd */
     const songkickMarkup = songkickResults.length
       ? `
