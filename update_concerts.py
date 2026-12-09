@@ -1,6 +1,7 @@
 import json
 import re
 import urllib.request
+import urllib.error
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
