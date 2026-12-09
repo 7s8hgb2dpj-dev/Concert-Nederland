@@ -69,6 +69,7 @@ USER_AGENT = "Mozilla/5.0 (compatible; ConcertenNederland/1.0)"
 
 
 
+
 def fetch_page(url):
     request = urllib.request.Request(
         url,
@@ -86,14 +87,34 @@ def fetch_page(url):
                 print(f"Bron succesvol opgehaald: {url}")
                 return response.read().decode("utf-8", errors="replace")
 
+        except urllib.error.HTTPError as error:
+            print(f"HTTP-fout bij {url}: {error.code}")
+
+            if attempt == 2:
+                raise
+
+            if error.code == 429:
+                retry_after = error.headers.get("Retry-After", "30")
+                try:
+                    wait_time = min(int(retry_after), 60)
+                except ValueError:
+                    wait_time = 30
+            else:
+                wait_time = 5 * (attempt + 1)
+
+            print(f"Opnieuw proberen over {wait_time} seconden.")
+            time.sleep(wait_time)
+
         except Exception as error:
             print(f"Poging {attempt + 1}/3 mislukt voor {url}: {error}")
 
             if attempt == 2:
-                print(f"Bron definitief niet bereikbaar: {url}")
                 raise
 
             time.sleep(5 * (attempt + 1))
+
+    raise RuntimeError(f"Bron kon niet worden opgehaald: {url}")
+
 
 def in_date_range(value):
     try:
