@@ -1292,6 +1292,14 @@ const currentIds = artists.flatMap(artist => [
     renderNotifications();
   }
 });
+document.getElementById("artistsTab").addEventListener("click", () => {
+  showArtistsOnly = !showArtistsOnly;
+
+  document.getElementById("artistsTab").textContent =
+    showArtistsOnly ? "← Concerten" : "🎤 Artiesten";
+
+  render();
+});
 searchInput.addEventListener("input", render);
 filterInput.addEventListener("change", render);
 
