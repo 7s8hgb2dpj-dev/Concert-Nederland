@@ -763,6 +763,7 @@ function render() {
       (
         mode === "all" ||
         (mode === "confirmed" && confirmed) ||
+        (mode === "abroad" && hasAbroad) ||
         (mode === "rumours" && hasRumours) ||
         (mode === "waiting" && !confirmed && !hasRumours)
       );
