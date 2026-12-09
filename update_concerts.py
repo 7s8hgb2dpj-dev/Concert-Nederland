@@ -764,15 +764,22 @@ def main():
         ])
 
         status = "Bevestigd" if all_events else "Nog niet bevestigd"
-        warning_errors = []
-        if artist == "Lily Allen":
-            warning_errors = [
-                error for error in errors
-                if error.startswith((
+        
+        # Europese tourberichten zijn een aanvullende nieuwsbron.
+        # Tijdelijke fouten (zoals HTTP 429) mogen de hoofdcontrole
+        # niet laten mislukken.
+        warning_errors = [
+            error for error in errors
+            if error.startswith("Europese tourcontrole:")
+            or (
+                artist == "Lily Allen"
+                and error.startswith((
                     "Officiële website:",
                     "België/Duitsland:"
                 ))
-            ]
+            )
+        ]
+
 
         blocking_errors = [
             error for error in errors
