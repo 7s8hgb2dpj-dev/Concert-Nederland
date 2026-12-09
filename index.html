@@ -777,7 +777,16 @@ function render() {
     ];
 
     return `
-      <article class="card">
+      <article class="card" style="display:flex;align-items:center;gap:12px;padding:12px;">
+        ${
+          image
+            ? `<img
+                 src="${esc(image.url)}"
+                 alt="${esc(artist.name)}"
+                 style="width:64px;height:64px;object-fit:cover;object-position:center 20%;border-radius:8px;flex-shrink:0;"
+               >`
+            : ""
+        }
         <div class="card-content">
           <h3>${esc(artist.name)}</h3>
           <p>✓ Wordt automatisch gevolgd</p>
