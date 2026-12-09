@@ -1343,12 +1343,6 @@ function applyLanguage() {
   stats[2].textContent = t.confirmedLabel;
 
   document.querySelector(".section-heading h2").textContent = t.artists;
-  const suggestionButton = document.getElementById("artistSuggestionButton");
-
-  suggestionButton.textContent = t.suggestArtist;
-  suggestionButton.href = currentLanguage === "nl"
-  ? "https://github.com/7s8hgb2dpj-dev/Concert-Nederland/issues/new?template=artiest_voorstellen.yml"
-  : "https://github.com/7s8hgb2dpj-dev/Concert-Nederland/issues/new?template=artist_suggestion.yml";
   document.querySelector("#notificationPanel h2").textContent = t.notifications;
   document.getElementById("notificationButton").setAttribute(
   "aria-label",
