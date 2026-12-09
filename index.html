@@ -1181,12 +1181,13 @@ async function laadConcerten() {
     laadArtiestenAfbeeldingen();
 
   } catch (error) {
-    console.error(error);
+    console.error("Fout bij laden of weergeven:", error);
 
     grid.innerHTML = `
       <div class="no-results">
-        Concertgegevens tijdelijk niet beschikbaar.
-        Probeer het later opnieuw.
+        Er ging iets mis.
+        <br>
+        Technische fout: ${esc(error?.message || String(error))}
       </div>
     `;
   }
