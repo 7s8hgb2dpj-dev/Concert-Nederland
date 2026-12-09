@@ -764,6 +764,30 @@ function render() {
   const query = searchInput.value.trim().toLowerCase();
   const mode = filterInput.value;
   const t = translations[currentLanguage];
+  if (showArtistsOnly) {
+  const directory = artists.filter(artist =>
+    String(artist.name || "")
+      .toLowerCase()
+      .includes(query)
+  );
+
+  grid.innerHTML = directory.map(artist => {
+    const image = artistImages[
+      String(artist.name || "").toLowerCase()
+    ];
+
+    return `
+      <article class="card">
+        <div class="card-content">
+          <h3>${esc(artist.name)}</h3>
+          <p>✓ Wordt automatisch gevolgd</p>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  return;
+}
 
   const visible = artists.filter(artist => {
     const events = artist.events || [];
