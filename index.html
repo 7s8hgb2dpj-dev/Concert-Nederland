@@ -788,6 +788,7 @@ function render() {
     const rumours = artist.possible_results || [];
     const hasRumours = rumours.length > 0;
     const events = artist.events || [];
+    const nearbyEvents = artist.nearby_events || [];
     const songkickResults = artist.songkick_results || [];
     const official = safeUrl(artist.official);
 
