@@ -11,14 +11,12 @@ from html.parser import HTMLParser
 
 # Concerten Nederland - automatische controle 2026 en 2027
 
+with open("artists.json", encoding="utf-8") as file:
+    artist_list = json.load(file)
+
 ARTISTS = {
-    "S3RL": "https://s3rl.link/",
-    "Icon for Hire": "https://iconforhire.net/",
-    "Lindsey Stirling": "https://www.lindseystirling.com/",
-    "Lily Allen": "https://www.lilyallenmusic.com/",
-    "Shakira": "https://www.shakira.com/",
-    "Ado": "https://www.universal-music.co.jp/ado/",
-    "Stratovarius": "https://www.stratovarius.com/",
+    artist["name"]: artist["official"]
+    for artist in artist_list
 }
 
 # Alleen officiële artiesten-/labelpagina's. Deze worden gecontroleerd
