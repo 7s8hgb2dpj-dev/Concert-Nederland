@@ -892,6 +892,7 @@ function render() {
       const nearbyEventMarkup = nearbyEvents.length
         ? `
           <div class="event">
+            <span class="event-label confirmed">✓ OFFICIEEL BEVESTIGD</span>
             <h4>🌍 Bevestigd concert – buitenland</h4>
             ${nearbyEvents.map(event => `
               <p><strong>${esc(event.title || artist.name)}</strong></p>
