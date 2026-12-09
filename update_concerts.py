@@ -677,6 +677,22 @@ def main():
             errors.append("Live Nation: " + str(error))
             print(f"{artist} Live Nation mislukt: {error}")
         try:
+            nearby_live_nation = live_nation_search(
+                artist, country_check=is_nearby_country
+            )
+            nearby_events.extend(nearby_live_nation)
+            print(
+                f"{artist} Live Nation België/Duitsland gevonden: "
+                f"{len(nearby_live_nation)}"
+            )
+        except Exception as error:
+            errors.append(
+                "Live Nation België/Duitsland: " + str(error)
+            )
+            print(
+                f"{artist} Live Nation België/Duitsland mislukt: {error}"
+            )
+        try:
             bandsintown_results = bandsintown_search(artist)
             print(
                 f"{artist} Bandsintown gevonden: "
