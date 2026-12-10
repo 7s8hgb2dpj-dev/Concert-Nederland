@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T15:26:03.907533+00:00",
+  "updated": "2026-12-10T15:38:36.990024+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -109,7 +109,7 @@
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt met waarschuwing: Officiële website: Remote end closed connection without response | België/Duitsland: Remote end closed connection without response"
+      "control": "Gelukt"
     },
     {
       "name": "Shakira",
@@ -228,22 +228,13 @@
           "date": "Tue, 24 Nov 2026 15:01:08 GMT"
         }
       ],
-      "official_results": [
-        {
-          "date": "2027-05-14",
-          "venue": "013",
-          "city": "Tilburg",
-          "title": "Stratovarius",
-          "url": "https://tickets.013.nl/72a019e7617f46bea322c18bfb9f8b1e",
-          "source": "Officiële Stratovarius-website"
-        }
-      ],
+      "official_results": [],
       "songkick_results": [],
       "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt"
+      "control": "Niet gelukt: Officiële website: <urlopen error timed out> | België/Duitsland: <urlopen error timed out>"
     },
     {
       "name": "Lady Gaga",
