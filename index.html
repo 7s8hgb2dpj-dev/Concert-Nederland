@@ -1319,14 +1319,6 @@ document.getElementById("notificationList").addEventListener("click", event => {
   }
 });
 
-    localStorage.setItem(
-      "concertNederlandSeenNotifications",
-      JSON.stringify([...new Set([...seen, ...currentIds])])
-    );
-
-    renderNotifications();
-  }
-});
 document.getElementById("artistsTab").addEventListener("click", () => {
   showArtistsOnly = !showArtistsOnly;
 
