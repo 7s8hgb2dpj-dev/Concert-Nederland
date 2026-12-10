@@ -782,11 +782,18 @@ function render() {
   const mode = filterInput.value;
   const t = translations[currentLanguage];
   if (showArtistsOnly) {
-  const directory = artists.filter(artist =>
-    String(artist.name || "")
-      .toLowerCase()
-      .includes(query)
-  );
+  const directory = artists
+    .filter(artist =>
+      String(artist.name || "")
+        .toLowerCase()
+        .includes(query)
+    )
+    .sort((a, b) => {
+      const aFavorite = favoriteArtists.includes(a.name);
+      const bFavorite = favoriteArtists.includes(b.name);
+
+      return Number(bFavorite) - Number(aFavorite);
+    });
 
   grid.innerHTML = directory.map(artist => {
     const image = artistImages[
