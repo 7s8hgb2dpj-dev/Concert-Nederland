@@ -861,6 +861,11 @@ function render() {
         (mode === "rumours" && hasRumours) ||
         (mode === "waiting" && !confirmed && !hasRumours)
       );
+  }).sort((a, b) => {
+    const aFavorite = favoriteArtists.includes(a.name);
+    const bFavorite = favoriteArtists.includes(b.name);
+
+    return Number(bFavorite) - Number(aFavorite);
   });
 
   document.getElementById("resultLabel").textContent =
