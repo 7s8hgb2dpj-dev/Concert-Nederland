@@ -814,6 +814,13 @@ def main():
                     "België/Duitsland:"
                 ))
             )
+            or (
+                artist == "Stratovarius"
+                and error.startswith((
+                    "Officiële website:",
+                    "België/Duitsland:"
+                ))
+            )
         ]
 
 
