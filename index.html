@@ -1312,8 +1312,8 @@ const currentIds = artists.flatMap(artist => [
 document.getElementById("artistsTab").addEventListener("click", () => {
   showArtistsOnly = !showArtistsOnly;
 
-  document.getElementById("artistsTab").textContent =
-    showArtistsOnly ? "← Concerten" : "🎤 Artiesten";
+document.getElementById("artistsTab").textContent =
+  showArtistsOnly ? translations[currentLanguage].concertsTab : translations[currentLanguage].artistsTab;
 
   render();
 });
