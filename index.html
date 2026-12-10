@@ -1326,6 +1326,8 @@ let currentLanguage = localStorage.getItem("concertNederlandLanguage") || "nl";
 
 function applyLanguage() {
   const t = translations[currentLanguage];
+  document.getElementById("artistsTab").textContent =
+  showArtistsOnly ? t.concertsTab : t.artistsTab;
 
   document.querySelector(".eyebrow").textContent = t.eyebrow;
   document.getElementById("footerTitle").textContent = t.footerTitle;
