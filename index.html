@@ -1371,7 +1371,14 @@ document.getElementById("languageButton").addEventListener("click", () => {
   currentLanguage = currentLanguage === "nl" ? "en" : "nl";
 
   localStorage.setItem("concertNederlandLanguage", currentLanguage);
+
   applyLanguage();
+
+  document.getElementById("artistsTab").textContent =
+    showArtistsOnly
+      ? translations[currentLanguage].concertsTab
+      : translations[currentLanguage].artistsTab;
+
   render();
   renderNotifications();
 });
