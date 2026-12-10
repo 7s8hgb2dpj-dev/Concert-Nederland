@@ -1190,7 +1190,7 @@ function renderNotifications() {
 
         ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${sourceLabel}</a>` : ""}
 
-        ${!seen.includes(item.id) ? `<span> • ${translations[currentLanguage].new}</span>` : ""}
+        ${!seen.includes(item.id) ? `<span class="new-label"> • ${translations[currentLanguage].new}</span>` : ""}
       </article>
     `;
   }).join("");
