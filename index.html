@@ -815,16 +815,6 @@ function render() {
           <h3>${esc(artist.name)}</h3>
           <p>${t.autoFollowed}</p>
         </div>
-        <button
-          type="button"
-          class="favorite-artist-button"
-          data-favorite-artist="${esc(artist.name)}"
-          aria-label="Favoriet"
-          title="Favoriet"
-          style="font-size:22px;padding:8px;border:0;background:transparent;cursor:pointer;"
-        >
-          ${favoriteArtists.includes(artist.name) ? "⭐" : "☆"}
-        </button>
       </article>
     `;
   }).join("");
