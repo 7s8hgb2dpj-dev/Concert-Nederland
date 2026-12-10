@@ -1353,6 +1353,27 @@ document.getElementById("artistsTab").textContent =
 
   render();
 });
+grid.addEventListener("click", event => {
+  const button = event.target.closest(".favorite-artist-button");
+  if (!button) return;
+
+  const artistName = button.dataset.favoriteArtist;
+
+  if (favoriteArtists.includes(artistName)) {
+    favoriteArtists = favoriteArtists.filter(
+      name => name !== artistName
+    );
+  } else {
+    favoriteArtists.push(artistName);
+  }
+
+  localStorage.setItem(
+    "concertNederlandFavoriteArtists",
+    JSON.stringify(favoriteArtists)
+  );
+
+  render();
+});
 searchInput.addEventListener("input", render);
 filterInput.addEventListener("change", render);
 
