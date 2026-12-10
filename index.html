@@ -1050,7 +1050,14 @@ function render() {
 
     /* Artiestenkaart */
     return `
-      <article class="card">
+<article class="card">
+  <button
+    class="favorite-artist-button"
+    data-favorite-artist="${esc(artist.name)}"
+    aria-label="Favoriet"
+  >
+    ${favoriteArtists.includes(artist.name) ? "★" : "☆"}
+  </button>
         ${imageMarkup}
 
         <div class="card-content">
