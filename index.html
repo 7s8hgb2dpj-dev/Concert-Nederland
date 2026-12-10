@@ -1057,6 +1057,11 @@ function render() {
     /* Artiestenkaart */
     return `
 <article class="card">
+        ${imageMarkup}
+
+        <div class="card-content">
+<div class="artist-title-row">
+  <h3>${esc(artist.name)}</h3>
   <button
     class="favorite-artist-button"
     data-favorite-artist="${esc(artist.name)}"
@@ -1064,10 +1069,7 @@ function render() {
   >
     ${favoriteArtists.includes(artist.name) ? "★" : "☆"}
   </button>
-        ${imageMarkup}
-
-        <div class="card-content">
-          <h3>${esc(artist.name)}</h3>
+</div>
           <span class="status ${confirmed ? "yes" : ""}">
   ${
     confirmed
