@@ -1164,7 +1164,7 @@ function renderNotifications() {
         ? "Songkick ↗"
         : translations[currentLanguage].tickets;
     return `
-      <article class="notification-item">
+      <article class="notification-item" data-notification-id="${esc(item.id)}">
         ${item.image ? `
           <img
             src="${esc(item.image)}"
