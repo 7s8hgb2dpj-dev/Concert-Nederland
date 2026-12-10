@@ -1276,30 +1276,48 @@ notificationButton.addEventListener("click", () => {
   notificationPanel.hidden = !notificationPanel.hidden;
 
   if (!notificationPanel.hidden) {
-    let seen = [];
+    renderNotifications();
+  }
+});
 
-    try {
-      seen = JSON.parse(
-        localStorage.getItem("concertNederlandSeenNotifications") || "[]"
-      );
-    } catch {
-      seen = [];
-    }
+/* Alleen de aangeklikte melding als gelezen markeren */
+document.getElementById("notificationList").addEventListener("click", event => {
+  const item = event.target.closest(".notification-item");
+  if (!item) return;
 
-const currentIds = artists.flatMap(artist => [
-  ...(artist.events || [])
-    .map(item => artist.name + "|nl|" + item.date + "|" + item.venue),
+  const id = item.dataset.notificationId;
+  if (!id) return;
 
-  ...(artist.possible_results || [])
-    .filter(item => item.type === "Europese tour")
-    .map(item => artist.name + "|" + (item.link || item.title)),
+  let seen = [];
 
-  ...(artist.nearby_events || [])
-    .map(item => artist.name + "|nearby|" + item.date + "|" + item.venue),
+  try {
+    seen = JSON.parse(
+      localStorage.getItem("concertNederlandSeenNotifications") || "[]"
+    );
+  } catch {
+    seen = [];
+  }
 
-  ...(artist.nearby_songkick_results || [])
-    .map(item => artist.name + "|nearby-songkick|" + item.date + "|" + item.venue)
-]);
+  if (!seen.includes(id)) {
+    seen.push(id);
+
+    localStorage.setItem(
+      "concertNederlandSeenNotifications",
+      JSON.stringify(seen)
+    );
+
+    const newLabel = item.querySelector(".new-label");
+    if (newLabel) newLabel.remove();
+
+    const unreadCount = document.querySelectorAll(
+      "#notificationList .new-label"
+    ).length;
+
+    const count = document.getElementById("notificationCount");
+    count.textContent = unreadCount;
+    count.hidden = unreadCount === 0;
+  }
+});
 
     localStorage.setItem(
       "concertNederlandSeenNotifications",
