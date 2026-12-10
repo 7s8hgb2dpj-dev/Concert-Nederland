@@ -579,6 +579,15 @@ const filterInput = document.getElementById("filter");
 let artists = [];
 let showArtistsOnly = false;
 const artistImages = {};
+let favoriteArtists = [];
+
+try {
+  favoriteArtists = JSON.parse(
+    localStorage.getItem("concertNederlandFavoriteArtists") || "[]"
+  );
+} catch {
+  favoriteArtists = [];
+}
 const translations = {
   nl: {
     eyebrow: "🎵 JOUW LIVE-MUZIEKAGENDA",
