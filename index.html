@@ -1391,6 +1391,10 @@ document.getElementById("notificationList").addEventListener("click", event => {
     count.hidden = unreadCount === 0;
   }
 });
+document.getElementById("suggestArtistButton").addEventListener("click", () => {
+  const form = document.getElementById("suggestArtistForm");
+  form.hidden = !form.hidden;
+});
 
 document.getElementById("artistsTab").addEventListener("click", () => {
   showArtistsOnly = !showArtistsOnly;
