@@ -340,19 +340,24 @@ input:focus, select:focus {
   justify-content: space-between;
   gap: 10px;
 }
-.suggest-artist-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+..suggest-artist-row {
+  position: relative;
+  width: 100%;
 }
 
 .suggest-artist-row input {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 90px;
 }
 
 .suggest-artist-row button {
-  flex-shrink: 0;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  padding: 7px 12px;
 }
 
 .artist-title-row h3 {
