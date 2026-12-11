@@ -1479,6 +1479,10 @@ function applyLanguage() {
   const t = translations[currentLanguage];
   document.getElementById("artistsTab").textContent =
   showArtistsOnly ? t.concertsTab : t.artistsTab;
+  document.getElementById("suggestArtistButton").textContent = t.suggestArtist;
+  document.querySelector("#suggestArtistForm h2").textContent = t.suggestTitle;
+  document.getElementById("suggestedArtistName").placeholder = t.suggestPlaceholder;
+  document.getElementById("submitArtistSuggestion").textContent = t.submitSuggestion;
 
   document.querySelector(".eyebrow").textContent = t.eyebrow;
   document.getElementById("footerTitle").textContent = t.footerTitle;
