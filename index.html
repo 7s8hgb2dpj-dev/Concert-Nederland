@@ -1271,8 +1271,27 @@ function renderNotifications() {
           >
         ` : ""}
 
-        <strong>${esc(item.artist)}</strong>
-        <p><strong>${typeLabel}</strong></p>
+<strong>${esc(item.artist)}</strong>
+
+<p>
+  <span class="notification-status ${
+    isRumour
+      ? "status-rumour"
+      : isSongkick
+        ? "status-unconfirmed"
+        : "status-confirmed"
+  }">
+    ${
+      isRumour
+        ? "⚠ GERUCHT"
+        : isSongkick
+          ? "ℹ NIET BEVESTIGD"
+          : "✓ BEVESTIGD"
+    }
+  </span>
+</p>
+
+<p><strong>${typeLabel}</strong></p>
         <p>${esc(item.title)}</p>
 
         ${!isRumour && item.venue ? `<p>📍 ${esc(item.venue)}</p>` : ""}
