@@ -234,7 +234,7 @@ class EventLinkParser(HTMLParser):
         self.current_position = 0
         self.text_parts = []
 
-        def handle_starttag(self, tag, attrs):
+    def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
 
         if tag == "a":
@@ -253,7 +253,24 @@ class EventLinkParser(HTMLParser):
                 + attributes.get("title", "")
             )
 
+    def handle_data(self, data):
+        self.text_parts.append(data)
+        self.current_position += len(data) + 1
+        if self.current_href:
+            self.current_text += data
 
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current_href:
+            self.links.append({
+                "position": self.current_position,
+                "text": self.current_text.strip(),
+                "url": urllib.parse.urljoin(
+                    self.base_url, self.current_href
+                )
+            })
+            self.current_href = None
+            self.current_text = ""
+            
 def discover_official_event_pages(official_url):
     """Zoek relevante tour- en livepagina's op het officiële domein."""
     parsed_home = urllib.parse.urlparse(official_url)
