@@ -861,7 +861,7 @@ if (!upcoming.length) {
     return `
       <article class="event">
         <span class="event-label confirmed">
-          ✓ OFFICIEEL BEVESTIGD
+          ✓ ${currentLanguage === "en" ? "OFFICIALLY CONFIRMED" : "OFFICIEEL BEVESTIGD"}
         </span>
         <h4>${esc(event.artist)} – ${esc(event.title || event.artist)}</h4>
         <p>📅 ${esc(dateLabel(event.date))}</p>
