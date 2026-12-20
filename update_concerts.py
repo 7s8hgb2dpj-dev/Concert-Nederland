@@ -235,10 +235,12 @@ class EventLinkParser(HTMLParser):
         self.text_parts = []
 
     def handle_starttag(self, tag, attrs):
-        if tag == "a":
-            self.current_href = dict(attrs).get("href")
-            self.current_text = ""
-
+    if tag == "a":
+        attributes = dict(attrs)
+        self.current_href = attributes.get("href")
+        self.current_text = attributes.get("aria-label", "")
+        self.current_text += " " + attributes.get("title", "")
+        self.current_text += " " + attributes.get("alt", "")
     def handle_data(self, data):
         self.text_parts.append(data)
         self.current_position += len(data) + 1
