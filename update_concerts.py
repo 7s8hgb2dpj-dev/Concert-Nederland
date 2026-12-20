@@ -304,9 +304,13 @@ def discover_official_event_pages(official_url):
         ):
             continue
 
-        searchable = (
-            link.get("text", "") + " " + parsed_target.path
-        ).lower()
+searchable = (
+    link.get("text", "")
+    + " "
+    + parsed_target.path
+    + " "
+    + parsed_target.query
+).lower()
 
         score = sum(1 for word in keywords if word in searchable)
 
