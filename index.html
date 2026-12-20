@@ -1149,7 +1149,7 @@ function render() {
 
           return `
             <div class="event">
-              <span class="event-label confirmed">✓ OFFICIEEL BEVESTIGD</span>
+              <span class="event-label confirmed">✓ ${currentLanguage === "en" ? "OFFICIALLY CONFIRMED" : "OFFICIEEL BEVESTIGD"}</span>
               <h4>${esc(event.title || artist.name)}</h4>
               <p>📅 ${esc(dateLabel(event.date))}</p>
 
