@@ -1521,6 +1521,10 @@ document.getElementById("languageButton").addEventListener("click", () => {
   localStorage.setItem("concertNederlandLanguage", currentLanguage);
 
   applyLanguage();
+  // Concertgegevens automatisch iedere 5 minuten verversen
+setInterval(() => {
+  laadConcerten();
+}, 5 * 60 * 1000);
 
   document.getElementById("artistsTab").textContent =
     showArtistsOnly
