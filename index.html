@@ -1526,6 +1526,18 @@ if (updatedText) {
   ).trim();
   
   updatedText.textContent = t.lastChecked + " " + datePart;
+  const browserUpdatedText = document.getElementById("browserUpdated");
+
+if (browserUpdatedText) {
+  const browserDatePart = browserUpdatedText.textContent
+    .substring(browserUpdatedText.textContent.indexOf(":") + 1)
+    .trim();
+
+  browserUpdatedText.textContent =
+    (currentLanguage === "nl"
+      ? "Laatst ververst op dit apparaat:"
+      : "Last refreshed on this device:") + " " + browserDatePart;
+}
 }
 }
 
