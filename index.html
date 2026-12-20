@@ -686,6 +686,23 @@ const searchInput = document.getElementById("search");
 const filterInput = document.getElementById("filter");
 
 let artists = [];
+/* Persoonlijke snelkoppeling naar Artiest toevoegen */
+const ownerShortcutParams = new URLSearchParams(window.location.search);
+
+if (ownerShortcutParams.get("ownerTools") === "1") {
+  localStorage.setItem("concertNederlandOwnerTools", "1");
+  window.history.replaceState({}, "", window.location.pathname);
+}
+
+const addArtistShortcut = document.getElementById("addArtistShortcut");
+
+if (localStorage.getItem("concertNederlandOwnerTools") === "1") {
+  addArtistShortcut.hidden = false;
+}
+
+addArtistShortcut.addEventListener("click", () => {
+  window.location.href = "https://github.com/7s8hgb2dpj-dev/Concert-Nederland/actions/workflows/artist-toevoegen.yml";
+});
 let showArtistsOnly = false;
 const artistImages = {};
 let favoriteArtists = [];
