@@ -841,9 +841,12 @@ function renderUpcomingConcerts() {
     const date = new Date(event.date + "T12:00:00");
     return !Number.isNaN(date.getTime()) && date >= today;
   })
-  .sort((a, b) => a.date.localeCompare(b.date));
+.sort((a, b) => a.date.localeCompare(b.date));
 
-  if (!upcoming.length) {
+const badge = document.getElementById("confirmedConcertBadge");
+if (badge) badge.textContent = upcoming.length;
+
+if (!upcoming.length) {
     container.innerHTML = `
       <div class="no-results">
         Nog geen aankomende bevestigde concerten gevonden.
