@@ -48,11 +48,16 @@ jobs:
           if any(a["name"].casefold() == name.casefold() for a in artists):
               sys.exit(f"{name} staat al in de artiestenlijst.")
 
-          new_artist = {"name": name}
-          if official:
-              if not official.startswith("https://"):
-                  sys.exit("De website moet beginnen met https://")
-              new_artist["official"] = official
+          if not official:
+              sys.exit("Vul de officiële website in.")
+
+          if not official.startswith("https://"):
+              sys.exit("De website moet beginnen met https://")
+
+          new_artist = {
+        "name": name,
+        "official": official
+}
 
           artists.append(new_artist)
 
