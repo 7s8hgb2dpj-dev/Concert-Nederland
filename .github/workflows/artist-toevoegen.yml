@@ -10,7 +10,7 @@ on:
         type: string
       official:
         description: Officiële website (optioneel)
-        required: false
+        required: true
         type: string
 
 permissions:
