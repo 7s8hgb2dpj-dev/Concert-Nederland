@@ -836,6 +836,7 @@ function renderUpcomingConcerts() {
 
 const badge = document.getElementById("confirmedConcertBadge");
 if (badge) badge.textContent = upcoming.length;
+if (!container) return;
 
 if (!upcoming.length) {
     container.innerHTML = `
@@ -868,8 +869,7 @@ if (!upcoming.length) {
 }
 /* Artiestenafbeeldingen ophalen */
 function renderMonthAgenda() {
-  const container = document.getElementById("monthAgendaContent");
-  if (!container) return;
+  const container = document.getElementById("upcomingConcerts");
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
