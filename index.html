@@ -1333,6 +1333,17 @@ async function laadConcerten() {
     artists = Array.isArray(data.artists)
       ? data.artists
       : [];
+      const browserUpdated = document.getElementById("browserUpdated");
+
+if (browserUpdated) {
+  browserUpdated.textContent =
+    (currentLanguage === "nl"
+      ? "Laatst ververst op dit apparaat:"
+      : "Last refreshed on this device:") + " " +
+    new Date().toLocaleString(
+      currentLanguage === "en" ? "en-GB" : "nl-NL"
+    );
+}
       
       /* Meldingen met Europese tourgeruchten bijwerken */
       renderNotifications();
