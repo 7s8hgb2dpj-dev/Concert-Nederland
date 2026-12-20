@@ -691,7 +691,6 @@ const ownerShortcutParams = new URLSearchParams(window.location.search);
 
 if (ownerShortcutParams.get("ownerTools") === "1") {
   localStorage.setItem("concertNederlandOwnerTools", "1");
-  window.history.replaceState({}, "", window.location.pathname);
 }
 
 const addArtistShortcut = document.getElementById("addArtistShortcut");
