@@ -1446,17 +1446,29 @@ if (browserUpdated) {
     /* Foto's ophalen */
     laadArtiestenAfbeeldingen();
 
-  } catch (error) {
-    console.error("Fout bij laden of weergeven:", error);
+} catch (error) {
+  console.error("Fout bij laden of weergeven:", error);
 
-    grid.innerHTML = `
+  grid.innerHTML = `
+    <div class="no-results">
+      Er ging iets mis.
+      <br>
+      Technische fout: ${esc(error?.message || String(error))}
+    </div>
+  `;
+
+  const upcomingContainer = document.getElementById("upcomingConcerts");
+
+  if (upcomingContainer) {
+    upcomingContainer.innerHTML = `
       <div class="no-results">
-        Er ging iets mis.
+        Aankomende concerten konden niet worden geladen.
         <br>
         Technische fout: ${esc(error?.message || String(error))}
       </div>
     `;
   }
+}
 }
 
 /* Zoekfunctie en filters */
