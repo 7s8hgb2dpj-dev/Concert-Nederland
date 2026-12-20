@@ -256,82 +256,150 @@ class EventLinkParser(HTMLParser):
             self.current_text = ""
 
 
-def official_event_search(artist, country_check=is_netherlands):
-    page_url = OFFICIAL_EVENT_PAGES.get(artist)
-    if not page_url:
+def discover_official_event_pages(official_url):
+    """Zoek relevante tour- en livepagina's op het officiële domein."""
+    parsed_home = urllib.parse.urlparse(official_url)
+    if parsed_home.scheme != "https" or not parsed_home.netloc:
         return []
 
-    html = fetch_page(page_url)
-    events = []
+    try:
+        homepage = fetch_page(official_url)
+    except Exception as error:
+        print(f"Officiële startpagina niet bereikbaar: {error}")
+        return []
 
-    # Eerste keuze: officiële gestructureerde Event/MusicEvent-data.
-    scripts = re.findall(
-        r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
-        html,
-        re.DOTALL | re.IGNORECASE
+    parser = EventLinkParser(official_url)
+    parser.feed(homepage)
+
+    keywords = (
+        "tour", "live", "event", "concert", "show", "shows",
+        "dates", "agenda", "upcoming", "出演", "公演", "ライブ"
     )
-    for script in scripts:
-        try:
-            events.extend(
-                collect_json_events(json.loads(script), artist,
-                                    "Officiële website", page_url,
-                                    country_check=country_check)
-            )
-        except (ValueError, TypeError):
+
+    candidates = [(0, official_url)]
+    seen = {official_url}
+
+    for link in parser.links:
+        target = link.get("url", "")
+        parsed_target = urllib.parse.urlparse(target)
+
+        if (
+            parsed_target.scheme != "https"
+            or parsed_target.netloc.lower() != parsed_home.netloc.lower()
+        ):
             continue
 
-    # Stratovarius publiceert de concertregels als gewone tekst.
-    # Deze beperkte terugvalcontrole gebruikt alleen de officiële livepagina.
-    if artist == "Stratovarius" and country_check("Netherlands"):
-        parser = EventLinkParser(page_url)
-        parser.feed(html)
-        page_text = " ".join(parser.text_parts)
-        pattern = (
-            r"([A-Z][a-z]+ \d{1,2}, \d{4})\s*\|\s*"
-            r"([^|]+?)\s*\|\s*([^,|]+),\s*Netherlands"
+        searchable = (
+            link.get("text", "") + " " + parsed_target.path
+        ).lower()
+
+        score = sum(1 for word in keywords if word in searchable)
+
+        if score and target not in seen:
+            seen.add(target)
+            candidates.append((score, target))
+
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    return [url for _, url in candidates[:5]]
+
+
+def official_event_search(artist, country_check=is_netherlands):
+    # Bestaande handmatige koppelingen blijven leidend.
+    # Nieuwe artiesten krijgen automatische pagina-ontdekking.
+    page_urls = (
+        [OFFICIAL_EVENT_PAGES[artist]]
+        if artist in OFFICIAL_EVENT_PAGES
+        else discover_official_event_pages(ARTISTS.get(artist, ""))
+    )
+
+    if not page_urls:
+        return []
+
+    events = []
+
+    for page_url in page_urls:
+        try:
+            html = fetch_page(page_url)
+        except Exception as error:
+            print(f"Officiële pagina overgeslagen ({page_url}): {error}")
+            continue
+
+        scripts = re.findall(
+            r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+            html,
+            re.DOTALL | re.IGNORECASE
         )
 
-        for match in re.finditer(pattern, page_text):
+        for script in scripts:
             try:
-                event_date = datetime.strptime(
-                    match.group(1), "%B %d, %Y"
-                ).date().isoformat()
-            except ValueError:
+                events.extend(
+                    collect_json_events(
+                        json.loads(script),
+                        artist,
+                        "Officiële website",
+                        page_url,
+                        country_check=country_check
+                    )
+                )
+            except (ValueError, TypeError):
                 continue
 
-            if not in_date_range(event_date):
-                continue
+        # Bestaande speciale controle voor Stratovarius behouden.
+        if (
+            artist == "Stratovarius"
+            and page_url == OFFICIAL_EVENT_PAGES.get(artist)
+            and country_check("Netherlands")
+        ):
+            parser = EventLinkParser(page_url)
+            parser.feed(html)
+            page_text = " ".join(parser.text_parts)
 
-            # Alleen een echte ticketlink gebruiken; nooit de algemene livepagina
-            # als ticketlink presenteren.
-            ticket_url = ""
-            nearby_links = sorted(
-                (
-                    link for link in parser.links
-                    if link["position"] >= match.end()
-                    and link["url"].startswith("https://")
-                    and any(word in link["text"].lower()
-                            for word in ("ticket", "tickets", "buy"))
-                ),
-                key=lambda link: link["position"]
+            pattern = (
+                r"([A-Z][a-z]+ \d{1,2}, \d{4})\s*\|\s*"
+                r"([^|]+?)\s*\|\s*([^,|]+),\s*Netherlands"
             )
-            if nearby_links:
-                ticket_url = nearby_links[0]["url"]
 
-            if not ticket_url:
-                continue
+            for match in re.finditer(pattern, page_text):
+                try:
+                    event_date = datetime.strptime(
+                        match.group(1), "%B %d, %Y"
+                    ).date().isoformat()
+                except ValueError:
+                    continue
 
-            events.append({
-                "date": event_date,
-                "venue": match.group(2).strip(),
-                "city": match.group(3).strip(),
-                "title": "Stratovarius",
-                "url": ticket_url,
-                "source": "Officiële Stratovarius-website"
-            })
+                if not in_date_range(event_date):
+                    continue
+
+                ticket_url = ""
+                nearby_links = sorted(
+                    (
+                        link for link in parser.links
+                        if link["position"] >= match.end()
+                        and link["url"].startswith("https://")
+                        and any(
+                            word in link["text"].lower()
+                            for word in ("ticket", "tickets", "buy")
+                        )
+                    ),
+                    key=lambda link: link["position"]
+                )
+
+                if nearby_links:
+                    ticket_url = nearby_links[0]["url"]
+
+                if not ticket_url:
+                    continue
+
+                events.append({
+                    "date": event_date,
+                    "venue": match.group(2).strip(),
+                    "city": match.group(3).strip(),
+                    "title": "Stratovarius",
+                    "url": ticket_url,
+                    "source": "Officiële Stratovarius-website"
+                })
 
     return unique_events(events)
-
 
 def songkick_search(artist, country_check=is_netherlands):
     page_url = SONGKICK_PAGES.get(artist)
