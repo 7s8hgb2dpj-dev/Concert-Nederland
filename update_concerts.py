@@ -58,6 +58,16 @@ CONFIRMED_EVENTS = {
             "url": "https://www.013.nl/programma/163906/stratovarius-fabio-liones-dawn-of-victory",
             "source": "Officiële website 013"
         }
+            ],
+    "DragonForce": [
+        {
+            "date": "2027-04-11",
+            "venue": "013 Poppodium",
+            "city": "Tilburg",
+            "title": "DragonForce + Visions of Atlantis + Wings of Steel",
+            "url": "https://www.013.nl/programma/157445/dragonforce",
+            "source": "Officiële website 013"
+        }
     ]
 }
 
