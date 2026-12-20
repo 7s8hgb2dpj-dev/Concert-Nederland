@@ -1536,6 +1536,12 @@ applyLanguage();
 setInterval(() => {
   laadConcerten();
 }, 5 * 60 * 1000);
+// Vernieuwen wanneer je terugkeert naar de website
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    laadConcerten();
+  }
+});
 </script>
 
 
