@@ -867,9 +867,11 @@ if (!upcoming.length) {
   }).join("");
 }
 /* Artiestenafbeeldingen ophalen */
+
 function renderMonthAgenda() {
   const container = document.getElementById("monthAgendaContent");
-if (!container) return;
+  if (!container) return;
+
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -905,20 +907,36 @@ if (!container) return;
           <strong>${title}</strong>
           <span> · ${items.length} ${currentLanguage === "en" ? (items.length === 1 ? "concert" : "concerts") : (items.length === 1 ? "concert" : "concerten")}</span>
         </summary>
-${items.map(event => {
-  const link = safeUrl(event.url);
-  return `
-    <div class="event">
-      <span class="event-label confirmed">
-        ✓ ${currentLanguage === "en" ? "OFFICIALLY CONFIRMED" : "OFFICIEEL BEVESTIGD"}
-      </span>
-      <h4>${esc(event.artist)} – ${esc(event.title || event.artist)}</h4>
-      <p>📅 ${esc(dateLabel(event.date))}</p>
-      <p>📍 ${esc(event.venue || "")}, ${esc(event.city || "")}</p>
-      ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${currentLanguage === "en" ? "View concert →" : "Bekijk concert →"}</a>` : ""}
-    </div>
-  `;
-}).join("")}
+
+        ${items.map(event => {
+          const link = safeUrl(event.url);
+          const image = safeUrl(
+            artistImages[String(event.artist || "").toLowerCase()]?.url
+          );
+
+          return `
+            <div class="event" style="display:flex;align-items:center;gap:14px;">
+              ${image ? `
+                <img
+                  src="${esc(image)}"
+                  alt="${esc(event.artist)}"
+                  loading="lazy"
+                  style="width:88px;height:88px;object-fit:cover;border-radius:10px;flex-shrink:0;"
+                >
+              ` : ""}
+
+              <div style="flex:1;min-width:0;">
+                <span class="event-label confirmed">
+                  ✓ ${currentLanguage === "en" ? "OFFICIALLY CONFIRMED" : "OFFICIEEL BEVESTIGD"}
+                </span>
+                <h4>${esc(event.artist)} – ${esc(event.title || event.artist)}</h4>
+                <p>📅 ${esc(dateLabel(event.date))}</p>
+                <p>📍 ${esc(event.venue || "")}, ${esc(event.city || "")}</p>
+                ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${currentLanguage === "en" ? "View concert →" : "Bekijk concert →"}</a>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
       </details>
     `;
   }).join("") || "<p>Nog geen aankomende concerten.</p>";
