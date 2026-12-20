@@ -913,7 +913,7 @@ function renderMonthAgenda() {
       <details class="event">
         <summary>
           <strong>${title}</strong>
-          <span> · ${items.length} concerten</span>
+          <span> · ${items.length} ${currentLanguage === "en" ? (items.length === 1 ? "concert" : "concerts") : (items.length === 1 ? "concert" : "concerten")}</span>
         </summary>
         ${items.map(event => `
           <p>
