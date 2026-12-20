@@ -913,6 +913,21 @@ function renderMonthAgenda() {
           const image = safeUrl(
             artistImages[String(event.artist || "").toLowerCase()]?.url
           );
+                    const concertDate = new Date(event.date + "T00:00:00");
+          const todayDate = new Date();
+          todayDate.setHours(0, 0, 0, 0);
+
+          const daysUntil = Math.round(
+            (concertDate - todayDate) / 86400000
+          );
+
+          const countdown = daysUntil === 0
+            ? (currentLanguage === "en" ? "Today!" : "Vandaag!")
+            : daysUntil === 1
+              ? (currentLanguage === "en" ? "Tomorrow!" : "Morgen!")
+              : (currentLanguage === "en"
+                  ? `In ${daysUntil} days`
+                  : `Over ${daysUntil} dagen`);
 
           return `
             <div class="event" style="display:flex;align-items:center;gap:14px;">
