@@ -322,6 +322,32 @@
           "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQa25GNkRRY0tRb251dFlMUERkdGdfUTFLd0JBa3B1T09LdEJpXzVBRVJJeld0cFN1ajFUY3BKNDNIWExMT09tVEMyR0FqcTdCLVlreGFkUmJqRVYtMVlLM1kzVmZRbmFIY05VeDNfekpBUGUwdVlqMFdmN0lvLWZuc1MyZC1LSkR2NWFmU1Zib09tZDlVaUJvX1lIVktoTTl1M2JNSV9JTDJuczN6WlZTRElhOVo5V3Y0YldaWVR3bkVMbk9wWnc?oc=5",
           "date": "Tue, 07 Apr 2026 07:00:00 GMT"
         }
+            ,
+    {
+      "name": "DragonForce",
+      "status": "Bevestigd",
+      "official": "https://dragonforce.com/",
+      "events": [
+        {
+          "date": "2027-04-11",
+          "venue": "013 Poppodium",
+          "city": "Tilburg",
+          "title": "DragonForce + Visions of Atlantis + Wings of Steel",
+          "url": "https://www.013.nl/programma/157445/dragonforce",
+          "source": "Officiële website 013"
+        }
+      ],
+      "nearby_events": [],
+      "google_results": [],
+      "possible_results": [],
+      "official_results": [],
+      "songkick_results": [],
+      "live_nation_results": [],
+      "bandsintown_results": [],
+      "nearby_songkick_results": [],
+      "ticketmaster_results": [],
+      "control": "Gelukt"
+    }
       ],
       "possible_results": [],
       "official_results": [],
