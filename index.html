@@ -865,6 +865,65 @@ function renderUpcomingConcerts() {
   }).join("");
 }
 /* Artiestenafbeeldingen ophalen */
+function renderMonthAgenda() {
+  const container = document.getElementById("monthAgendaContent");
+  if (!container) return;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const events = artists.flatMap(artist =>
+    [...(artist.events || []), ...(artist.nearby_events || [])]
+      .map(event => ({ ...event, artist: artist.name }))
+  )
+  .filter(event => {
+    if (!event.date) return false;
+    const date = new Date(event.date + "T12:00:00");
+    return !Number.isNaN(date.getTime()) && date >= today;
+  })
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+  const months = {};
+
+  events.forEach(event => {
+    const month = event.date.slice(0, 7);
+    if (!months[month]) months[month] = [];
+    months[month].push(event);
+  });
+
+  container.innerHTML = Object.entries(months).map(([month, items]) => {
+    const date = new Date(month + "-01T12:00:00");
+    const title = date.toLocaleDateString(
+      currentLanguage === "en" ? "en-GB" : "nl-NL",
+      { month: "long", year: "numeric" }
+    );
+
+    return `
+      <details class="event">
+        <summary>
+          <strong>${title}</strong>
+          <span> · ${items.length} concerten</span>
+        </summary>
+        ${items.map(event => `
+          <p>
+            <strong>${esc(event.artist)}</strong><br>
+            ${esc(dateLabel(event.date))}<br>
+            ${esc(event.venue || "")}, ${esc(event.city || "")}
+          </p>
+        `).join("")}
+      </details>
+    `;
+  }).join("") || "<p>Nog geen aankomende concerten.</p>";
+}
+
+document.getElementById("monthAgendaButton").addEventListener("click", () => {
+  const agenda = document.getElementById("monthAgenda");
+  agenda.hidden = !agenda.hidden;
+
+  if (!agenda.hidden) {
+    renderMonthAgenda();
+  }
+});
 async function laadArtiestenAfbeeldingen() {
   const entries = artists.map(artist => [
   artist.name,
