@@ -9,7 +9,7 @@ on:
         required: true
         type: string
       official:
-        description: Officiële website (optioneel)
+        description: Officiële website (verplicht)
         required: true
         type: string
 
@@ -54,10 +54,10 @@ jobs:
           if not official.startswith("https://"):
               sys.exit("De website moet beginnen met https://")
 
-          new_artist = {
-        "name": name,
-        "official": official
-}
+                    new_artist = {
+              "name": name,
+              "official": official
+          }
 
           artists.append(new_artist)
 
