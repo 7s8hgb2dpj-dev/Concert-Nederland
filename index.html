@@ -1624,6 +1624,7 @@ document.getElementById("languageButton").addEventListener("click", () => {
       ? translations[currentLanguage].concertsTab
       : translations[currentLanguage].artistsTab;
 
+  applyLanguage();
   render();
   renderUpcomingConcerts();
   renderNotifications();
