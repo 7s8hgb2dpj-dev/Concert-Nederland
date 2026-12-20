@@ -28,6 +28,7 @@ OFFICIAL_EVENT_PAGES = {
     "Shakira": "https://www.shakira.com/tour-hub/",
     "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
     "Stratovarius": "https://stratovarius.com/live",
+    "HANABIE.": "https://hanabie.jp/live/",
 }
 
 SONGKICK_PAGES = {
