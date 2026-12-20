@@ -1061,49 +1061,56 @@ document.getElementById("monthAgendaButton").addEventListener("click", () => {
   }
 });
 async function laadArtiestenAfbeeldingen() {
-  const entries = artists.map(artist => [
-  artist.name,
-  wikipediaTitles[artist.name] ?? artist.name
-]);
+  await Promise.all(artists.map(async artist => {
+    const name = artist.name;
 
-  await Promise.all(entries.map(async ([artist, title]) => {
-    if (!title) return;
+    const searches = [
+      wikipediaTitles[name] || name,
+      name + " band"
+    ];
 
-    try {
-      const url = new URL("https://en.wikipedia.org/w/api.php");
+    for (const search of searches) {
+      try {
+        const url = new URL("https://en.wikipedia.org/w/api.php");
 
-      url.search = new URLSearchParams({
-        action: "query",
-        titles: title,
-        prop: "pageimages",
-        format: "json",
-        pithumbsize: "900",
-        redirects: "1",
-        origin: "*"
-      });
+        url.search = new URLSearchParams({
+          action: "query",
+          titles: search,
+          prop: "pageimages",
+          format: "json",
+          pithumbsize: "900",
+          redirects: "1",
+          origin: "*"
+        });
 
-      const response = await fetch(url.toString());
+        const response = await fetch(url.toString());
+        if (!response.ok) continue;
 
-      if (!response.ok) return;
+        const data = await response.json();
+        const pages = data.query?.pages || {};
+        const page = Object.values(pages)[0];
+        const image = page?.thumbnail?.source;
 
-      const data = await response.json();
-      const pages = data.query?.pages || {};
-      const page = Object.values(pages)[0];
-      const image = page?.thumbnail?.source;
-
-      if (image && safeUrl(image)) {
-        artistImages[artist.toLowerCase()] = {
-          url: image
-        };
+        if (image && safeUrl(image)) {
+          artistImages[name.toLowerCase()] = {
+            url: image
+          };
+          break;
+        }
+      } catch (error) {
+        console.warn("Afbeelding niet gevonden:", name);
       }
-
-    } catch (error) {
-      console.warn(
-        "Afbeelding kon niet worden opgehaald:",
-        artist
-      );
     }
   }));
+
+  artistImages["ado"] = {
+    url: "https://shorefire.com/images/uploads/gallery/OLD%21_Ado_artistimage_mid.png"
+  };
+
+  render();
+  renderMonthAgenda();
+  renderNextConcert();
+}
 
   /* Ado-afbeelding */
   artistImages["ado"] = {
