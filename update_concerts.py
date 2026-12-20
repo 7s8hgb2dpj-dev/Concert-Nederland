@@ -15,7 +15,7 @@ with open("artists.json", encoding="utf-8") as file:
     artist_list = json.load(file)
 
 ARTISTS = {
-    artist["name"]: artist["official"]
+    artist["name"]: artist.get("official", "")
     for artist in artist_list
 }
 
