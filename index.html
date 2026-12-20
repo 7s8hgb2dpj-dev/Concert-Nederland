@@ -843,7 +843,7 @@ function renderUpcomingConcerts() {
         <p>📍 ${esc(event.venue || "")}, ${esc(event.city || "")}</p>
         ${
           link
-            ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Bekijk concert →</a>`
+            ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${currentLanguage === "en" ? "View concert →" : "Bekijk concert →"}</a>`
             : ""
         }
       </article>
