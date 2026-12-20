@@ -1283,10 +1283,10 @@ function renderNotifications() {
   }">
     ${
       isRumour
-        ? "⚠ GERUCHT"
-        : isSongkick
-          ? "ℹ NIET BEVESTIGD"
-          : "✓ BEVESTIGD"
+      ? (currentLanguage === "nl" ? "⚠ GERUCHT" : "⚠ RUMOUR")
+      : isSongkick
+        ? (currentLanguage === "nl" ? "ℹ NIET BEVESTIGD" : "ℹ UNCONFIRMED")
+        : (currentLanguage === "nl" ? "✓ BEVESTIGD" : "✓ CONFIRMED")
     }
   </span>
 </p>
