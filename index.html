@@ -799,7 +799,57 @@ function dateLabel(value) {
     year: "numeric"
   });
 }
+function renderUpcomingConcerts() {
+  const container = document.getElementById("upcomingConcerts");
+  if (!container) return;
 
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const upcoming = artists.flatMap(artist => [
+    ...(artist.events || []),
+    ...(artist.nearby_events || [])
+  ].map(event => ({
+    ...event,
+    artist: artist.name
+  })))
+  .filter(event => {
+    if (!event.date) return false;
+
+    const date = new Date(event.date + "T12:00:00");
+    return !Number.isNaN(date.getTime()) && date >= today;
+  })
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+  if (!upcoming.length) {
+    container.innerHTML = `
+      <div class="no-results">
+        Nog geen aankomende bevestigde concerten gevonden.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = upcoming.map(event => {
+    const link = safeUrl(event.url);
+
+    return `
+      <article class="event">
+        <span class="event-label confirmed">
+          ✓ OFFICIEEL BEVESTIGD
+        </span>
+        <h4>${esc(event.artist)} – ${esc(event.title || event.artist)}</h4>
+        <p>📅 ${esc(dateLabel(event.date))}</p>
+        <p>📍 ${esc(event.venue || "")}, ${esc(event.city || "")}</p>
+        ${
+          link
+            ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Bekijk concert →</a>`
+            : ""
+        }
+      </article>
+    `;
+  }).join("");
+}
 /* Artiestenafbeeldingen ophalen */
 async function laadArtiestenAfbeeldingen() {
   const entries = artists.map(artist => [
