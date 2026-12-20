@@ -1674,6 +1674,11 @@ function applyLanguage() {
 
   document.getElementById("languageButton").textContent =
     currentLanguage === "nl" ? "EN" : "NL";
+    document.getElementById("monthAgendaButton").innerHTML =
+  (currentLanguage === "nl" ? "📅 Concertagenda " : "📅 Concert Calendar ") +
+  '<span id="confirmedConcertBadge">' +
+  document.getElementById("confirmedConcertBadge").textContent +
+  '</span>';
     const updatedText = document.getElementById("updated");
 if (updatedText) {
   const datePart = updatedText.textContent.substring(
