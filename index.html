@@ -868,8 +868,8 @@ if (!upcoming.length) {
 }
 /* Artiestenafbeeldingen ophalen */
 function renderMonthAgenda() {
-  const container = document.getElementById("upcomingConcerts");
-
+  const container = document.getElementById("monthAgendaContent");
+if (!container) return;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
