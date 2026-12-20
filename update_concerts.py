@@ -234,28 +234,24 @@ class EventLinkParser(HTMLParser):
         self.current_position = 0
         self.text_parts = []
 
-    def handle_starttag(self, tag, attrs):
-    if tag == "a":
+        def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        self.current_href = attributes.get("href")
-        self.current_text = attributes.get("aria-label", "")
-        self.current_text += " " + attributes.get("title", "")
-        self.current_text += " " + attributes.get("alt", "")
-    def handle_data(self, data):
-        self.text_parts.append(data)
-        self.current_position += len(data) + 1
-        if self.current_href:
-            self.current_text += data
 
-    def handle_endtag(self, tag):
-        if tag == "a" and self.current_href:
-            self.links.append({
-                "position": self.current_position,
-                "text": self.current_text.strip(),
-                "url": urllib.parse.urljoin(self.base_url, self.current_href)
-            })
-            self.current_href = None
-            self.current_text = ""
+        if tag == "a":
+            self.current_href = attributes.get("href")
+            self.current_text = (
+                attributes.get("aria-label", "")
+                + " "
+                + attributes.get("title", "")
+            )
+
+        elif tag == "img" and self.current_href:
+            self.current_text += (
+                " "
+                + attributes.get("alt", "")
+                + " "
+                + attributes.get("title", "")
+            )
 
 
 def discover_official_event_pages(official_url):
