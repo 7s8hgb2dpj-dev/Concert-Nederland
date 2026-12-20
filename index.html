@@ -1698,6 +1698,11 @@ if (browserUpdatedText) {
 
 document.getElementById("languageButton").addEventListener("click", () => {
   currentLanguage = currentLanguage === "nl" ? "en" : "nl";
+  document.getElementById("monthAgendaButton").innerHTML =
+  (currentLanguage === "nl" ? "📅 Concertagenda " : "📅 Concert Calendar ") +
+  '<span id="confirmedConcertBadge">' +
+  document.getElementById("confirmedConcertBadge").textContent +
+  '</span>';
 
   localStorage.setItem("concertNederlandLanguage", currentLanguage);
 
