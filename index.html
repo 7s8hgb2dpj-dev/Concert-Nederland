@@ -1390,7 +1390,10 @@ async function laadConcerten() {
     artists = Array.isArray(data.artists)
       ? data.artists
       : [];
-      const browserUpdated = document.getElementById("browserUpdated");
+      
+    renderUpcomingConcerts();
+    
+    const browserUpdated = document.getElementById("browserUpdated");
 
 if (browserUpdated) {
   browserUpdated.textContent =
