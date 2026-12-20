@@ -54,7 +54,7 @@ jobs:
           if not official.startswith("https://"):
               sys.exit("De website moet beginnen met https://")
 
-                    new_artist = {
+          new_artist = {
               "name": name,
               "official": official
           }
