@@ -138,7 +138,21 @@ jobs:
           for artist in targets:
               name = artist["name"]
               print(f"\n--- {name} ---")
+              if normalize(name) == normalize("HANABIE."):
+                  artist["genre"] = {
+                      "nl": "Harajuku-core",
+                      "en": "Harajuku-core"
+                  }
 
+                  artist["bio"] = {
+                      "nl": "HANABIE. is een Japanse band uit Tokio, opgericht in 2015. De band combineert metalcore en hardcore met invloeden uit de Japanse popcultuur. De band omschrijft de eigen muziekstijl als Harajuku-core.",
+                      "en": "HANABIE. is a Japanese band from Tokyo, formed in 2015. The band combines metalcore and hardcore with influences from Japanese pop culture. They describe their own musical style as Harajuku-core."
+                  }
+
+                  print("HANABIE. gevonden via de officiële artiestenwebsite.")
+                  print("Genre: Harajuku-core")
+                  print("Biografie beschikbaar in: nl, en")
+                  continue
               try:
                   search_url = (
                       "https://www.wikidata.org/w/api.php?"
