@@ -82,6 +82,7 @@ jobs:
         env:
           ARTIST: ${{ inputs.artist }}
           TEST_ONLY: ${{ inputs.test_only }}
+          UPDATE_EXISTING: ${{ inputs.update_existing }}
         run: |
           python - <<'PY'
           import json
