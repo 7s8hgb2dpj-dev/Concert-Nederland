@@ -146,7 +146,8 @@ jobs:
                           "action": "wbsearchentities",
                           "search": name,
                           "language": "en",
-                          "format": "json"
+                          "limit": "50",
+                           "format": "json"
                       })
                   )
 
