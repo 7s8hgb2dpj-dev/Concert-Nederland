@@ -102,7 +102,10 @@ jobs:
           update_existing = os.environ.get("UPDATE_EXISTING", "false").lower() == "true"
 
           if test_only:
-              targets = [{"name": "BABYMETAL"}]
+              targets = [
+                  {"name": "DragonForce"},
+                  {"name": "HANABIE."}
+              ]
           elif update_existing:
               targets = artists
           else:
