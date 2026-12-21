@@ -398,11 +398,32 @@ input:focus, select:focus {
 }
 .card-content { padding: 21px; }
 .artist-bio {
-  margin: 14px 0;
-  padding: 12px 14px;
-  border-left: 3px solid var(--purple);
-  background: #0b1422;
-  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 18px 0 8px;
+  padding: 18px;
+  background: #111d30;
+  border: 1px solid #2a3950;
+  border-radius: 12px;
+}
+
+.artist-bio .genre-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #8b5cf625;
+  border: 1px solid #8b5cf655;
+  color: #c4b5fd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.artist-bio .bio-text {
+  margin: 0;
+  line-height: 1.7;
+  color: #d1dbea;
+  font-size: 14px;
 }
 
 .artist-bio p {
