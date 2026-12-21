@@ -12,6 +12,11 @@ on:
         description: Officiële website (verplicht)
         required: true
         type: string
+      update_existing:
+        description: Bestaande artiesten bijwerken
+        required: false
+        default: false
+        type: boolean
       test_only:
         description: Alleen de ophaalfunctie testen
         required: false
@@ -19,11 +24,7 @@ on:
         type: boolean
 permissions:
   contents: write
-      update_existing:
-        description: Bestaande artiesten bijwerken
-        required: false
-        default: false
-        type: boolean
+      
 
 jobs:
   add-artist:
