@@ -1428,7 +1428,12 @@ function render() {
         : t.noConcert
   }
 </span>
-
+${expandedArtist === artist.name && (artist.bio || artist.genre) ? `
+  <div class="artist-bio">
+    ${artist.genre?.nl || artist.genre?.en ? `<p><strong>Genre:</strong> ${esc(artist.genre.nl || artist.genre.en)}</p>` : ""}
+    ${artist.bio?.[currentLanguage] ? `<p>${esc(artist.bio[currentLanguage])}</p>` : ""}
+  </div>
+` : ""}
           ${eventMarkup}
           ${mode === "abroad" ? nearbyEventMarkup : ""}
           ${songkickMarkup}
