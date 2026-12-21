@@ -73,6 +73,9 @@ jobs:
           print(f"{name} is toegevoegd.")
           PY
       - name: Biografie en genre ophalen
+        env:
+          ARTIST: ${{ inputs.artist }}
+          TEST_ONLY: ${{ inputs.test_only }}
         run: |
           python - <<'PY'
           import json
