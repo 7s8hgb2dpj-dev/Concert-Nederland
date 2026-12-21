@@ -104,32 +104,7 @@ jobs:
                             results = api(search_url).get("search", [])
               match = None
 
-              for item in results:
-                  if item["label"].casefold() != name.casefold():
-                      continue
-
-                  candidate_url = (
-                      "https://www.wikidata.org/w/api.php?"
-                      + urllib.parse.urlencode({
-                          "action": "wbgetentities",
-                          "ids": item["id"],
-                          "props": "claims",
-                          "format": "json"
-                      })
-                  )
-
-                  candidate = api(candidate_url)["entities"][item["id"]]
-                  instances = candidate.get("claims", {}).get("P31", [])
-
-                  if any(
-                      claim.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id") == "Q215380"
-                      for claim in instances
-                  ):
-                      match = item
-                      break
-
-              if match:
-match = None
+              
 
 for item in results:
     if item["label"].casefold() != name.casefold():
