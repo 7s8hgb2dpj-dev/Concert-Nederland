@@ -188,7 +188,7 @@ jobs:
                   if not match:
                       print("Wikidata geeft geen directe match. Wikipedia proberen...")
 
-                                wiki_url = (
+                      wiki_url = (
                           "https://en.wikipedia.org/w/api.php?"
                           + urllib.parse.urlencode({
                               "action": "query",
