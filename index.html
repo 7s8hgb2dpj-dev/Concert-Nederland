@@ -1438,6 +1438,11 @@ function render() {
               : ""
           }
         </div>
+        ${expandedArtist === artist.name ? `
+  <button class="collapse-card-button" type="button">
+    ${currentLanguage === "nl" ? "▲ Minder informatie" : "▲ Show less"}
+  </button>
+` : ""}
       </article>
     `;
   }).join("");
