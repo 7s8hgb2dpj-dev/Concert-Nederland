@@ -152,10 +152,11 @@ jobs:
                   entity = None
 
                   for item in results:
-                     normalize = lambda value: re.sub(r"[^a-z0-9]", "", value.casefold())
+                  normalize = lambda value: re.sub(r"[^a-z0-9]", "", value.casefold())
 
-                  if normalize(item["label"]) != normalize(name):
-                      continue
+                  for item in results:
+                      if normalize(item["label"]) != normalize(name):
+                          continue
 
                       candidate_url = (
                           "https://www.wikidata.org/w/api.php?"
