@@ -140,7 +140,7 @@ jobs:
               print(f"\n--- {name} ---")
 
               try:
-                 search_url = (
+                  search_url = (
                       "https://www.wikidata.org/w/api.php?"
                       + urllib.parse.urlencode({
                           "action": "wbsearchentities",
