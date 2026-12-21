@@ -87,8 +87,14 @@ jobs:
           with open(path, encoding="utf-8") as f:
               artists = json.load(f)
 
-          artist = artists[-1]
-          name = artist["name"]
+          test_only = os.environ.get("TEST_ONLY", "false").lower() == "true"
+
+          if test_only:
+              name = "BABYMETAL"
+              artist = {"name": name}
+          else:
+              artist = artists[-1]
+              name = artist["name"]
 
           def api(url):
               request = urllib.request.Request(
