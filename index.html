@@ -1210,9 +1210,15 @@ function render() {
           <h3>${esc(artist.name)}</h3>
           <p>${t.autoFollowed}</p>
           ${expandedArtist === artist.name ? `
-            <div class="artist-bio">
-              <p><strong>Genre:</strong> ${esc(artist.genre?.[currentLanguage] || artist.genre || "Onbekend")}</p>
-              <p>${esc(artist.bio?.[currentLanguage] || artist.bio?.nl || artist.bio?.en || "")}</p>
+                        <div class="artist-bio">
+              <span class="genre-label">
+                ${esc(artist.genre?.[currentLanguage] || artist.genre || "Onbekend")}
+              </span>
+
+              <p class="bio-text">
+                ${esc(artist.bio?.[currentLanguage] || artist.bio?.nl || artist.bio?.en || "")}
+              </p>
+
               <button class="collapse-card-button" type="button">
                 ${currentLanguage === "nl" ? "▲ Minder informatie" : "▲ Show less"}
               </button>
