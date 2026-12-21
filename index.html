@@ -1169,8 +1169,11 @@ function renderNextConcert() {
   section.hidden = false;
   
 }
+
 function renderMonthAgenda() {
   const container = document.getElementById("monthAgendaContent");
+  const t = translations[currentLanguage] || translations.nl;
+
   if (!container) return;
 
   const today = new Date();
@@ -1180,12 +1183,12 @@ function renderMonthAgenda() {
     [...(artist.events || []), ...(artist.nearby_events || [])]
       .map(event => ({ ...event, artist: artist.name }))
   )
-  .filter(event => {
-    if (!event.date) return false;
-    const date = new Date(event.date + "T12:00:00");
-    return !Number.isNaN(date.getTime()) && date >= today;
-  })
-  .sort((a, b) => a.date.localeCompare(b.date));
+    .filter(event => {
+      if (!event.date) return false;
+      const date = new Date(event.date + "T12:00:00");
+      return !Number.isNaN(date.getTime()) && date >= today;
+    })
+    .sort((a, b) => a.date.localeCompare(b.date));
 
   const months = {};
 
@@ -1206,7 +1209,11 @@ function renderMonthAgenda() {
       <details class="event">
         <summary>
           <strong>${title}</strong>
-          <span> · ${items.length} ${currentLanguage === "en" ? (items.length === 1 ? "concert" : "concerts") : (items.length === 1 ? "concert" : "concerten")}</span>
+          <span> · ${items.length} ${
+            currentLanguage === "en"
+              ? (items.length === 1 ? "concert" : "concerts")
+              : (items.length === 1 ? "concert" : "concerten")
+          }</span>
         </summary>
 
         ${items.map(event => {
@@ -1214,21 +1221,17 @@ function renderMonthAgenda() {
           const image = safeUrl(
             artistImages[String(event.artist || "").toLowerCase()]?.url
           );
-                    const concertDate = new Date(event.date + "T00:00:00");
-          const todayDate = new Date();
-          todayDate.setHours(0, 0, 0, 0);
 
+          const concertDate = new Date(event.date + "T00:00:00");
           const daysUntil = Math.round(
-            (concertDate - todayDate) / 86400000
+            (concertDate - today) / 86400000
           );
 
           const countdown = daysUntil === 0
-            ? (currentLanguage === "en" ? "Today!" : "Vandaag!")
+            ? t.today
             : daysUntil === 1
-              ? (currentLanguage === "en" ? "Tomorrow!" : "Morgen!")
-              : (currentLanguage === "en"
-                  ? `In ${daysUntil} days`
-                  : `Over ${daysUntil} dagen`);
+              ? t.tomorrow
+              : t.days.replace("{days}", daysUntil);
 
           return `
             <div class="event" style="display:flex;align-items:center;gap:14px;">
@@ -1243,20 +1246,20 @@ function renderMonthAgenda() {
 
               <div style="flex:1;min-width:0;">
                 <span class="event-label confirmed">
-                  ✓ ${currentLanguage === "en" ? "OFFICIALLY CONFIRMED" : "OFFICIEEL BEVESTIGD"}
+                  ${t.confirmedStatus}
                 </span>
                 <h4>${esc(event.artist)} – ${esc(event.title || event.artist)}</h4>
                 <p style="color:#6ee7b7;font-weight:700;font-size:13px;">⏳ ${countdown}</p>
                 <p>📅 ${esc(dateLabel(event.date))}</p>
                 <p>📍 ${esc(event.venue || "")}, ${esc(event.city || "")}</p>
-                ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${currentLanguage === "en" ? "View concert →" : "Bekijk concert →"}</a>` : ""}
+                ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${t.viewConcert}</a>` : ""}
               </div>
             </div>
           `;
         }).join("")}
       </details>
     `;
-  }).join("") || "<p>Nog geen aankomende concerten.</p>";
+  }).join("") || `<p>${t.noUpcoming}</p>`;
 }
 
 document.getElementById("monthAgendaButton").addEventListener("click", () => {
