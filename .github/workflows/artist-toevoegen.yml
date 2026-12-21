@@ -96,13 +96,14 @@ jobs:
               artists = json.load(f)
 
           test_only = os.environ.get("TEST_ONLY", "false").lower() == "true"
+          update_existing = os.environ.get("UPDATE_EXISTING", "false").lower() == "true"
 
           if test_only:
-              name = "BABYMETAL"
-              artist = {"name": name}
+              targets = [{"name": "BABYMETAL"}]
+          elif update_existing:
+              targets = artists
           else:
-              artist = artists[-1]
-              name = artist["name"]
+              targets = [artists[-1]]
 
           def api(url):
               request = urllib.request.Request(
