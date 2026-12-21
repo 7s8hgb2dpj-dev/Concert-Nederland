@@ -1652,9 +1652,31 @@ async function laadConcerten() {
 
     const data = await response.json();
 
-    artists = Array.isArray(data.artists)
-      ? data.artists
+        const artistInfoResponse = await fetch(
+      "./artists.json?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    const artistInfoData = artistInfoResponse.ok
+      ? await artistInfoResponse.json()
       : [];
+
+    const artistInfo = Array.isArray(artistInfoData)
+      ? artistInfoData
+      : [];
+
+    artists = (Array.isArray(data.artists) ? data.artists : []).map(artist => {
+      const info = artistInfo.find(
+        item =>
+          item.name.toLowerCase() === artist.name.toLowerCase()
+      );
+
+      return {
+        ...artist,
+        bio: info?.bio || artist.bio,
+        genre: info?.genre || artist.genre
+      };
+    });
       
     renderUpcomingConcerts();
     renderNextConcert();
