@@ -852,6 +852,7 @@ try {
 } catch {
   favoriteArtists = [];
 }
+
 const translations = {
   nl: {
     eyebrow: "🎵 JOUW LIVE-MUZIEKAGENDA",
@@ -877,6 +878,8 @@ const translations = {
     noNotifications: "Nog geen nieuwe meldingen gevonden.",
     noConcert: "● Geen concert gevonden",
     noDutchConcert: "Nog geen Nederlands concert gevonden. We blijven automatisch controleren.",
+    noUpcoming: "Nog geen aankomende concerten.",
+    noConfirmedUpcoming: "Nog geen aankomende bevestigde concerten gevonden.",
     confirmedStatus: "✓ BEVESTIGD",
     rumourStatus: "⚠ GERUCHT – NIET BEVESTIGD",
     rumourWarning: "GERUCHT – geen bevestigd Nederlands concert",
@@ -885,13 +888,32 @@ const translations = {
     source: "Bron van het gerucht ↗",
     official: "Officiële website ↗",
     tickets: "🎟️ Tickets / informatie ↗",
-    new: "Nieuw",
+    viewConcert: "Bekijk concert →",
+    nextConcert: "EERSTVOLGENDE CONCERT",
+    today: "Vandaag!",
+    tomorrow: "Morgen!",
+    days: "Over {days} dagen",
+    abroadConfirmed: "🌍 Bevestigd concert – buitenland",
+    extraSongkick: "Extra bron – Songkick (niet officieel bevestigd)",
+    nearbySongkick: "Extra bron – Songkick België/Duitsland (niet officieel bevestigd)",
+    songkick: "Songkick ↗",
+    rumourLabel: "⚠ GERUCHT – NIET BEVESTIGD",
+    rumourSource: "Bron van het gerucht ↗",
+    lessInfo: "▲ Minder informatie",
+    genre: "Genre:",
+    favourite: "Favoriet",
+    resultCount: "{shown} van {total} artiesten",
     lastChecked: "Laatste automatische controle:",
+    browserUpdated: "Laatst ververst op dit apparaat:",
     footerTitle: "Concerten Nederland",
     footerSubtitle: "Onafhankelijke concertagenda · 2026–2027",
     footerInfo: "Concertinformatie wordt automatisch gecontroleerd. Controleer altijd de officiële bron voor de laatste informatie.",
-    noArtists: "Geen artiesten gevonden. Probeer een andere zoekopdracht."
+    noArtists: "Geen artiesten gevonden. Probeer een andere zoekopdracht.",
+    loadError: "Er ging iets mis.",
+    upcomingError: "Aankomende concerten konden niet worden geladen.",
+    unknownGenre: "Onbekend"
   },
+
   en: {
     eyebrow: "🎵 YOUR LIVE MUSIC GUIDE",
     subtitle: "Discover the latest concerts from your favourite artists. Stay up to date with concerts in the Netherlands.",
@@ -913,10 +935,12 @@ const translations = {
     suggestPlaceholder: "Enter the artist's name",
     submitSuggestion: "Submit",
     notifications: "🔔 Notifications",
-    noNotifications: "No European tour rumours found yet.",
+    noNotifications: "No new notifications found yet.",
     noConcert: "● No concert found",
     noDutchConcert: "No Dutch concert found yet. We will keep checking automatically.",
-    confirmedStatus: "✓ YES – CONFIRMED",
+    noUpcoming: "No upcoming concerts yet.",
+    noConfirmedUpcoming: "No upcoming confirmed concerts found yet.",
+    confirmedStatus: "✓ CONFIRMED",
     rumourStatus: "⚠ RUMOUR – NOT CONFIRMED",
     rumourWarning: "RUMOUR – no confirmed Dutch concert",
     published: "📅 Published:",
@@ -924,14 +948,33 @@ const translations = {
     source: "Rumour source ↗",
     official: "Official website ↗",
     tickets: "🎟️ Tickets / information ↗",
-    new: "New",
+    viewConcert: "View concert →",
+    nextConcert: "NEXT CONFIRMED CONCERT",
+    today: "Today!",
+    tomorrow: "Tomorrow!",
+    days: "In {days} days",
+    abroadConfirmed: "🌍 Confirmed concert – abroad",
+    extraSongkick: "Extra source – Songkick (not officially confirmed)",
+    nearbySongkick: "Extra source – Songkick Belgium/Germany (not officially confirmed)",
+    songkick: "Songkick ↗",
+    rumourLabel: "⚠ RUMOUR – NOT CONFIRMED",
+    rumourSource: "Rumour source ↗",
+    lessInfo: "▲ Show less",
+    genre: "Genre:",
+    favourite: "Favourite",
+    resultCount: "{shown} of {total} artists",
     lastChecked: "Last automatic check:",
+    browserUpdated: "Last refreshed on this device:",
     footerTitle: "Concerts Netherlands",
     footerSubtitle: "Independent concert calendar · 2026–2027",
     footerInfo: "Concert information is checked automatically. Always check the official source for the latest information.",
-    noArtists: "No artists found. Try another search."
+    noArtists: "No artists found. Try another search.",
+    loadError: "Something went wrong.",
+    upcomingError: "Upcoming concerts could not be loaded.",
+    unknownGenre: "Unknown"
   }
 };
+
 const wikipediaTitles = {
   "S3RL": "S3RL",
   "Icon for Hire": "Icon for Hire",
