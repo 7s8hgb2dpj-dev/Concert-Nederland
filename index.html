@@ -8,31 +8,35 @@
 <meta name="description" content="Ontdek Nederlandse concerten van je favoriete artiesten in 2026 en 2027.">
 <title>Concerten Nederland | Concertagenda 2026–2027</title>
 
-<style>
+
 :root {
   color-scheme: dark;
-  --bg: #080b14;
-  --panel: #111827;
-  --panel-light: #172236;
-  --line: #29374d;
+  --bg: #090b16;
+  --panel: #121526;
+  --panel-light: #1b2036;
+  --line: #30334e;
   --purple: #b7a0ff;
-  --pink: #f0abfc;
+  --pink: #d9a7ff;
   --green: #6ee7b7;
   --yellow: #fcd477;
-  --muted: #9aa8bd;
+  --muted: #a4abc2;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 50% -15%, #29345b 0, transparent 48%),
+    radial-gradient(ellipse at 50% -15%, #282344 0, transparent 48%),
     var(--bg);
-  color: #f8fafc;
+  color: #f8f8ff;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -42,11 +46,11 @@ header {
   overflow: hidden;
   text-align: center;
   padding: 48px 16px 38px;
-  border-bottom: 1px solid #ffffff18;
+  border-bottom: 1px solid #ffffff12;
   background:
-    radial-gradient(ellipse at 20% 20%, #7137b855, transparent 45%),
-    radial-gradient(ellipse at 80% 60%, #1769a855, transparent 45%),
-    linear-gradient(135deg, #111329, #080b14 75%);
+    radial-gradient(ellipse at 20% 20%, #6843a633, transparent 45%),
+    radial-gradient(ellipse at 80% 60%, #285caa30, transparent 45%),
+    linear-gradient(135deg, #17152b, #090b16 75%);
 }
 
 .eyebrow {
@@ -70,7 +74,7 @@ h1 {
 }
 
 h1 span {
-  background: linear-gradient(95deg, #c4b5fd, #f0abfc 55%, #93c5fd);
+  background: linear-gradient(95deg, #c4b5fd, #d9a7ff 55%, #93c5fd);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -107,23 +111,8 @@ main {
   margin-bottom: 28px;
 }
 
-.next-concert {
-  margin: -8px 0 28px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: linear-gradient(135deg, #172b35, #111827);
-  box-shadow: 0 12px 30px #00000020;
-}
-
-.next-concert-content {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
 .stat {
-  background: linear-gradient(145deg, #172236, #101827);
+  background: linear-gradient(145deg, #1b2036, #121526);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 21px 10px;
@@ -143,6 +132,21 @@ main {
   font-weight: 600;
 }
 
+.next-concert {
+  margin: -8px 0 28px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #20203b, #121526);
+  box-shadow: 0 12px 30px #00000020;
+}
+
+.next-concert-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .toolbar {
   display: flex;
   gap: 12px;
@@ -154,50 +158,51 @@ main {
   border-radius: 17px;
 }
 
+#notificationButton,
+#languageButton {
+  min-height: 49px;
+  border: 1px solid #44405f;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #292440, #191b30);
+  color: white;
+  cursor: pointer;
+}
+
 #notificationButton {
   position: relative;
   min-width: 49px;
-  min-height: 49px;
-  border: 1px solid #344258;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #263750, #17243a);
-  color: white;
   font-size: 21px;
-  cursor: pointer;
 }
 
 #languageButton {
   min-width: 65px;
-  min-height: 49px;
-  border: 1px solid #344258;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #263750, #17243a);
-  color: white;
   font-size: 14px;
   font-weight: 700;
-  cursor: pointer;
 }
+
 #artistsTab,
 #monthAgendaButton,
 #addArtistShortcut {
   min-height: 49px;
   padding: 11px 14px;
-  border: 1px solid #344258;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #263750, #17243a);
+  border: 1px solid #44405f;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #292440, #191b30);
   color: white;
   font: inherit;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
+
 #monthAgendaButton {
-  background: linear-gradient(110deg, #7c3aed, #2563eb);
-  border: 1px solid #a78bfa;
+  background: linear-gradient(110deg, #6841b5, #315caa);
+  border: 1px solid #9275d6;
   color: #ffffff;
-  box-shadow: 0 4px 16px #7c3aed45;
+  box-shadow: 0 4px 16px #6841b533;
   font-weight: 800;
 }
+
 #confirmedConcertBadge {
   display: inline-block;
   background: #14532d;
@@ -224,11 +229,12 @@ main {
 #notificationCount[hidden] {
   display: none;
 }
+
 #notificationPanel {
   margin: 0 0 25px;
   padding: 20px;
-  background: linear-gradient(145deg, #172236, #101827);
-  border: 1px solid #344258;
+  background: linear-gradient(145deg, #1b2036, #121526);
+  border: 1px solid #393650;
   border-radius: 16px;
   box-shadow: 0 12px 30px #00000030;
 }
@@ -239,19 +245,18 @@ main {
 }
 
 .notification-item {
+  display: block;
   padding: 15px;
   margin-top: 12px;
-  background: #0b1422;
-  border: 1px solid #344258;
+  background: #101426;
+  border: 1px solid #393650;
   border-left: 3px solid #fcd477;
   border-radius: 12px;
-}
-.notification-item {
-  display: block;
 }
 
 .notification-item img {
   float: left;
+  flex-shrink: 0;
   margin: 0 15px 10px 0;
 }
 
@@ -259,10 +264,6 @@ main {
   content: "";
   display: block;
   clear: both;
-}
-
-.notification-item img {
-  flex-shrink: 0;
 }
 
 .notification-item p {
@@ -281,6 +282,7 @@ main {
 .notification-item a:hover {
   text-decoration: underline;
 }
+
 .notification-status {
   display: inline-block;
   padding: 5px 9px;
@@ -303,16 +305,18 @@ main {
   background: #7f1d1d;
   color: #fecaca !important;
 }
+
 .notification-item span {
   color: #fcd477;
   font-size: 12px;
   font-weight: 700;
 }
 
-input, select {
+input,
+select {
   min-height: 52px;
-  background: #111d30;
-  border: 1px solid #40516d;
+  background: #14182b;
+  border: 1px solid #41415f;
   border-radius: 13px;
   color: white;
   padding: 12px 15px;
@@ -332,7 +336,8 @@ select {
   cursor: pointer;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
   border-color: var(--purple);
   box-shadow: 0 0 0 3px #a78bfa20;
 }
@@ -365,8 +370,8 @@ input:focus, select:focus {
 .card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(145deg, #1b2940, #101827 85%);
-  border: 1px solid #354763;
+  background: linear-gradient(145deg, #211d35, #121526 85%);
+  border: 1px solid #393650;
   border-radius: 20px;
   box-shadow: 0 12px 30px #00000035;
   transition: transform .2s ease, border-color .2s ease;
@@ -374,7 +379,7 @@ input:focus, select:focus {
 
 .card:hover {
   transform: translateY(-3px);
-  border-color: #a78bfa80;
+  border-color: #9275d680;
   box-shadow: 0 18px 38px #00000038;
 }
 
@@ -384,7 +389,7 @@ input:focus, select:focus {
   width: 100%;
   height: 200px;
   overflow: hidden;
-  background: linear-gradient(135deg, #30294e, #18304a, #492c50);
+  background: linear-gradient(135deg, #30294e, #18304a, #392b50);
 }
 
 .artist-image img {
@@ -408,10 +413,14 @@ input:focus, select:focus {
   color: #ffffffb5;
 }
 
-.image-placeholder[hidden] { display: none; }
+.image-placeholder[hidden] {
+  display: none;
+}
+
 .card:not(.expanded) {
   cursor: pointer;
 }
+
 .card-content {
   padding: 20px;
 }
@@ -423,13 +432,14 @@ input:focus, select:focus {
   color: #ffffff;
   margin-bottom: 8px;
 }
+
 .artist-bio {
   width: 100%;
   box-sizing: border-box;
   margin: 18px 0 8px;
   padding: 18px;
-  background: #111d30;
-  border: 1px solid #2a3950;
+  background: #15182b;
+  border: 1px solid #393650;
   border-radius: 12px;
 }
 
@@ -458,24 +468,28 @@ input:focus, select:focus {
   color: #bdc9d9;
   font-size: 13px;
 }
+
 .collapse-card-button {
   margin: 12px 21px 18px;
   padding: 9px 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
   font-size: 13px;
 }
+
 .card.expanded {
   grid-column: 1 / -1;
 }
+
 .card:not(.expanded) .card-content > .event,
 .card:not(.expanded) .card-content > .empty,
 .card:not(.expanded) .card-content > .official-link {
   display: none;
 }
+
 .artist-title-row {
   display: flex;
   align-items: center;
@@ -492,6 +506,7 @@ input:focus, select:focus {
   flex-shrink: 0;
   margin: 0;
 }
+
 .favorite-artist-button {
   position: absolute;
   top: 10px;
@@ -531,8 +546,8 @@ input:focus, select:focus {
 .event {
   margin-top: 16px;
   padding: 15px;
-  background: #0b1422;
-  border: 1px solid #2a3950;
+  background: #101426;
+  border: 1px solid #393650;
   border-radius: 13px;
   border-left: 3px solid var(--green);
 }
@@ -546,6 +561,7 @@ input:focus, select:focus {
   font-size: 15px;
   line-height: 1.45;
 }
+
 .event-label {
   display: inline-block;
   padding: 6px 9px;
@@ -574,7 +590,8 @@ input:focus, select:focus {
   margin: 7px 0;
 }
 
-.event a, .official-link {
+.event a,
+.official-link {
   display: inline-block;
   color: #c4b5fd;
   text-decoration: none;
@@ -583,7 +600,8 @@ input:focus, select:focus {
   margin-top: 7px;
 }
 
-.event a:hover, .official-link:hover {
+.event a:hover,
+.official-link:hover {
   color: var(--pink);
   text-decoration: underline;
 }
@@ -603,7 +621,7 @@ input:focus, select:focus {
   text-align: center;
   padding: 38px 22px;
   background: var(--panel);
-  border: 1px dashed #3a4960;
+  border: 1px dashed #41415f;
   border-radius: 15px;
   color: var(--muted);
 }
@@ -622,14 +640,17 @@ footer a {
   text-decoration: none;
 }
 
-footer a:hover { text-decoration: underline; }
+footer a:hover {
+  text-decoration: underline;
+}
 
 @media(max-width: 600px) {
-    #monthAgendaButton {
+  #monthAgendaButton {
     width: 100%;
     min-height: 54px;
     font-size: 15px;
   }
+
   #artistsTab,
   #notificationButton,
   #languageButton {
@@ -638,37 +659,67 @@ footer a:hover { text-decoration: underline; }
     padding: 12px;
     font-size: 15px;
   }
-  header { padding: 48px 18px 32px; }
-  h1 { letter-spacing: -1.8px; }
+
+  header {
+    padding: 48px 18px 32px;
+  }
+
+  h1 {
+    letter-spacing: -1.8px;
+  }
+
   main {
     width: calc(100% - 26px);
     padding-top: 22px;
   }
-  .stats { gap: 8px; }
+
+  .stats {
+    gap: 8px;
+  }
+
   .stat {
     padding: 16px 5px;
     border-radius: 13px;
   }
-  .stat strong { font-size: 23px; }
-  .stat span { font-size: 10px; }
+
+  .stat strong {
+    font-size: 23px;
+  }
+
+  .stat span {
+    font-size: 10px;
+  }
+
   .toolbar {
     padding: 12px;
     gap: 12px;
   }
-  input, select {
+
+  input,
+  select {
     flex-basis: 100%;
     width: 100%;
   }
+
   .artist-image {
-  height: 190px;
+    height: 190px;
+  }
 }
-}
+
 @media(prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .card { transition: none; }
-  .card:hover { transform: none; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
 }
-</style>
+
 </head>
 
 <body>
