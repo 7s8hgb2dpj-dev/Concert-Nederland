@@ -393,7 +393,9 @@ input:focus, select:focus {
 }
 
 .image-placeholder[hidden] { display: none; }
-
+.card:not(.expanded) {
+  cursor: pointer;
+}
 .card-content { padding: 21px; }
 .card.expanded {
   grid-column: 1 / -1;
