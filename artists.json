@@ -12,31 +12,86 @@
   },
   {
     "name": "Icon for Hire",
-    "official": "https://iconforhire.net/"
+    "official": "https://iconforhire.net/",
+    "bio": {
+      "en": "Icon for Hire is an American rock band from Decatur, Illinois. Formed in 2007, the band's current lineup consists of singer Ariel Bloomer and lead guitarist Shawn Jump. They released two EPs independently before signing to Tooth & Nail Records, through which they released their first two albums: Scripted in 2011 and Icon for Hire on October 15, 2013. Their third album, You Can't Kill Us, was independently released on November 25, 2016. Their fourth album, Amorphous, was released on February 19, 2021, also independently. Their fifth independent studio album, The Reckoning, was released on September 30, 2022."
+    },
+    "genre": {
+      "nl": "emocore",
+      "en": "emo"
+    }
   },
   {
     "name": "Lindsey Stirling",
-    "official": "https://www.lindseystirling.com/"
+    "official": "https://www.lindseystirling.com/",
+    "bio": {
+      "nl": "Lindsey Stirling is een Amerikaanse violiste, danseres, performancekunstenares en componiste. Ze maakt choreografieën voor haar eigen viooloptredens, zowel live als de video's die gevonden kunnen worden op haar YouTubekanaal Lindsey Stirling, dat ze in 2007 begon. In 2010 was Stirling kwartfinalist bij America's Got Talent. Daarna zette zij video's op YouTube waardoor zij bekend werd als popvioliste.",
+      "en": "Lindsey Stirling is an American violinist and songwriter. She presents choreographed violin performances, in live and music videos found on her official YouTube channel, which she created in 2007."
+    },
+    "genre": {
+      "nl": "elektronische muziek",
+      "en": "electronic music"
+    }
   },
   {
     "name": "Lily Allen",
-    "official": "https://www.lilyallenmusic.com/"
+    "official": "https://www.lilyallenmusic.com/",
+    "bio": {
+      "nl": "Lily Rose Beatrice Allen is een Britse zangeres en actrice. Ze brak in 2006 door met de single Smile.",
+      "en": "Lily Rose Beatrice Allen is an English singer-songwriter and actress. Her accolades include a Brit Award as well as nominations for a Grammy Award and a Laurence Olivier Award."
+    },
+    "genre": {
+      "nl": "popmuziek",
+      "en": "pop music"
+    }
   },
   {
     "name": "Shakira",
-    "official": "https://www.shakira.com/"
+    "official": "https://www.shakira.com/",
+    "bio": {
+      "nl": "Shakira Isabel Mebarak Ripoll is een Colombiaanse zangeres. Na de sterrenstatus in Latijns-Amerika te hebben bereikt, brak ze wereldwijd door in 2001 met het nummer Whenever, Wherever.",
+      "en": "Shakira Isabel Mebarak Ripoll is a Colombian singer-songwriter, dancer, record producer, and educational philanthropist. Referred to as the \"Queen of Latin Music\", she has had a significant impact on the musical landscape of Latin America and has been credited with popularizing Hispanophone music globally, contributing to increased learning and use of the Spanish language worldwide. She is also credited with opening the doors of the international market in popular music for other Latin artists. Her accolades include four Grammy Awards and fifteen Latin Grammy Awards. Shakira is widely regarded as a Latin and Arab cultural icon."
+    },
+    "genre": {
+      "nl": "popmuziek",
+      "en": "pop music"
+    }
   },
   {
     "name": "Ado",
-    "official": "https://www.universal-music.co.jp/ado/"
+    "official": "https://www.universal-music.co.jp/ado/",
+    "bio": {
+      "nl": "Ado is een Japanse zangeres. Ze brak in 2020 door met het nummer \"Usseewa\" en heeft onder andere samengewerkt met Imagine Dragons. Haar tweede wereldtour \"Hibana\" wordt beschreven als de grootste wereldwijde tour van een Japanse artiest.",
+      "en": "Ado is a Japanese singer. In 2020, at the age of 17, she made her debut with \"Usseewa\", which peaked at number 1 on Billboard Japan Hot 100, Oricon Digital Singles Chart, and the Oricon Streaming Chart. The song reached 100 million plays on Billboard Japan within 17 weeks of charting, which was the sixth fastest in history and made her the youngest to achieve the milestone as a solo singer. In 2022, her song \"New Genesis\" was used as the theme song for the animated film One Piece Film: Red and topped Apple Music's Global Top 100 charts. Her 2025 Hibana World Tour has been credited as the largest global tour by a Japanese artist."
+    },
+    "genre": {
+      "nl": "J-pop",
+      "en": "J-pop"
+    }
   },
   {
     "name": "Stratovarius",
-    "official": "https://www.stratovarius.com/"
+    "official": "https://www.stratovarius.com/",
+    "bio": {
+      "nl": "Stratovarius is een Finse powermetalband. De naam is een samentrekking van Stratocaster en Stradivarius.",
+      "en": "Stratovarius is a Finnish power metal band formed in 1984. They have released sixteen studio albums, six DVDs, and six live albums. The band's line-up has changed many times, with no founding member left since the departure of drummer Tuomo Lassila in 1995, and no member from their early recording days left following guitarist Timo Tolkki's departure in 2008. Currently, the longest standing member is singer Timo Kotipelto, who joined in 1994."
+    },
+    "genre": {
+      "nl": "powermetal",
+      "en": "power metal"
+    }
   },
   {
     "name": "Lady Gaga",
-    "official": "https://www.ladygaga.com/"
+    "official": "https://www.ladygaga.com/",
+    "bio": {
+      "nl": "Stefani Joanne Angelina Germanotta, beter bekend als Lady Gaga, is een Amerikaans zangeres, songwriter, actrice en pianiste. Ze brak in 2009 wereldwijd door met de singles Just Dance en Poker Face, die in veel landen nummer 1-hits werden. Daarna scoorde ze ook megahits met nummers als Paparazzi (2009), Bad Romance (2009), Telephone (2010), Alejandro (2010), Born This Way (2011), Applause (2013) Shallow (2018), Rain on Me (2020) en Die with a Smile (2024).",
+      "en": "Stefani Joanne Angelina Germanotta, known professionally as Lady Gaga, is an American singer, songwriter, and actress. An influential figure in popular music, she is known for her image reinventions, fashion, and versatility across the entertainment industry. With estimated sales of 124 million records, she is one of the best-selling music artists of all time."
+    },
+    "genre": {
+      "nl": "electropop",
+      "en": "electropop"
+    }
   },
   {
     "name": "DragonForce",
@@ -48,6 +103,14 @@
   },
   {
     "name": "Babymetal",
-    "official": "https://babymetal.com/mob/index.php?site=TO&ima=1520"
+    "official": "https://babymetal.com/mob/index.php?site=TO&ima=1520",
+    "bio": {
+      "nl": "Babymetal, gestileerd als BABYMETAL, is een Japanse metal-, zang- en dansgroep, bestaande uit drie vrouwen. De groep werd opgericht in 2010 en bestond toen uit Suzuka Nakamoto (Su-metal), Moa Kikuchi (Moametal) en Yui Mizuno (Yuimetal). In 2018 verliet Yuimetal de band om gezondheidsredenen, ze werd in 2023 vervangen door Momoko Okazaki (Momometal). Babymetal wordt gemanaged door het talentenbureau Amuse.",
+      "en": "Babymetal , stylized in all caps, is a Japanese kawaii metal band formed in Tokyo in 2010. It consists of Suzuka Nakamoto as \"Su-metal\", Moa Kikuchi as \"Moametal\", and Momoko Okazaki as \"Momometal\". The band is produced by Kobametal from the talent agency Amuse Inc. Their vocals are backed by instrumentation performed by a group of session musicians known as the \"Kami Band\"."
+    },
+    "genre": {
+      "nl": "popmuziek",
+      "en": "pop music"
+    }
   }
 ]
