@@ -92,6 +92,7 @@ jobs:
           import urllib.parse
           import time
           import urllib.error
+          import re
           path = "artists.json"
 
           with open(path, encoding="utf-8") as f:
