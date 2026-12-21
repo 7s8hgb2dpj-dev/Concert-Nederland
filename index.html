@@ -1108,25 +1108,30 @@ function renderUpcomingConcerts() {
 }
 
 /* Artiestenafbeeldingen ophalen */
+
 function renderNextConcert() {
   const section = document.getElementById("nextConcert");
   const container = document.getElementById("nextConcertContent");
+  const t = translations[currentLanguage] || translations.nl;
 
   if (!section || !container) return;
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
-    const events = artists.flatMap(artist =>
-    (artist.events || [])
-      .map(event => ({ ...event, artist: artist.name }))
+  const events = artists.flatMap(artist =>
+    (artist.events || []).map(event => ({
+      ...event,
+      artist: artist.name
+    }))
   )
-  .filter(event => {
-    if (!event.date) return false;
-    const date = new Date(event.date + "T12:00:00");
-    return !Number.isNaN(date.getTime()) && date >= today;
-  })
-  .sort((a, b) => a.date.localeCompare(b.date));
+    .filter(event => {
+      if (!event.date) return false;
+
+      const date = new Date(event.date + "T12:00:00");
+      return !Number.isNaN(date.getTime()) && date >= today;
+    })
+    .sort((a, b) => a.date.localeCompare(b.date));
 
   if (!events.length) {
     section.hidden = true;
@@ -1135,39 +1140,58 @@ function renderNextConcert() {
 
   const event = events[0];
   const image = artistImages[String(event.artist).toLowerCase()]?.url;
+
   const daysUntil = Math.ceil(
     (new Date(event.date + "T12:00:00") - today) / 86400000
   );
 
   const countdown = daysUntil === 0
-    ? (currentLanguage === "en" ? "Today!" : "Vandaag!")
+    ? t.today
     : daysUntil === 1
-    ? (currentLanguage === "en" ? "Tomorrow!" : "Morgen!")
-    : currentLanguage === "en"
-    ? `In ${daysUntil} days`
-    : `Over ${daysUntil} dagen`;
-
-  const label = currentLanguage === "en"
-    ? "NEXT CONFIRMED CONCERT"
-    : "EERSTVOLGENDE CONCERT";
+      ? t.tomorrow
+      : t.days.replace("{days}", daysUntil);
 
   const link = safeUrl(event.url);
 
-    container.innerHTML = `
+  container.innerHTML = `
     <div class="next-concert-content">
-      ${image ? `<img src="${safeUrl(image)}" alt="${esc(event.artist)}" style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex-shrink:0;">` : ""}
+      ${
+        image
+          ? `<img
+               src="${safeUrl(image)}"
+               alt="${esc(event.artist)}"
+               style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex-shrink:0;"
+             >`
+          : ""
+      }
+
       <div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--green);margin-bottom:5px;">${label}</div>
-        <strong style="font-size:16px;">${esc(event.artist)}</strong>
-        <div style="color:var(--muted);font-size:12px;margin-top:4px;">${esc(dateLabel(event.date))}</div>
-        <div style="color:var(--green);font-size:12px;font-weight:700;margin-top:4px;">${countdown}</div>
-        ${link ? `<a href="${link}" target="_blank" rel="noopener" style="font-size:12px;">${currentLanguage === "en" ? "View concert" : "Bekijk concert"}</a>` : ""}
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:var(--green);margin-bottom:5px;">
+          ${t.nextConcert}
+        </div>
+
+        <strong style="font-size:16px;">
+          ${esc(event.artist)}
+        </strong>
+
+        <div style="color:var(--muted);font-size:12px;margin-top:4px;">
+          ${esc(dateLabel(event.date))}
+        </div>
+
+        <div style="color:var(--green);font-size:12px;font-weight:700;margin-top:4px;">
+          ${countdown}
+        </div>
+
+        ${
+          link
+            ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;">${t.viewConcert}</a>`
+            : ""
+        }
       </div>
     </div>
   `;
 
   section.hidden = false;
-  
 }
 
 function renderMonthAgenda() {
