@@ -1363,7 +1363,7 @@ function render() {
           ${expandedArtist === artist.name ? `
                         <div class="artist-bio">
               <span class="genre-label">
-                ${esc(artist.genre?.[currentLanguage] || artist.genre || "Onbekend")}
+                ${esc(artist.genre?.[currentLanguage] || artist.genre?.nl || artist.genre?.en || t.unknownGenre)}
               </span>
 
               <p class="bio-text">
