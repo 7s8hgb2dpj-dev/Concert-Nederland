@@ -185,7 +185,68 @@ jobs:
                       ):
                           match = item
                           break
+                  if not match:
+                      print("Wikidata geeft geen directe match. Wikipedia proberen...")
 
+                      wiki_url = (
+                          "https://en.wikipedia.org/w/api.php?"
+                          + urllib.parse.urlencode({
+                              "action": "query",
+                              "list": "search",
+                              "srsearch": name,
+                              "srlimit": 5,
+                              "format": "json"
+                          })
+                      )
+
+                      wiki_results = api(wiki_url).get("query", {}).get("search", [])
+
+                      for page in wiki_results:
+                          if normalize(page["title"]) != normalize(name):
+                              continue
+
+                          page_url = (
+                              "https://en.wikipedia.org/w/api.php?"
+                              + urllib.parse.urlencode({
+                                  "action": "query",
+                                  "prop": "pageprops",
+                                  "ppprop": "wikibase_item",
+                                  "titles": page["title"],
+                                  "format": "json"
+                              })
+                          )
+
+                          pages = api(page_url).get("query", {}).get("pages", {})
+
+                          for page_data in pages.values():
+                              qid = page_data.get("pageprops", {}).get("wikibase_item")
+
+                              if not qid:
+                                  continue
+
+                              candidate_url = (
+                                  "https://www.wikidata.org/w/api.php?"
+                                  + urllib.parse.urlencode({
+                                      "action": "wbgetentities",
+                                      "ids": qid,
+                                      "props": "claims",
+                                      "format": "json"
+                                  })
+                              )
+
+                              candidate = api(candidate_url)["entities"][qid]
+                              instances = candidate.get("claims", {}).get("P31", [])
+
+                              if any(
+                                  claim.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id")
+                                  in ("Q215380", "Q5")
+                                  for claim in instances
+                              ):
+                                  match = {"id": qid, "label": page["title"]}
+                                  break
+
+                          if match:
+                              break
                   if not match:
                       print("Geen betrouwbare match gevonden.")
                       continue
