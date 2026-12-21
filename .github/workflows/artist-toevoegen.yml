@@ -157,7 +157,10 @@ jobs:
                   normalize = lambda value: re.sub(r"[^a-z0-9]", "", value.casefold())
 
                   for item in results:
-                      if normalize(item["label"]) != normalize(name):
+                      names = [item.get("label", "")]
+                      names.extend(item.get("aliases", []))
+
+                      if not any(normalize(alias) == normalize(name) for alias in names):
                           continue
 
                       candidate_url = (
