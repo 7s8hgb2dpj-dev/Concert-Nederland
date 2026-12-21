@@ -101,7 +101,7 @@ jobs:
                   })
               )
 
-              results = api(search_url).get("search", [])rl).get("search", [])
+              results = api(search_url).get("search", [])
               match = None
 
               for item in results:
