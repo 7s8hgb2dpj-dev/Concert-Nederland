@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T20:38:30.511622+00:00",
+  "updated": "2026-12-21T22:08:42.097118+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -95,11 +95,6 @@
           "title": "Glastonbury maakt eerste namen voor editie 2027 bekend met o.a. Harry Styles, Billie Eilish en Cher - Festivalinfo",
           "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxORy1QZ2FFbTdDQVUwV0dKekJ4X2NyNkdoQlUtdXA5VE01a3RSWDYwa2VZVXEwME5NdFlCZWV2UTB3b2d0S3AtOVpqQk02bF9ya05tZVFGT0hYV19HS0E1UmhfaU1QeEF0N3N1TldyYTBmWUF1S2VBZHVHcTZaMnl0TXprRktvX09tRUl1NGx4NjBDMzZUZjE0NHN6aHlWMUVESXAzNm0yVEtNci04bXhtMjBRdUJLU0c3bTZmWXBNM1BLRzVpbEpFdTNOVUNvN2FvY2FZ?oc=5",
           "date": "Wed, 18 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "title": "Het seksuele leven eindigt niet op middelbare leeftijd, toont Robyn op haar nieuwe album - Trouw",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQRklRNms5dnM0RnVwX0NLYWdnNWZzY0NseHZYVldLdVhPNEJXSDF0MEhiOXcycDFaNzc4S2EtU0JwWGdhM0FUdlhWNFVRZXUzaklocmVodTRQT2pMV0JGTUhoeGVBWnk3eE1SUUZ3cG0yZWNJemMzY3BlREI3bV9fTHo0S1diRUtqUm40MUdMczFvTHZfTVVIbHhoeWVrajFMaHd1NUtlWWE1R3duRVIzV1VPckU2dlg2aTNxZmtUX0VERlZfamxWR21ESTg?oc=5",
-          "date": "Fri, 27 Mar 2026 07:00:00 GMT"
         },
         {
           "title": "Lily Allen schaalt optredens Amerikaanse tournee af - RTL.nl",
@@ -248,16 +243,7 @@
           "date": "Tue, 24 Nov 2026 18:38:02 GMT"
         }
       ],
-      "official_results": [
-        {
-          "date": "2027-05-14",
-          "venue": "013",
-          "city": "Tilburg",
-          "title": "Stratovarius",
-          "url": "https://tickets.013.nl/72a019e7617f46bea322c18bfb9f8b1e",
-          "source": "Officiële Stratovarius-website"
-        }
-      ],
+      "official_results": [],
       "songkick_results": [],
       "live_nation_results": [],
       "bandsintown_results": [],
