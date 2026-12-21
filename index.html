@@ -395,6 +395,11 @@ input:focus, select:focus {
 .image-placeholder[hidden] { display: none; }
 
 .card-content { padding: 21px; }
+.card:not(.expanded) .card-content > .event,
+.card:not(.expanded) .card-content > .empty,
+.card:not(.expanded) .card-content > .official-link {
+  display: none;
+}
 .artist-title-row {
   display: flex;
   align-items: center;
