@@ -1769,6 +1769,19 @@ grid.addEventListener("click", event => {
 
   render();
 });
+grid.addEventListener("click", event => {
+  if (event.target.closest("a, button")) return;
+
+  const card = event.target.closest("[data-artist-card]");
+  if (!card) return;
+
+  const artistName = card.dataset.artistCard;
+
+  expandedArtist =
+    expandedArtist === artistName ? null : artistName;
+
+  render();
+});
 searchInput.addEventListener("input", render);
 filterInput.addEventListener("change", render);
 
