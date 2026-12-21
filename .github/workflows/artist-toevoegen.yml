@@ -79,6 +79,7 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import os
           import urllib.request
           import urllib.parse
 
