@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T00:15:34.766805+00:00",
+  "updated": "2026-12-21T07:02:32.442107+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -248,16 +248,7 @@
           "date": "Tue, 24 Nov 2026 18:38:02 GMT"
         }
       ],
-      "official_results": [
-        {
-          "date": "2027-05-14",
-          "venue": "013",
-          "city": "Tilburg",
-          "title": "Stratovarius",
-          "url": "https://tickets.013.nl/72a019e7617f46bea322c18bfb9f8b1e",
-          "source": "Officiële Stratovarius-website"
-        }
-      ],
+      "official_results": [],
       "songkick_results": [],
       "live_nation_results": [],
       "bandsintown_results": [],
@@ -313,14 +304,14 @@
           "date": "Thu, 02 Jul 2026 07:00:00 GMT"
         },
         {
+          "title": "Megasterren kiezen voor concerten op één plek: 'Weinig voordelen voor fans' - NOS",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPclhjYUlIdTdTcnNRN2wwN2FsWWY3ZTFUZ2VxSE45RWwxNHc1eG5VMHRTUGIxdnM5Q1hqaHZHbHBoYVduLWpkWmxyeDRRWUJ2WWd3aEpCeHJqYzlmZV9KUnZvY0swc3lacDNBUDVfZHJqT21rTWN2ZXFqeFNKOFQ1eENJM3liaXBFdDM4YzVjNGdvVnBrbEJYM1o0ZnEzWFZPM2ZJaG5R?oc=5",
+          "date": "Sat, 04 Apr 2026 07:00:00 GMT"
+        },
+        {
           "title": "Bruno Mars kondigt nieuw album én wereldtour aan (en komt dus ook naar Nederland!) - NPO 3FM",
           "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNOEtmNzRzN2xRNUp0QUdHYWdoQ3ZNMGRRLWQxNG1QbWIwc3d4ZGFwMklEV20tVVhzNE8yRExvVmpLN2JzRl9nNUZaaV9rSy1qS3EzRDBkUDhpRnRDWHJzallCN2E2XzluMVFuWVo2Z1pJc0VJRkFSTUYxakRIaVdvR28xdkxYYXlpenJKQjlDbTBZeGIzaURZZXlCSjNRQllaenZfSmwzUXhrMUJmZF9IZDJFcUVJVThMQXVV?oc=5",
           "date": "Thu, 08 Jan 2026 08:00:00 GMT"
-        },
-        {
-          "title": "Lady Gaga zegt concert af door hardnekkige infectie: 'Ben aan het vechten' - Shownieuws",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQa25GNkRRY0tRb251dFlMUERkdGdfUTFLd0JBa3B1T09LdEJpXzVBRVJJeld0cFN1ajFUY3BKNDNIWExMT09tVEMyR0FqcTdCLVlreGFkUmJqRVYtMVlLM1kzVmZRbmFIY05VeDNfekpBUGUwdVlqMFdmN0lvLWZuc1MyZC1LSkR2NWFmU1Zib09tZDlVaUJvX1lIVktoTTl1M2JNSV9JTDJuczN6WlZTRElhOVo5V3Y0YldaWVR3bkVMbk9wWnc?oc=5",
-          "date": "Tue, 07 Apr 2026 07:00:00 GMT"
         }
       ],
       "possible_results": [],
