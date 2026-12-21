@@ -83,6 +83,7 @@ jobs:
           ARTIST: ${{ inputs.artist }}
           TEST_ONLY: ${{ inputs.test_only }}
           UPDATE_EXISTING: ${{ inputs.update_existing }}
+        
         run: |
           python - <<'PY'
           import json
@@ -110,47 +111,58 @@ jobs:
                   url,
                   headers={"User-Agent": "ConcertNederland/1.0"}
               )
-              with urllib.request.urlopen(request, timeout=15) as response:
+              with urllib.request.urlopen(request, timeout=20) as response:
                   return json.loads(response.read())
 
-          try:
-              search_url = (
-                  "https://www.wikidata.org/w/api.php?"
-                  + urllib.parse.urlencode({
-                      "action": "wbsearchentities",
-                      "search": name,
-                      "language": "en",
-                      "format": "json"
-                  })
-              )
+          for artist in targets:
+              name = artist["name"]
+              print(f"\n--- {name} ---")
 
-              results = api(search_url).get("search", [])
-              match = None
-
-              for item in results:
-                  if item["label"].casefold() != name.casefold():
-                      continue
-
-                  candidate_url = (
+              try:
+                  search_url = (
                       "https://www.wikidata.org/w/api.php?"
                       + urllib.parse.urlencode({
-                          "action": "wbgetentities",
-                          "ids": item["id"],
-                          "props": "claims",
+                          "action": "wbsearchentities",
+                          "search": name,
+                          "language": "en",
                           "format": "json"
                       })
                   )
 
-                  candidate = api(candidate_url)["entities"][item["id"]]
-                  instances = candidate.get("claims", {}).get("P31", [])
+                  results = api(search_url).get("search", [])
+                  match = None
+                  entity = None
 
-                  if any(
-                      claim.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id") == "Q215380"
-                      for claim in instances
-                  ):
-                      match = item
-                      break
-              if match:
+                  for item in results:
+                      if item["label"].casefold() != name.casefold():
+                          continue
+
+                      candidate_url = (
+                          "https://www.wikidata.org/w/api.php?"
+                          + urllib.parse.urlencode({
+                              "action": "wbgetentities",
+                              "ids": item["id"],
+                              "props": "claims",
+                              "format": "json"
+                          })
+                      )
+
+                      candidate = api(candidate_url)["entities"][item["id"]]
+                      instances = candidate.get("claims", {}).get("P31", [])
+
+                      valid_types = ("Q215380", "Q5")
+
+                      if any(
+                          claim.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("id") in valid_types
+                          for claim in instances
+                      ):
+                          match = item
+                          break
+
+                  if not match:
+                      print("Geen betrouwbare match gevonden.")
+                      continue
+
                   entity_url = (
                       "https://www.wikidata.org/w/api.php?"
                       + urllib.parse.urlencode({
@@ -168,8 +180,13 @@ jobs:
                   claims = entity.get("claims", {}).get("P136", [])
 
                   for claim in claims[:5]:
-                      genre_id = claim["mainsnak"]["datavalue"]["value"]["id"]
-                      genre_data = api(
+                      value = claim.get("mainsnak", {}).get("datavalue", {}).get("value", {})
+                      genre_id = value.get("id")
+
+                      if not genre_id:
+                          continue
+
+                      genre_url = (
                           "https://www.wikidata.org/w/api.php?"
                           + urllib.parse.urlencode({
                               "action": "wbgetentities",
@@ -178,40 +195,71 @@ jobs:
                               "languages": "nl|en",
                               "format": "json"
                           })
-                      )["entities"][genre_id]
+                      )
 
+                      genre_data = api(genre_url)["entities"][genre_id]
                       labels = genre_data.get("labels", {})
-                      genres["nl"] = genres.get("nl") or labels.get("nl", {}).get("value")
-                      genres["en"] = genres.get("en") or labels.get("en", {}).get("value")
+
+                      for lang in ["nl", "en"]:
+                          label = labels.get(lang, {}).get("value")
+                          if label and not genres.get(lang):
+                              genres[lang] = label
 
                   bio = {}
 
                   for lang in ["nl", "en"]:
                       site = entity.get("sitelinks", {}).get(lang + "wiki")
-                      if site:
-                          title = urllib.parse.quote(site["title"].replace(" ", "_"))
-                          summary = api(
-                              f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{title}"
-                          )
-                          bio[lang] = summary.get("extract", "")
+                      if not site:
+                          continue
 
-                  artist["bio"] = bio
-                  artist["genre"] = genres
+                      title = urllib.parse.quote(site["title"].replace(" ", "_"))
+                      summary = api(
+                          f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{title}"
+                      )
+                      extract = summary.get("extract", "")
+
+                      if extract:
+                          bio[lang] = extract
+
+                  old_bio = artist.get("bio", {})
+                  if not isinstance(old_bio, dict):
+                      old_bio = {}
+
+                  old_genre = artist.get("genre", {})
+                  if not isinstance(old_genre, dict):
+                      old_genre = {}
+
+                  for lang, value in bio.items():
+                      if not old_bio.get(lang):
+                          old_bio[lang] = value
+
+                  for lang, value in genres.items():
+                      if not old_genre.get(lang):
+                          old_genre[lang] = value
+
+                  if old_bio:
+                      artist["bio"] = old_bio
+
+                  if old_genre:
+                      artist["genre"] = old_genre
+
                   print(f"Match: {match['label']} ({match['id']})")
                   print(f"Genres: {genres}")
-                  print(f"Biografie NL: {bio.get('nl', '')}")
-                  print(f"Biografie EN: {bio.get('en', '')}")
-                  print("Biografie en genre opgehaald.")
-              else:
-                  print("Geen betrouwbare Wikidata-match gevonden.")
+                  print(f"Biografie beschikbaar in: {', '.join(bio.keys()) or 'geen taal'}")
 
-          except Exception as error:
-              print(f"Informatie kon niet worden opgehaald: {error}")
+              except Exception as error:
+                  print(f"Fout bij {name}: {error}")
 
-          with open(path, "w", encoding="utf-8") as f:
-              json.dump(artists, f, ensure_ascii=False, indent=2)
-              f.write("\n")
+          if not test_only:
+              with open(path, "w", encoding="utf-8") as f:
+                  json.dump(artists, f, ensure_ascii=False, indent=2)
+                  f.write("\n")
+
+              print("\nArtiestenbestand bijgewerkt.")
+          else:
+              print("\nTestmodus: er zijn geen bestanden gewijzigd.")
           PY
+
       - name: Wijziging opslaan
         if: ${{ inputs.test_only == false }}
         run: |
