@@ -138,7 +138,7 @@ jobs:
           for artist in targets:
               name = artist["name"]
               print(f"\n--- {name} ---")
-                            if name.strip().casefold() == "hanabie.".casefold():
+              if name.strip().casefold() == "hanabie.".casefold():
                   artist["genre"] = {
                       "nl": "Harajuku-core",
                       "en": "Harajuku-core"
