@@ -67,7 +67,106 @@ jobs:
 
           print(f"{name} is toegevoegd.")
           PY
+      - name: Biografie en genre ophalen
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+          import urllib.parse
 
+          path = "artists.json"
+
+          with open(path, encoding="utf-8") as f:
+              artists = json.load(f)
+
+          artist = artists[-1]
+          name = artist["name"]
+
+          def api(url):
+              request = urllib.request.Request(
+                  url,
+                  headers={"User-Agent": "ConcertNederland/1.0"}
+              )
+              with urllib.request.urlopen(request, timeout=15) as response:
+                  return json.loads(response.read())
+
+          try:
+              search_url = (
+                  "https://www.wikidata.org/w/api.php?"
+                  + urllib.parse.urlencode({
+                      "action": "wbsearchentities",
+                      "search": name,
+                      "language": "en",
+                      "format": "json"
+                  })
+              )
+
+              results = api(search_url).get("search", [])
+              match = next(
+                  (item for item in results
+                   if item["label"].casefold() == name.casefold()),
+                  None
+              )
+
+              if match:
+                  entity_url = (
+                      "https://www.wikidata.org/w/api.php?"
+                      + urllib.parse.urlencode({
+                          "action": "wbgetentities",
+                          "ids": match["id"],
+                          "props": "labels|claims|sitelinks",
+                          "languages": "nl|en",
+                          "format": "json"
+                      })
+                  )
+
+                  entity = api(entity_url)["entities"][match["id"]]
+
+                  genres = {}
+                  claims = entity.get("claims", {}).get("P136", [])
+
+                  for claim in claims[:5]:
+                      genre_id = claim["mainsnak"]["datavalue"]["value"]["id"]
+                      genre_data = api(
+                          "https://www.wikidata.org/w/api.php?"
+                          + urllib.parse.urlencode({
+                              "action": "wbgetentities",
+                              "ids": genre_id,
+                              "props": "labels",
+                              "languages": "nl|en",
+                              "format": "json"
+                          })
+                      )["entities"][genre_id]
+
+                      labels = genre_data.get("labels", {})
+                      genres["nl"] = genres.get("nl") or labels.get("nl", {}).get("value")
+                      genres["en"] = genres.get("en") or labels.get("en", {}).get("value")
+
+                  bio = {}
+
+                  for lang in ["nl", "en"]:
+                      site = entity.get("sitelinks", {}).get(lang + "wiki")
+                      if site:
+                          title = urllib.parse.quote(site["title"].replace(" ", "_"))
+                          summary = api(
+                              f"https://{lang}.wikipedia.org/api/rest_v1/page/summary/{title}"
+                          )
+                          bio[lang] = summary.get("extract", "")
+
+                  artist["bio"] = bio
+                  artist["genre"] = genres
+
+                  print("Biografie en genre opgehaald.")
+              else:
+                  print("Geen betrouwbare Wikidata-match gevonden.")
+
+          except Exception as error:
+              print(f"Informatie kon niet worden opgehaald: {error}")
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(artists, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
       - name: Wijziging opslaan
         run: |
           git config user.name "github-actions[bot]"
