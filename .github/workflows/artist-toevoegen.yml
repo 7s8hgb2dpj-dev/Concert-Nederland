@@ -6,11 +6,11 @@ on:
     inputs:
       artist:
         description: Naam van de artiest
-        required: true
+        required: false
         type: string
       official:
         description: Officiële website (verplicht)
-        required: true
+        required: false
         type: string
       update_existing:
         description: Bestaande artiesten bijwerken
