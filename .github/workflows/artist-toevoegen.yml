@@ -151,7 +151,6 @@ jobs:
                   match = None
                   entity = None
 
-                  for item in results:
                   normalize = lambda value: re.sub(r"[^a-z0-9]", "", value.casefold())
 
                   for item in results:
