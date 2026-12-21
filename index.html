@@ -1780,8 +1780,13 @@ grid.addEventListener("click", event => {
   render();
 });
 grid.addEventListener("click", event => {
-  if (event.target.closest("a, button")) return;
+  if (event.target.closest(".collapse-card-button")) {
+    expandedArtist = null;
+    render();
+    return;
+  }
 
+  if (event.target.closest("a, button")) return;
   const card = event.target.closest("[data-artist-card]");
   if (!card) return;
 
