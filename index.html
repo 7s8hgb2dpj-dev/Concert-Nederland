@@ -1037,8 +1037,10 @@ function dateLabel(value) {
     year: "numeric"
   });
 }
+
 function renderUpcomingConcerts() {
   const container = document.getElementById("upcomingConcerts");
+  const t = translations[currentLanguage] || translations.nl;
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -1050,22 +1052,22 @@ function renderUpcomingConcerts() {
     ...event,
     artist: artist.name
   })))
-  .filter(event => {
-    if (!event.date) return false;
+    .filter(event => {
+      if (!event.date) return false;
 
-    const date = new Date(event.date + "T12:00:00");
-    return !Number.isNaN(date.getTime()) && date >= today;
-  })
-.sort((a, b) => a.date.localeCompare(b.date));
+      const date = new Date(event.date + "T12:00:00");
+      return !Number.isNaN(date.getTime()) && date >= today;
+    })
+    .sort((a, b) => a.date.localeCompare(b.date));
 
-const badge = document.getElementById("confirmedConcertBadge");
-if (badge) badge.textContent = upcoming.length;
-if (!container) return;
+  const badge = document.getElementById("confirmedConcertBadge");
+  if (badge) badge.textContent = upcoming.length;
+  if (!container) return;
 
-if (!upcoming.length) {
+  if (!upcoming.length) {
     container.innerHTML = `
       <div class="no-results">
-        Nog geen aankomende bevestigde concerten gevonden.
+        ${t.noConfirmedUpcoming}
       </div>
     `;
     return;
@@ -1074,25 +1076,37 @@ if (!upcoming.length) {
   container.innerHTML = upcoming.map(event => {
     const link = safeUrl(event.url);
 
+    const eventDate = new Date(event.date + "T12:00:00");
+    const daysUntil = Math.ceil(
+      (eventDate - today) / 86400000
+    );
+
+    const countdown = daysUntil === 0
+      ? t.today
+      : daysUntil === 1
+        ? t.tomorrow
+        : t.days.replace("{days}", daysUntil);
+
     return `
       <article class="event">
         <span class="event-label confirmed">
-          ✓ ${currentLanguage === "en" ? "OFFICIALLY CONFIRMED" : "OFFICIEEL BEVESTIGD"}
+          ${t.confirmedStatus}
         </span>
         <p style="color:#6ee7b7;font-weight:700;font-size:13px;">
-        ⏳ ${countdown}
+          ⏳ ${countdown}
         </p>
         <p>📅 ${esc(dateLabel(event.date))}</p>
         <p>📍 ${esc(event.venue || "")}, ${esc(event.city || "")}</p>
         ${
           link
-            ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${currentLanguage === "en" ? "View concert →" : "Bekijk concert →"}</a>`
+            ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${t.viewConcert}</a>`
             : ""
         }
       </article>
     `;
   }).join("");
 }
+
 /* Artiestenafbeeldingen ophalen */
 function renderNextConcert() {
   const section = document.getElementById("nextConcert");
