@@ -140,14 +140,13 @@ jobs:
               print(f"\n--- {name} ---")
 
               try:
-                  wiki_url = (
-                      "https://en.wikipedia.org/w/api.php?"
+                 search_url = (
+                      "https://www.wikidata.org/w/api.php?"
                       + urllib.parse.urlencode({
-                          "action": "query",
-                          "prop": "pageprops",
-                          "ppprop": "wikibase_item",
-                          "redirects": 1,
-                          "titles": name,
+                          "action": "wbsearchentities",
+                          "search": name,
+                          "language": "en",
+                          "limit": "50",
                           "format": "json"
                       })
                   )
