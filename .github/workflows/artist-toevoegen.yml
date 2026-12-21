@@ -189,11 +189,11 @@ jobs:
 
                   artist["bio"] = bio
                   artist["genre"] = genres
-                  print(f"Match: {match['label']} ({match['id']})")
+                   print(f"Match: {match['label']} ({match['id']})")
                    print(f"Genres: {genres}")
                    print(f"Biografie NL: {bio.get('nl', '')}")
                    print(f"Biografie EN: {bio.get('en', '')}")
-                  print("Biografie en genre opgehaald.")
+                   print("Biografie en genre opgehaald.")
               else:
                   print("Geen betrouwbare Wikidata-match gevonden.")
 
