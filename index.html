@@ -1928,7 +1928,7 @@ if (browserUpdated) {
       translations[currentLanguage].lastChecked + " " +
       (
         Number.isNaN(updated.getTime())
-          ? "datum onbekend"
+          ? translations[currentLanguage].unknownDate
           : updated.toLocaleString(currentLanguage === "en" ? "en-GB" : "nl-NL")
       );
 
