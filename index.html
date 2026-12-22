@@ -1558,7 +1558,7 @@ function render() {
               <p>📅 ${esc(dateLabel(event.date))}</p>
               <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
               ${safeUrl(event.url)
-                ? `<a href="${esc(safeUrl(event.url))}" target="_blank" rel="noopener noreferrer">${t.tickets}</a>`a
+                ? `<a href="${esc(safeUrl(event.url))}" target="_blank" rel="noopener noreferrer">${t.tickets}</a>`
                 : ""}
             `).join("")}
           </div>
