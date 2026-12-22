@@ -1383,7 +1383,11 @@ function render() {
     ];
 
     return `
-      <article class="card ${expandedArtist === artist.name ? "expanded" : ""}" data-artist-card="${esc(artist.name)}" style="display:flex;align-items:center;gap:12px;padding:12px;">
+      <article
+        class="card ${expandedArtist === artist.name ? "expanded" : ""}"
+        data-artist-card="${esc(artist.name)}"
+        style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px;"
+      >
         ${
           image
             ? `<img
@@ -1393,26 +1397,28 @@ function render() {
                >`
             : ""
         }
-        <div class="card-content" style="flex:1;">
+
+        <div class="card-content" style="flex:1;min-width:0;">
           <h3>${esc(artist.name)}</h3>
           <p>${t.autoFollowed}</p>
           <p class="artist-info-hint">${t.tapForBio}</p>
-          ${expandedArtist === artist.name ? `
-                        <div class="artist-bio">
-              <span class="genre-label">
-                ${esc(artist.genre?.[currentLanguage] || artist.genre?.nl || artist.genre?.en || t.unknownGenre)}
-              </span>
-
-              <p class="bio-text">
-                ${esc(artist.bio?.[currentLanguage] || artist.bio?.nl || artist.bio?.en || "")}
-              </p>
-
-              <button class="collapse-card-button" type="button">
-                ${t.lessInfo}
-              </button>
-            </div>
-          ` : ""}
         </div>
+
+        ${expandedArtist === artist.name ? `
+          <div class="artist-bio" style="flex:0 0 100%;">
+            <span class="genre-label">
+              ${esc(artist.genre?.[currentLanguage] || artist.genre?.nl || artist.genre?.en || t.unknownGenre)}
+            </span>
+
+            <p class="bio-text">
+              ${esc(artist.bio?.[currentLanguage] || artist.bio?.nl || artist.bio?.en || "")}
+            </p>
+
+            <button class="collapse-card-button" type="button">
+              ${t.lessInfo}
+            </button>
+          </div>
+        ` : ""}
       </article>
     `;
   }).join("");
