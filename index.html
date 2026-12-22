@@ -1383,7 +1383,7 @@ function render() {
     ];
 
     return `
-      <article class="card ${expandedArtist === artist.name ? "expanded" : ""}" data-artist-card="${esc(artist.name)}" style="display:flex;align-items:flex-start;gap:12px;padding:12px;">
+      <article class="card ${expandedArtist === artist.name ? "expanded" : ""}" data-artist-card="${esc(artist.name)}" style="display:flex;align-items:center;gap:12px;padding:12px;">
         ${
           image
             ? `<img
