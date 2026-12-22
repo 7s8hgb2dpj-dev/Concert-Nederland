@@ -2088,7 +2088,8 @@ function applyLanguage() {
   stats[1].textContent = t.found;
   stats[2].textContent = t.confirmedLabel;
 
-  document.querySelector(".section-heading h2").textContent = t.artists;
+  document.querySelector(".section-heading h2").textContent =
+    showArtistsOnly ? t.artists : t.concertsHeading;
   document.querySelector("#notificationPanel h2").textContent = t.notifications;
   document.getElementById("notificationButton").setAttribute(
   "aria-label",
