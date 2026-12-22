@@ -1414,7 +1414,17 @@ function render() {
               ${esc(artist.bio?.[currentLanguage] || artist.bio?.nl || artist.bio?.en || "")}
             </p>
 
-            <button class="collapse-card-button" type="button">
+            ${artist.official ? `
+              <p>
+                <a
+                  href="${esc(artist.official)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ${t.official}
+                </a>
+              </p>
+            ` : ""}
               ${t.lessInfo}
             </button>
           </div>
