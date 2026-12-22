@@ -1414,26 +1414,29 @@ function render() {
               ${esc(artist.bio?.[currentLanguage] || artist.bio?.nl || artist.bio?.en || "")}
             </p>
 
-            ${artist.official ? `
-              <p>
+            <div class="artist-links">
+              ${artist.official ? `
                 <a
+                  class="artist-link"
                   href="${esc(artist.official)}"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  ${t.official}
+                  <span>🌐</span>
+                  <span>${currentLanguage === "nl" ? "Website" : "Website"}</span>
                 </a>
-              </p>
-            ` : ""}
-            <p>
+              ` : ""}
+
               <a
+                class="artist-link"
                 href="${esc(artist.spotify || `https://open.spotify.com/search/${encodeURIComponent(artist.name)}`)}"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                🎵 ${currentLanguage === "nl" ? "Beluister op Spotify ↗" : "Listen on Spotify ↗"}
+                <span>🎵</span>
+                <span>Spotify</span>
               </a>
-            </p>
+            </div>
             <button class="collapse-card-button" type="button">
               ${t.lessInfo}
             </button>
