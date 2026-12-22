@@ -134,7 +134,7 @@ jobs:
                           raise
                       time.sleep(5 * (attempt + 1))
               raise RuntimeError("API bleef onbereikbaar na meerdere pogingen.")
-        def find_spotify(name):
+          def find_spotify(name):
               search_url = (
                   "https://musicbrainz.org/ws/2/artist/?"
                   + urllib.parse.urlencode({
