@@ -203,6 +203,16 @@ jobs:
               return html.unescape(translated)
           for artist in targets:
               name = artist["name"]
+              try:
+                  spotify_url = find_spotify(name)
+
+                  if spotify_url:
+                      artist["spotify"] = spotify_url
+                      print(f"Spotify-profiel gevonden: {spotify_url}")
+                  else:
+                      print("Geen exact Spotify-profiel gevonden.")
+              except Exception as error:
+                  print(f"Spotify zoeken mislukt: {error}")
               print(f"\n--- {name} ---")
               if name.strip().casefold() == "hanabie.".casefold():
                   artist["genre"] = {
