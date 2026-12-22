@@ -1909,6 +1909,7 @@ async function laadConcerten() {
 
       return {
         ...artist,
+        spotify: info?.spotify || artist.spotify,
         bio: info?.bio || artist.bio,
         genre: info?.genre || artist.genre
       };
