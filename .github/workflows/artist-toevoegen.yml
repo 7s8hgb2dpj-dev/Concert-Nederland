@@ -134,7 +134,7 @@ jobs:
                           raise
                       time.sleep(5 * (attempt + 1))
               raise RuntimeError("API bleef onbereikbaar na meerdere pogingen.")
-          def find_spotify(name):
+            def find_spotify(name):
               search_url = (
                   "https://musicbrainz.org/ws/2/artist/?"
                   + urllib.parse.urlencode({
@@ -168,7 +168,18 @@ jobs:
                   for relation in details.get("relations", []):
                       url = relation.get("url", {}).get("resource", "")
 
-                      if "open.spotify.com/artist/" in url:
+                      if "open.spotify.com/artist/" not in url:
+                          continue
+
+                      verify_url = (
+                          "https://open.spotify.com/oembed?"
+                          + urllib.parse.urlencode({"url": url})
+                      )
+
+                      verification = api(verify_url)
+                      spotify_name = verification.get("title", "")
+
+                      if spotify_name.casefold() == name.casefold():
                           return url
 
               return None
