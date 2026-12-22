@@ -1639,7 +1639,7 @@ function render() {
   <button
     class="favorite-artist-button"
     data-favorite-artist="${esc(artist.name)}"
-    aria-label="Favoriet"
+    aria-label="${t.favourite}"
   >
     ${favoriteArtists.includes(artist.name) ? "★" : "☆"}
   </button>
