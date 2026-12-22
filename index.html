@@ -1655,12 +1655,7 @@ function render() {
         : t.noConcert
   }
 </span>
-${expandedArtist === artist.name && (artist.bio || artist.genre) ? `
-  <div class="artist-bio">
-    ${artist.genre?.[currentLanguage] || artist.genre?.nl || artist.genre?.en ? `<p><strong>${t.genre}</strong> ${esc(artist.genre?.[currentLanguage] || artist.genre?.nl || artist.genre?.en)}</p>` : ""}
-    ${artist.bio?.[currentLanguage] || artist.bio?.nl || artist.bio?.en ? `<p>${esc(artist.bio?.[currentLanguage] || artist.bio?.nl || artist.bio?.en)}</p>` : ""}
-  </div>
-` : ""}
+
           ${eventMarkup}
           ${mode === "abroad" ? nearbyEventMarkup : ""}
           ${songkickMarkup}
