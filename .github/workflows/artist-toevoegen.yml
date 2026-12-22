@@ -335,6 +335,17 @@ jobs:
                       if not old_bio.get(lang):
                           old_bio[lang] = value
 
+                  for source, target in [("nl", "en"), ("en", "nl")]:
+                      if old_bio.get(source) and not old_bio.get(target):
+                          try:
+                              old_bio[target] = translate_bio(
+                                  old_bio[source],
+                                  target
+                              )
+                              print(f"Biografie automatisch vertaald naar {target}.")
+                          except Exception as error:
+                              print(f"Vertaling naar {target} mislukt: {error}")
+
                   for lang, value in genres.items():
                       if not old_genre.get(lang):
                           old_genre[lang] = value
