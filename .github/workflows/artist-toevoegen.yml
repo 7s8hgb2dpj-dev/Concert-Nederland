@@ -134,7 +134,27 @@ jobs:
                           raise
                       time.sleep(5 * (attempt + 1))
               raise RuntimeError("API bleef onbereikbaar na meerdere pogingen.")
+          def translate_bio(text, target_language):
+              params = urllib.parse.urlencode({
+                  "client": "gtx",
+                  "sl": "auto",
+                  "tl": target_language,
+                  "dt": "t",
+                  "q": text
+              })
 
+              url = (
+                  "https://translate.googleapis.com/translate_a/single?"
+                  + params
+              )
+
+              result = api(url)
+
+              return "".join(
+                  part[0]
+                  for part in result[0]
+                  if part and part[0]
+              )
           for artist in targets:
               name = artist["name"]
               print(f"\n--- {name} ---")
