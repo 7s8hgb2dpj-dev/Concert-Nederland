@@ -135,26 +135,34 @@ jobs:
                       time.sleep(5 * (attempt + 1))
               raise RuntimeError("API bleef onbereikbaar na meerdere pogingen.")
           def translate_bio(text, target_language):
+              import html
+
+              source_language = "en" if target_language == "nl" else "nl"
+
               params = urllib.parse.urlencode({
-                  "client": "gtx",
-                  "sl": "auto",
-                  "tl": target_language,
-                  "dt": "t",
-                  "q": text
+                  "q": text,
+                  "langpair": f"{source_language}|{target_language}"
               })
 
               url = (
-                  "https://translate.googleapis.com/translate_a/single?"
+                  "https://api.mymemory.translated.net/get?"
                   + params
               )
 
-              result = api(url)
-
-              return "".join(
-                  part[0]
-                  for part in result[0]
-                  if part and part[0]
+              request = urllib.request.Request(
+                  url,
+                  headers={"User-Agent": "ConcertNederland/1.0"}
               )
+
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  result = json.loads(response.read())
+
+              translated = result.get("responseData", {}).get("translatedText", "")
+
+              if not translated or result.get("responseStatus") != 200:
+                  raise RuntimeError("Alternatieve vertaling is niet beschikbaar.")
+
+              return html.unescape(translated)
           for artist in targets:
               name = artist["name"]
               print(f"\n--- {name} ---")
