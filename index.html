@@ -1943,7 +1943,7 @@ if (browserUpdated) {
 
   grid.innerHTML = `
     <div class="no-results">
-      Er ging iets mis.
+      ${translations[currentLanguage].loadError}
       <br>
       Technische fout: ${esc(error?.message || String(error))}
     </div>
