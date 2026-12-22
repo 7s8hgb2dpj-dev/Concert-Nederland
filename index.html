@@ -1610,7 +1610,7 @@ function render() {
 
       return `
         <div class="event rumour">
-          <span class="event-label rumour">⚠ GERUCHT – NIET BEVESTIGD</span>
+          <span class="event-label rumour">${t.rumourLabel}</span>
           <h4>${esc(article.title)}</h4>
 
           ${
@@ -1619,7 +1619,7 @@ function render() {
                 <a href="${esc(source)}"
                    target="_blank"
                    rel="noopener noreferrer">
-                  Bron van het gerucht ↗
+                  ${t.rumourSource}
                 </a>
               `
               : ""
