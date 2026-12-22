@@ -1425,16 +1425,17 @@ function render() {
                 </a>
               </p>
             ` : ""}
-            <p>
-              <a
-                href="https://open.spotify.com/search/${encodeURIComponent(artist.name)}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                🎵 ${currentLanguage === "nl" ? "Beluister op Spotify ↗" : "Listen on Spotify ↗"}
-              </a>
-            </p>
-
+            ${artist.spotify ? `
+              <p>
+                <a
+                  href="${esc(artist.spotify)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  🎵 ${currentLanguage === "nl" ? "Beluister op Spotify ↗" : "Listen on Spotify ↗"}
+                </a>
+              </p>
+            ` : ""}
             <button class="collapse-card-button" type="button">
               ${t.lessInfo}
             </button>
