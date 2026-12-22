@@ -2016,7 +2016,10 @@ document.getElementById("artistsTab").addEventListener("click", () => {
 
 document.getElementById("artistsTab").textContent =
   showArtistsOnly ? translations[currentLanguage].concertsTab : translations[currentLanguage].artistsTab;
-
+document.querySelector(".section-heading h2").textContent =
+  showArtistsOnly
+    ? translations[currentLanguage].artists
+    : translations[currentLanguage].concertsHeading;
   render();
 });
 grid.addEventListener("click", event => {
