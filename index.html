@@ -1954,7 +1954,7 @@ if (browserUpdated) {
   if (upcomingContainer) {
     upcomingContainer.innerHTML = `
       <div class="no-results">
-        Aankomende concerten konden niet worden geladen.
+        ${translations[currentLanguage].upcomingError}
         <br>
         Technische fout: ${esc(error?.message || String(error))}
       </div>
