@@ -134,6 +134,29 @@ jobs:
                           raise
                       time.sleep(5 * (attempt + 1))
               raise RuntimeError("API bleef onbereikbaar na meerdere pogingen.")
+          def find_spotify(name):
+              search_url = (
+                  "https://musicbrainz.org/ws/2/artist/?"
+                  + urllib.parse.urlencode({
+                      "query": f'artist:"{name}"',
+                      "fmt": "json",
+                      "limit": 10
+                  })
+              )
+
+              results = api(search_url).get("artists", [])
+
+              for result in results:
+                  if result.get("name", "").casefold() == name.casefold():
+                      relations = result.get("relations", [])
+
+                      for relation in relations:
+                          url = relation.get("url", {}).get("resource", "")
+
+                          if "open.spotify.com/artist/" in url:
+                              return url
+
+              return None
           def translate_bio(text, target_language):
               import html
 
