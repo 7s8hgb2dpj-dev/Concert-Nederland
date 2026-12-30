@@ -1287,6 +1287,7 @@ function renderMonthAgenda() {
     if (!months[month]) months[month] = [];
     months[month].push(event);
   });
+  const firstMonth = Object.keys(months)[0];
 
   container.innerHTML = Object.entries(months).map(([month, items]) => {
     const date = new Date(month + "-01T12:00:00");
@@ -1296,7 +1297,7 @@ function renderMonthAgenda() {
     );
 
     return `
-      <details class="event">
+      <details class="event" ${month === firstMonth ? "open" : ""}>
         <summary class="month-agenda-heading">
           <strong class="month-agenda-title">${title}</strong>
           <span class="month-agenda-count">
