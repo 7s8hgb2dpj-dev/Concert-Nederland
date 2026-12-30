@@ -563,17 +563,9 @@ def unique_events(events):
         if existing is None:
             unique[key] = event
         else:
-            existing_score = sum(
-                bool(existing.get(field))
-                for field in ("url", "title", "source")
-            )
-            new_score = sum(
-                bool(event.get(field))
-                for field in ("url", "title", "source")
-            )
-
-            if new_score > existing_score:
-                unique[key] = event
+            for field, value in event.items():
+                if value and not existing.get(field):
+                    existing[field] = value
     return list(unique.values())
 
 
