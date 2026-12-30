@@ -970,25 +970,25 @@ def main():
                 event_date = datetime.strptime(
                     event["date"], "%Y-%m-%d"
                 )
-    month_names = {
-    1: ("January", "januari"),
-    2: ("February", "februari"),
-    3: ("March", "maart"),
-    4: ("April", "april"),
-    5: ("May", "mei"),
-    6: ("June", "juni"),
-    7: ("July", "juli"),
-    8: ("August", "augustus"),
-    9: ("September", "september"),
-    10: ("October", "oktober"),
-    11: ("November", "november"),
-    12: ("December", "december")
-}
+                month_names = {
+                    1: ("January", "januari"),
+                    2: ("February", "februari"),
+                    3: ("March", "maart"),
+                    4: ("April", "april"),
+                    5: ("May", "mei"),
+                    6: ("June", "juni"),
+                    7: ("July", "juli"),
+                    8: ("August", "augustus"),
+                    9: ("September", "september"),
+                    10: ("October", "oktober"),
+                    11: ("November", "november"),
+                    12: ("December", "december")
+                }
 
-date_markers = [
-    f"{event_date.day} {month}".lower()
-    for month in month_names[event_date.month]
-]
+                date_markers = [
+                    f"{event_date.day} {month}".lower()
+                    for month in month_names[event_date.month]
+                ]
 
                 locations = [
                     event.get("city", "").lower(),
