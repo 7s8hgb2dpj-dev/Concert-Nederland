@@ -23,8 +23,7 @@ ARTISTS = {
 # op gestructureerde concertgegevens (schema.org JSON-LD).
 OFFICIAL_EVENT_PAGES = {
     "Icon for Hire": "https://iconforhire.net/",
-    "Lindsey Stirling": "https://www.lindseystirling.com/tour/",
-    "Lily Allen": "https://www.lilyallenmusic.com/tour/",
+    "Lindsey Stirling": "https://www.lindseystirling.com/    "Lily Allen": "https://lilyallenmusic.com/tour/",
     "Shakira": "https://www.shakira.com/tour-hub/",
     "Ado": "https://www.universal-music.co.jp/ado/news/cat/live/",
     "Stratovarius": "https://stratovarius.com/live",
