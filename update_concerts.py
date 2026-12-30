@@ -558,7 +558,22 @@ def unique_events(events):
             event.get("venue", "").strip().lower(),
             event.get("city", "").strip().lower()
         )
-        unique[key] = event
+        existing = unique.get(key)
+
+        if existing is None:
+            unique[key] = event
+        else:
+            existing_score = sum(
+                bool(existing.get(field))
+                for field in ("url", "title", "source")
+            )
+            new_score = sum(
+                bool(event.get(field))
+                for field in ("url", "title", "source")
+            )
+
+            if new_score > existing_score:
+                unique[key] = event
     return list(unique.values())
 
 
