@@ -325,11 +325,19 @@ def discover_official_event_pages(official_url):
 def official_event_search(artist, country_check=is_netherlands):
     # Bestaande handmatige koppelingen blijven leidend.
     # Nieuwe artiesten krijgen automatische pagina-ontdekking.
-    page_urls = (
-        [OFFICIAL_EVENT_PAGES[artist]]
-        if artist in OFFICIAL_EVENT_PAGES
-        else discover_official_event_pages(ARTISTS.get(artist, ""))
-    )
+    if artist in OFFICIAL_EVENT_PAGES:
+        page_urls = [OFFICIAL_EVENT_PAGES[artist]]
+    else:
+        official_url = ARTISTS.get(artist, "")
+
+        if not official_url:
+            print(
+                f"{artist} heeft geen officiële website ingesteld; "
+                "officiële controle overgeslagen."
+            )
+            return []
+
+        page_urls = discover_official_event_pages(official_url)
 
     if not page_urls:
         print(
