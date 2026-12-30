@@ -581,7 +581,24 @@ select:focus {
   background: #6ee7b715;
   border-color: #6ee7b738;
 }
+.month-agenda-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
 
+.month-agenda-title {
+  text-transform: capitalize;
+}
+
+.month-agenda-count {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
 .event {
   margin-top: 16px;
   padding: 15px;
