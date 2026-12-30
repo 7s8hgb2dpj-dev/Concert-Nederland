@@ -327,8 +327,10 @@ def discover_official_event_pages(official_url):
 
         score = sum(1 for word in keywords if word in searchable)
 
-        if score and target not in seen:
-            seen.add(target)
+        normalized_target = normalize_url(target)
+
+        if score and normalized_target not in seen:
+            seen.add(normalized_target)
             candidates.append((score, target))
 
     candidates.sort(key=lambda item: item[0], reverse=True)
