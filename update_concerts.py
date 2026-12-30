@@ -294,7 +294,18 @@ def discover_official_event_pages(official_url):
     )
 
     candidates = [(0, official_url)]
-    seen = {official_url}
+    def normalize_url(url):
+        parsed = urllib.parse.urlparse(url)
+        return urllib.parse.urlunparse((
+            parsed.scheme.lower(),
+            parsed.netloc.lower(),
+            parsed.path.rstrip("/") or "/",
+            parsed.params,
+            parsed.query,
+            ""
+        ))
+
+    seen = {normalize_url(official_url)}
 
     for link in parser.links:
         target = link.get("url", "")
