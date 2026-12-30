@@ -553,11 +553,11 @@ def live_nation_search(artist, country_check=is_netherlands):
 def unique_events(events):
     unique = {}
     for event in events:
-        key = (
-            event.get("date"),
-            " ".join(event.get("venue", "").split()).casefold(),
-            " ".join(event.get("city", "").split()).casefold()
-        )
+        event_date = str(event.get("date", ""))[:10]
+        venue = " ".join(str(event.get("venue", "")).split()).casefold()
+        city = " ".join(str(event.get("city", "")).split()).casefold()
+
+        key = (event_date, venue, city)
         existing = unique.get(key)
 
         if existing is None:
