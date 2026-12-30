@@ -332,6 +332,10 @@ def official_event_search(artist, country_check=is_netherlands):
     )
 
     if not page_urls:
+        print(
+            f"{artist} geen officiële tour- of livepagina gevonden; "
+            "deze bron levert geen concertresultaten."
+        )
         return []
 
     events = []
