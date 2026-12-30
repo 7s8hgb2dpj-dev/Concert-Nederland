@@ -996,7 +996,7 @@ def main():
                 ]
 
                 if (
-                    date_marker in title
+                    any(marker in title for marker in date_markers)
                     and any(
                         location and location in title
                         for location in locations
