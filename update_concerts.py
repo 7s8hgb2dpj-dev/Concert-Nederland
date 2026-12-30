@@ -444,6 +444,12 @@ def songkick_search(artist, country_check=is_netherlands):
         except (ValueError, TypeError):
             continue
 
+    if not events:
+        print(
+            f"{artist} officiële pagina's bereikbaar, maar geen passende "
+            "concertgegevens gevonden."
+        )
+
     return unique_events(events)
 
 def bandsintown_search(artist, country_check=is_netherlands):
