@@ -553,7 +553,12 @@ def live_nation_search(artist, country_check=is_netherlands):
 def unique_events(events):
     unique = {}
     for event in events:
-        event_date = str(event.get("date", ""))[:10]
+        try:
+            event_date = date.fromisoformat(
+                str(event.get("date", ""))[:10]
+            ).isoformat()
+        except ValueError:
+            continue
         venue = " ".join(str(event.get("venue", "")).split()).casefold()
         city = " ".join(str(event.get("city", "")).split()).casefold()
 
