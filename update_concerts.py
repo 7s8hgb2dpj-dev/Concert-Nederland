@@ -215,7 +215,7 @@ def collect_json_events(data, artist, source_name, source_url, country_check=is_
                     "venue": str(venue).strip(),
                     "city": str(city).strip(),
                     "title": item.get("name") or artist,
-                    "url": urllib.parse.urljoin(source_url, event_url),
+                    "url": resolved_event_url,
                     "source": source_name
                 })
 
