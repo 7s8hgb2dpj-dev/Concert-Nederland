@@ -280,9 +280,9 @@ def discover_official_event_pages(official_url):
     try:
         homepage = fetch_page(official_url)
     except Exception as error:
-        print(f"Officiële startpagina niet bereikbaar: {error}")
-        return []
-
+        raise RuntimeError(
+            f"Officiële startpagina niet bereikbaar: {error}"
+        ) from error
     parser = EventLinkParser(official_url)
     parser.feed(homepage)
 
