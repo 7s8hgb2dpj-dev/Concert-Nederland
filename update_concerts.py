@@ -431,6 +431,12 @@ def official_event_search(artist, country_check=is_netherlands):
                     "source": "Officiële Stratovarius-website"
                 })
 
+    if not events:
+        print(
+            f"{artist} officiële pagina's bereikbaar, maar geen passende "
+            "concertgegevens gevonden."
+        )
+
     return unique_events(events)
 
 def songkick_search(artist, country_check=is_netherlands):
