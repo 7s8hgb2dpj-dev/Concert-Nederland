@@ -796,6 +796,7 @@ def main():
             )
         except Exception as error:
             bandsintown_results = []
+            errors.append("Bandsintown: " + str(error))
             print(
                 f"WAARSCHUWING: {artist} Bandsintown is tijdelijk niet bereikbaar: "
                 f"{error}. De overige controles gaan door."
