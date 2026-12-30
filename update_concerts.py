@@ -275,7 +275,9 @@ def discover_official_event_pages(official_url):
     """Zoek relevante tour- en livepagina's op het officiële domein."""
     parsed_home = urllib.parse.urlparse(official_url)
     if parsed_home.scheme != "https" or not parsed_home.netloc:
-        return []
+        raise ValueError(
+            f"Ongeldig adres van de officiële website: {official_url}"
+        )
 
     try:
         homepage = fetch_page(official_url)
