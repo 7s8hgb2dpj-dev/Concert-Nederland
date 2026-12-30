@@ -321,7 +321,7 @@ def discover_official_event_pages(official_url):
             candidates.append((score, target))
 
     candidates.sort(key=lambda item: item[0], reverse=True)
-    return [url for _, url in candidates[:5]]
+    return [url for _, url in candidates[:10]]
 
 
 def official_event_search(artist, country_check=is_netherlands):
