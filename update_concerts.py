@@ -197,6 +197,11 @@ def collect_json_events(data, artist, source_name, source_url, country_check=is_
                 or ""
             )
             event_url = item.get("url") or item.get("@id") or ""
+            resolved_event_url = (
+                urllib.parse.urljoin(source_url, event_url)
+                if isinstance(event_url, str)
+                else ""
+            )
 
             if (
                 country_check(country)
