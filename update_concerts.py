@@ -988,6 +988,9 @@ def main():
                 date_markers = [
                     f"{event_date.day} {month}".lower()
                     for month in month_names[event_date.month]
+                ] + [
+                    f"{month} {event_date.day}".lower()
+                    for month in month_names[event_date.month]
                 ]
 
                 locations = [
