@@ -340,8 +340,9 @@ def official_event_search(artist, country_check=is_netherlands):
         try:
             html = fetch_page(page_url)
         except Exception as error:
-            print(f"Officiële pagina overgeslagen ({page_url}): {error}")
-            continue
+            raise RuntimeError(
+                f"Officiële concertpagina niet bereikbaar ({page_url}): {error}"
+            ) from error
 
         scripts = re.findall(
             r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
