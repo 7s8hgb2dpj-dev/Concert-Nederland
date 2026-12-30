@@ -208,8 +208,7 @@ def collect_json_events(data, artist, source_name, source_url, country_check=is_
                 and in_date_range(start)
                 and venue
                 and city
-                and isinstance(event_url, str)
-                and event_url.startswith("https://")
+                and resolved_event_url.startswith("https://")
             ):
                 found.append({
                     "date": start,
