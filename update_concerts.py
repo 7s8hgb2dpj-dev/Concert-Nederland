@@ -557,6 +557,9 @@ def unique_events(events):
         venue = " ".join(str(event.get("venue", "")).split()).casefold()
         city = " ".join(str(event.get("city", "")).split()).casefold()
 
+        if not event_date or not venue or not city:
+            continue
+
         key = (event_date, venue, city)
         existing = unique.get(key)
 
