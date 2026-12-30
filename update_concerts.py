@@ -905,7 +905,7 @@ def main():
         # niet laten mislukken.
         warning_errors = [
             error for error in errors
-            if error.startswith("Europese tourcontrole:")
+            if error.startswith(("Europese tourcontrole:", "Bandsintown:"))
             or (
                 artist == "Lily Allen"
                 and error.startswith((
