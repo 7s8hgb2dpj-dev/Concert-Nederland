@@ -555,8 +555,8 @@ def unique_events(events):
     for event in events:
         key = (
             event.get("date"),
-            event.get("venue", "").strip().lower(),
-            event.get("city", "").strip().lower()
+            " ".join(event.get("venue", "").split()).casefold(),
+            " ".join(event.get("city", "").split()).casefold()
         )
         existing = unique.get(key)
 
