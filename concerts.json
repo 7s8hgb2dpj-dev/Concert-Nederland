@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T17:20:34.012231+00:00",
+  "updated": "2026-12-30T17:26:46.182425+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -105,6 +105,11 @@
           "title": "Lily Allen, Lady Di, Rihanna: waarom beroemdheden na een breuk voor 'wraakjurk' kiezen - VRT",
           "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMjgwYVRkUmZPRjZHSVBsSmVLaUd5a2hkWjNjaFdjdjdnOF9zNXJyeGxNMEhYcUdzdXFWd3dMY1RFRFlrczVlbEx2RmZGRjBkR1NLdlUtR0tVemg2VEtsdEZKM1Z5MXdpQ0s3c3RFV2RyMzRTZ1RkbkZiNHR1N1ZpdG9tZVhUMTNVYWxMS2RxRkpNQ0JFUzZ2TU9R?oc=5",
           "date": "Fri, 13 Mar 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Het seksuele leven eindigt niet op middelbare leeftijd, toont Robyn op haar nieuwe album - Trouw",
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQRklRNms5dnM0RnVwX0NLYWdnNWZzY0NseHZYVldLdVhPNEJXSDF0MEhiOXcycDFaNzc4S2EtU0JwWGdhM0FUdlhWNFVRZXUzaklocmVodTRQT2pMV0JGTUhoeGVBWnk3eE1SUUZ3cG0yZWNJemMzY3BlREI3bV9fTHo0S1diRUtqUm40MUdMczFvTHZfTVVIbHhoeWVrajFMaHd1NUtlWWE1R3duRVIzV1VPckU2dlg2aTNxZmtUX0VERlZfamxWR21ESTg?oc=5",
+          "date": "Fri, 27 Mar 2026 07:00:00 GMT"
         },
         {
           "title": "Lewis Capaldi eerste naam voor Hullabaloo Festival in Groningen - Festivalinfo",
@@ -237,13 +242,22 @@
         }
       ],
       "possible_results": [],
-      "official_results": [],
+      "official_results": [
+        {
+          "date": "2027-05-14",
+          "venue": "013",
+          "city": "Tilburg",
+          "title": "Stratovarius",
+          "url": "https://tickets.013.nl/72a019e7617f46bea322c18bfb9f8b1e",
+          "source": "Officiële Stratovarius-website"
+        }
+      ],
       "songkick_results": [],
       "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt met waarschuwing: Officiële website: Officiële concertpagina niet bereikbaar (https://stratovarius.com/live): <urlopen error timed out> | België/Duitsland: Officiële concertpagina niet bereikbaar (https://stratovarius.com/live): <urlopen error timed out>"
+      "control": "Gelukt"
     },
     {
       "name": "Lady Gaga",
