@@ -999,7 +999,13 @@ def main():
                 ]
 
                 if (
-                    any(marker in title for marker in date_markers)
+                    any(
+                        re.search(
+                            rf"(?<!\w){re.escape(marker)}(?!\w)",
+                            title
+                        )
+                        for marker in date_markers
+                    )
                     and any(
                         location and location in title
                         for location in locations
