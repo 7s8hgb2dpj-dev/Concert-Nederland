@@ -271,7 +271,7 @@ class EventLinkParser(HTMLParser):
             self.current_href = None
             self.current_text = ""
             
-def discover_official_event_pages(official_url):
+def discover_official_event_pages(official_url, artist):
     """Zoek relevante tour- en livepagina's op het officiële domein."""
     parsed_home = urllib.parse.urlparse(official_url)
     if parsed_home.scheme != "https" or not parsed_home.netloc:
@@ -359,7 +359,7 @@ def official_event_search(artist, country_check=is_netherlands):
             )
             return []
 
-        page_urls = discover_official_event_pages(official_url)
+        page_urls = discover_official_event_pages(official_url, artist)
 
     if not page_urls:
         print(
