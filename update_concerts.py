@@ -341,8 +341,14 @@ def discover_official_event_pages(official_url, artist):
             "alleen de officiële startpagina wordt gecontroleerd."
         )
 
-    return [url for _, url in candidates[:10]]
+    selected_urls = [url for _, url in candidates[:10]]
 
+    print(
+        f"{artist}: {len(selected_urls)} officiële pagina('s) "
+        "geselecteerd voor controle."
+    )
+
+    return selected_urls
 
 def official_event_search(artist, country_check=is_netherlands):
     # Bestaande handmatige koppelingen blijven leidend.
