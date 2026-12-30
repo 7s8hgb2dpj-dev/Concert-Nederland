@@ -959,7 +959,40 @@ def main():
             )
             if not duplicate:
                 all_events.append(event)
+        # Geruchten verwijderen wanneer datum en locatie al bevestigd zijn.
+        filtered_rumours = []
 
+        for article in possible_results:
+            title = article.get("title", "").lower()
+            already_confirmed = False
+
+            for event in all_events:
+                event_date = datetime.strptime(
+                    event["date"], "%Y-%m-%d"
+                )
+                date_marker = (
+                    f"{event_date.day} {event_date.strftime('%B')}"
+                ).lower()
+
+                locations = [
+                    event.get("city", "").lower(),
+                    event.get("venue", "").lower()
+                ]
+
+                if (
+                    date_marker in title
+                    and any(
+                        location and location in title
+                        for location in locations
+                    )
+                ):
+                    already_confirmed = True
+                    break
+
+            if not already_confirmed:
+                filtered_rumours.append(article)
+
+        possible_results = filtered_rumours
         nearby_events = unique_events([
             event for event in nearby_events
             if valid_event(event)
