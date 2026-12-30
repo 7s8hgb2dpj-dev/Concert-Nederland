@@ -334,6 +334,13 @@ def discover_official_event_pages(official_url):
             candidates.append((score, target))
 
     candidates.sort(key=lambda item: item[0], reverse=True)
+
+    if len(candidates) == 1:
+        print(
+            "Geen aparte tour- of livepagina gevonden; "
+            "alleen de officiële startpagina wordt gecontroleerd."
+        )
+
     return [url for _, url in candidates[:10]]
 
 
