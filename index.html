@@ -1554,7 +1554,7 @@ function render() {
 
   grid.innerHTML = visible.map(artist => {
     const confirmed = artist.status === "Bevestigd";
-    const rumours = (artist.possible_results || []).filter(article => {
+    const rumours = artist.possible_results || [];
       const title = (article.title || "").toLowerCase();
 
       return !(
