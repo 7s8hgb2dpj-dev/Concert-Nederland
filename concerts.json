@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T16:49:03.348719+00:00",
+  "updated": "2026-12-30T16:55:13.241149+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -236,13 +236,7 @@
           "date": "Thu, 26 Nov 2026 08:00:00 GMT"
         }
       ],
-      "possible_results": [
-        {
-          "title": "Stratovarius + Fabio Lione's Dawn of Victory Visions: The 30th Anniversary Tour - 14 May - 013 Poppodium Tilburg",
-          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNZU9iOTg2NEFJV1B6Z0taT0FTNk4xNzlxdlBtV3hmTFd6ZGpjOGMyYjRpVE54eUd5eFotdFA1WnVVR0JZZG5VNkZhYW1JMktlMlJsaVp5X1h3TDZEX1pBU0JNUm1rZ0Z5N001M00ydGVlQzlSY0JJVlJ1RWJlTEVxeGlpdw?oc=5",
-          "date": "Tue, 24 Nov 2026 18:38:02 GMT"
-        }
-      ],
+      "possible_results": [],
       "official_results": [
         {
           "date": "2027-05-14",
