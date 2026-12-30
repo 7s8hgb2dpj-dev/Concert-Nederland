@@ -337,7 +337,7 @@ def discover_official_event_pages(official_url):
 
     if len(candidates) == 1:
         print(
-            "Geen aparte tour- of livepagina gevonden; "
+            f"{artist}: geen aparte tour- of livepagina gevonden; "
             "alleen de officiële startpagina wordt gecontroleerd."
         )
 
