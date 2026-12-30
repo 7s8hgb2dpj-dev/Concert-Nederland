@@ -1276,15 +1276,16 @@ function renderMonthAgenda() {
 
     return `
       <details class="event">
-        <summary>
-          <strong>${title}</strong>
-          <span> · ${items.length} ${
-            currentLanguage === "en"
-              ? (items.length === 1 ? "concert" : "concerts")
-              : (items.length === 1 ? "concert" : "concerten")
-          }</span>
+        <summary class="month-agenda-heading">
+          <strong class="month-agenda-title">${title}</strong>
+          <span class="month-agenda-count">
+            ${items.length} ${
+              currentLanguage === "en"
+                ? (items.length === 1 ? "concert" : "concerts")
+                : (items.length === 1 ? "concert" : "concerten")
+            }
+          </span>
         </summary>
-
         ${items.map(event => {
           const link = safeUrl(event.url);
           const image = safeUrl(
