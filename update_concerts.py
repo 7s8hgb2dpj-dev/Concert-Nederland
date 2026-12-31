@@ -18,6 +18,17 @@ ARTISTS = {
     artist["name"]: artist.get("official", "")
     for artist in artist_list
 }
+# Eerder gevonden concerten bewaren bij tijdelijke bronstoringen.
+try:
+    with open("concerts.json", encoding="utf-8") as file:
+        previous_data = json.load(file)
+
+    PREVIOUS_EVENTS = {
+        artist["name"]: artist.get("events", [])
+        for artist in previous_data.get("artists", [])
+    }
+except (OSError, ValueError, TypeError):
+    PREVIOUS_EVENTS = {}
 
 # Alleen officiële artiesten-/labelpagina's. Deze worden gecontroleerd
 # op gestructureerde concertgegevens (schema.org JSON-LD).
