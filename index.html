@@ -877,6 +877,47 @@ select {
 footer {
   border-color: #a78bfa20;
 }
+/* Verfijnde artiestenkaarten */
+.card[data-artist-card] {
+  border: 1px solid #69558f;
+  border-radius: 22px;
+  background: linear-gradient(150deg, #29213f 0%, #17182b 65%, #111526 100%);
+  box-shadow: 0 12px 32px #00000050, inset 0 1px 0 #ffffff12;
+}
+
+.card[data-artist-card] .artist-image {
+  height: 215px;
+  position: relative;
+}
+
+.card[data-artist-card] .artist-image::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, #11152680);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card[data-artist-card] .card-content {
+  padding: 20px;
+}
+
+.card[data-artist-card] .card-content h3 {
+  font-size: 21px;
+  letter-spacing: .3px;
+  text-shadow: 0 2px 14px #a78bfa35;
+}
+
+.card[data-artist-card] .artist-info-hint {
+  color: #c4b5fd;
+  letter-spacing: .2px;
+}
+
+.card[data-artist-card].expanded {
+  border-color: #b7a0ff;
+  box-shadow: 0 15px 40px #8b5cf625;
+}
 </style>
 </head>
 
