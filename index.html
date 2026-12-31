@@ -1172,7 +1172,11 @@ function renderUpcomingConcerts() {
           ⏳ ${countdown}
         </p>
         <p>📅 ${esc(dateLabel(event.date))}</p>
-        <p>📍 ${esc(event.venue || "")}, ${esc(event.city || "")}</p>
+        ${
+          event.venue || event.city
+            ? `<p>📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}</p>`
+            : ""
+        }
         ${
           link
             ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${t.viewConcert}</a>`
