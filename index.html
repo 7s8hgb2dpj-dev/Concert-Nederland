@@ -1255,7 +1255,7 @@ function renderNextConcert() {
         </div>
 
         <strong style="font-size:16px;">
-          ${esc(event.artist)}
+          ${esc(event.artist)}${event.title && event.title !== event.artist ? " – " + esc(event.title) : ""}
         </strong>
 
         <div style="color:var(--muted);font-size:12px;margin-top:4px;">
