@@ -789,8 +789,8 @@ def valid_event(event):
         and bool(event.get("city"))
         and isinstance(event.get("url"), str)
         and event["url"].startswith("https://")
+        and bool(urllib.parse.urlparse(event["url"]).netloc)
     )
-
 
 def main():
     results = []
