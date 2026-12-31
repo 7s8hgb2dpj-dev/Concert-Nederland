@@ -1168,6 +1168,33 @@ footer a {
 footer a:hover {
   color: #ffffff;
 }
+/* Subtiele bewegingen */
+.card,
+.stat,
+.event,
+.month-agenda-heading,
+button {
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+
+.card:hover,
+.event:hover {
+  border-color: #9b83c9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 
