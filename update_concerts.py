@@ -136,8 +136,7 @@ def in_date_range(value):
 def normalize_country(value):
     if isinstance(value, dict):
         value = value.get("name") or value.get("identifier") or ""
-    return str(value).strip().lower()
-
+    return " ".join(str(value).strip().casefold().replace("_", " ").split())
 def is_netherlands(value):
     return normalize_country(value) in {
         "nl", "nld", "netherlands", "the netherlands", "nederland"
