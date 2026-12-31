@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T16:24:30.020728+00:00",
+  "updated": "2026-12-31T16:39:50.626576+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -98,7 +98,7 @@
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt met waarschuwing: Officiële website: Officiële concertpagina niet bereikbaar (https://www.lilyallenmusic.com/tour/): Remote end closed connection without response | België/Duitsland: Officiële concertpagina niet bereikbaar (https://www.lilyallenmusic.com/tour/): Remote end closed connection without response | Bandsintown: HTTP Error 403: Forbidden"
+      "control": "Gelukt met waarschuwing: Officiële website: Alle officiële pagina's onbereikbaar: Officiële website: gedeeltelijk: pagina overgeslagen (https://www.lilyallenmusic.com/tour/): Remote end closed connection without response | België/Duitsland: Alle officiële pagina's onbereikbaar: België/Duitsland: gedeeltelijk: pagina overgeslagen (https://www.lilyallenmusic.com/tour/): Remote end closed connection without response | Bandsintown: HTTP Error 403: Forbidden"
     },
     {
       "name": "Shakira",
