@@ -1091,7 +1091,12 @@ def main():
                 "Bandsintown:",
                 "Google News:"
             ))
+            or error.startswith((
+                "Officiële website: gedeeltelijk:",
+                "België/Duitsland: gedeeltelijk:"
+            ))
             or (
+                artist == "Lily Allen"
                 artist == "Lily Allen"
                 and error.startswith((
                     "Officiële website:",
