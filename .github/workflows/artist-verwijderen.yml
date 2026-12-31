@@ -1,0 +1,85 @@
+name: Artiest verwijderen
+
+on:
+  workflow_dispatch:
+    inputs:
+      artist:
+        description: Naam van de artiest die verwijderd moet worden
+        required: true
+        type: string
+      confirm_name:
+        description: Typ de volledige artiestennaam opnieuw ter bevestiging
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  remove-artist:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository ophalen
+        uses: actions/checkout@v4
+
+      - name: Artiest verwijderen
+        env:
+          ARTIST: ${{ inputs.artist }}
+          CONFIRM_NAME: ${{ inputs.confirm_name }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+
+          name = os.environ["ARTIST"].strip()
+          confirmation = os.environ["CONFIRM_NAME"].strip()
+
+          if not name:
+              sys.exit("Vul een artiestennaam in.")
+
+          if name.casefold() != confirmation.casefold():
+              sys.exit("De bevestigingsnaam komt niet overeen. Er is niets verwijderd.")
+
+          with open("artists.json", encoding="utf-8") as file:
+              artists = json.load(file)
+
+          matches = [
+              artist for artist in artists
+              if artist.get("name", "").casefold() == name.casefold()
+          ]
+
+          if len(matches) != 1:
+              sys.exit("Artiest niet gevonden of naam is niet uniek. Er is niets verwijderd.")
+
+          artists = [
+              artist for artist in artists
+              if artist.get("name", "").casefold() != name.casefold()
+          ]
+
+          with open("artists.json", "w", encoding="utf-8") as file:
+              json.dump(artists, file, ensure_ascii=False, indent=2)
+              file.write("\n")
+
+          with open("concerts.json", encoding="utf-8") as file:
+              concerts = json.load(file)
+
+          concerts["artists"] = [
+              artist for artist in concerts.get("artists", [])
+              if artist.get("name", "").casefold() != name.casefold()
+          ]
+
+          with open("concerts.json", "w", encoding="utf-8") as file:
+              json.dump(concerts, file, ensure_ascii=False, indent=2)
+              file.write("\n")
+
+          print(f"{name} is verwijderd uit artists.json en concerts.json.")
+          PY
+
+      - name: Wijzigingen opslaan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artists.json concerts.json
+          git diff --cached --quiet || (git commit -m "Artiest verwijderd" && git push)
