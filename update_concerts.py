@@ -1097,7 +1097,6 @@ def main():
             ))
             or (
                 artist == "Lily Allen"
-                artist == "Lily Allen"
                 and error.startswith((
                     "Officiële website:",
                     "België/Duitsland:"
