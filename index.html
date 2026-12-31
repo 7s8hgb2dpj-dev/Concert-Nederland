@@ -1654,9 +1654,9 @@ function render() {
               <span class="event-label confirmed">✓ ${currentLanguage === "en" ? "OFFICIALLY CONFIRMED" : "OFFICIEEL BEVESTIGD"}</span>
               <h4>${esc(event.title || artist.name)}</h4>
               <p>📅 ${esc(dateLabel(event.date))}</p>
-
-              <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
-
+              ${event.venue || event.city
+                ? `<p>📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}</p>`
+                : ""}
               ${
                 ticket
                   ? `
@@ -1685,7 +1685,9 @@ function render() {
             ${nearbyEvents.map(event => `
               <p><strong>${esc(event.title || artist.name)}</strong></p>
               <p>📅 ${esc(dateLabel(event.date))}</p>
-              <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
+              ${event.venue || event.city
+                ? `<p>📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}</p>`
+                : ""}
               ${safeUrl(event.url)
                 ? `<a href="${esc(safeUrl(event.url))}" target="_blank" rel="noopener noreferrer">${t.tickets}</a>`
                 : ""}
@@ -1704,7 +1706,9 @@ function render() {
           ${songkickResults.map(event => `
             <p>${esc(event.title || artist.name)}</p>
             <p>📅 ${esc(dateLabel(event.date))}</p>
-            <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
+              ${event.venue || event.city
+                ? `<p>📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}</p>`
+                : ""}
             <a href="${esc(safeUrl(event.url))}"
                target="_blank"
                rel="noopener noreferrer">Songkick ↗</a>
@@ -1724,7 +1728,9 @@ function render() {
           ${(artist.nearby_songkick_results || []).map(event => `
             <p>${esc(event.title || artist.name)}</p>
             <p>📅 ${esc(dateLabel(event.date))}</p>
-            <p>📍 ${esc(event.venue)}, ${esc(event.city)}</p>
+              ${event.venue || event.city
+                ? `<p>📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}</p>`
+                : ""}
             <a href="${esc(safeUrl(event.url))}"
                target="_blank"
                rel="noopener noreferrer">Songkick ↗</a>
