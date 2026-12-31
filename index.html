@@ -1258,6 +1258,10 @@ function renderNextConcert() {
           ${esc(dateLabel(event.date))}
         </div>
 
+        <div style="color:var(--muted);font-size:12px;margin-top:4px;">
+          📍 ${esc(event.venue || "")}${event.city ? ", " + esc(event.city) : ""}
+        </div>
+
         ${
           event.isNearby
             ? `<div style="color:#60a5fa;font-size:12px;font-weight:700;margin-top:4px;">
