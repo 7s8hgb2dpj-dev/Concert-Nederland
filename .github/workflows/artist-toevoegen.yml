@@ -378,33 +378,6 @@ jobs:
                   entity = api(entity_url)["entities"][match["id"]]
 
                   genres = {}
-                  claims = entity.get("claims", {}).get("P136", [])
-
-                  for claim in claims[:5]:
-                      value = claim.get("mainsnak", {}).get("datavalue", {}).get("value", {})
-                      genre_id = value.get("id")
-
-                      if not genre_id:
-                          continue
-
-                      genre_url = (
-                          "https://www.wikidata.org/w/api.php?"
-                          + urllib.parse.urlencode({
-                              "action": "wbgetentities",
-                              "ids": genre_id,
-                              "props": "labels",
-                              "languages": "nl|en",
-                              "format": "json"
-                          })
-                      )
-
-                      genre_data = api(genre_url)["entities"][genre_id]
-                      labels = genre_data.get("labels", {})
-
-                      for lang in ["nl", "en"]:
-                          label = labels.get(lang, {}).get("value")
-                          if label and not genres.get(lang):
-                              genres[lang] = label
 
                   bio = {}
 
