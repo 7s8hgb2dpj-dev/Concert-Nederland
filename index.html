@@ -1195,9 +1195,13 @@ function renderNextConcert() {
   today.setHours(0, 0, 0, 0);
 
   const events = artists.flatMap(artist =>
-    (artist.events || []).map(event => ({
+    [
+      ...(artist.events || []),
+      ...(artist.nearby_events || [])
+    ].map(event => ({
       ...event,
-      artist: artist.name
+      artist: artist.name,
+      isNearby: (artist.nearby_events || []).includes(event)
     }))
   )
     .filter(event => {
