@@ -1943,8 +1943,7 @@ function renderNotifications() {
 </p>
 
 <p><strong>${typeLabel}</strong></p>
-        <p>${esc(item.title)}</p>
-
+        ${item.title && item.title !== item.artist ? `<p>${esc(item.title)}</p>` : ""}
         ${!isRumour && item.venue ? `<p>📍 ${esc(item.venue)}</p>` : ""}
         ${!isRumour && item.city ? `<p>${esc(item.city)}</p>` : ""}
 
