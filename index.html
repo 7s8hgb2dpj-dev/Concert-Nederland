@@ -1337,8 +1337,10 @@ function renderMonthAgenda() {
               ` : ""}
 
               <div style="flex:1;min-width:0;">
-                <span class="event-label confirmed">
-                  ${t.confirmedStatus}
+                <span class="event-label ${event.isNearby ? "nearby" : "confirmed"}">
+                  ${event.isNearby
+                    ? (currentLanguage === "nl" ? "Concert buitenland" : "Concert abroad")
+                    : t.confirmedStatus}
                 </span>
                 <h4>${esc(event.artist)} – ${esc(event.title || event.artist)}</h4>
                 <p style="color:#6ee7b7;font-weight:700;font-size:13px;">⏳ ${countdown}</p>
