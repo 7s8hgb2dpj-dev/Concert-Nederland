@@ -919,7 +919,11 @@ def main():
         netherlands_words = (
             "nederland", "netherlands", "amsterdam",
             "rotterdam", "utrecht", "tilburg",
-            "eindhoven", "groningen", "den haag"
+            "eindhoven", "groningen", "den haag",
+            "maastricht", "nijmegen", "arnhem",
+            "haarlem", "leiden", "breda",
+            "alkmaar", "zwolle", "leeuwarden",
+            "enschede", "apeldoorn", "delft"
         )
 
         artist_name = artist.casefold()
