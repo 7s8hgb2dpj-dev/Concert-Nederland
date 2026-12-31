@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T16:14:06.676756+00:00",
+  "updated": "2026-12-31T16:19:20.577842+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -258,7 +258,7 @@
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Niet gelukt: Officiële website: Officiële startpagina niet bereikbaar: HTTP Error 403: Forbidden | België/Duitsland: Officiële startpagina niet bereikbaar: HTTP Error 403: Forbidden"
+      "control": "Gelukt met waarschuwing: Officiële website: Officiële startpagina niet bereikbaar: HTTP Error 403: Forbidden | België/Duitsland: Officiële startpagina niet bereikbaar: HTTP Error 403: Forbidden"
     },
     {
       "name": "DragonForce",
