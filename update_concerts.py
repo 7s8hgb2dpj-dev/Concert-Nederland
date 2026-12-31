@@ -632,9 +632,10 @@ def recent_rumour(article, months=12):
         if published_date.tzinfo is None:
             published_date = published_date.replace(tzinfo=timezone.utc)
 
-        cutoff = datetime.now(timezone.utc) - timedelta(days=months * 30)
+        now = datetime.now(timezone.utc)
+        cutoff = now - timedelta(days=months * 30)
 
-        return published_date >= cutoff
+        return cutoff <= published_date <= now
 
     except (TypeError, ValueError, OverflowError):
         return False
