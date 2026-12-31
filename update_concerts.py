@@ -400,7 +400,7 @@ def official_event_search(
                 f"{error_label} gedeeltelijk: pagina overgeslagen "
                 f"({page_url}): {error}"
             )
-            errors.append(message)
+            page_errors.append(message)
             print(f"WAARSCHUWING: {artist} {message}")
             continue
         successful_pages += 1
