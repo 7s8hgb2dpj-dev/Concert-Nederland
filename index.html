@@ -1258,6 +1258,13 @@ function renderNextConcert() {
           ${esc(dateLabel(event.date))}
         </div>
 
+        ${
+          event.isNearby
+            ? `<div style="color:#60a5fa;font-size:12px;font-weight:700;margin-top:4px;">
+                ${currentLanguage === "nl" ? "Concert buitenland" : "Concert abroad"}
+              </div>`
+            : ""
+        }
         <div style="color:var(--green);font-size:12px;font-weight:700;margin-top:4px;">
           ${countdown}
         </div>
