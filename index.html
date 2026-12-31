@@ -1035,6 +1035,43 @@ footer {
 .artist-title-row .favorite-artist-button {
   flex-shrink: 0;
 }
+/* Verfijnde maandblokken */
+details.event {
+  overflow: hidden;
+  border: 1px solid #69558f;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #211d35, #111526);
+}
+
+details.event > summary {
+  list-style: none;
+  padding: 18px;
+  transition: background .2s ease;
+}
+
+details.event > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.event > summary::after {
+  content: "⌄";
+  color: #c4b5fd;
+  font-size: 22px;
+  font-weight: 800;
+  transition: transform .2s ease;
+}
+
+details.event[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+details.event > summary:hover {
+  background: #a78bfa12;
+}
+
+details.event > .event {
+  margin: 0 14px 14px;
+}
 </style>
 </head>
 
