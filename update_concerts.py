@@ -833,7 +833,10 @@ def main():
             print(f"{artist} officiële website controle mislukt: {error}")
         try:
             nearby_events = official_event_search(
-                artist, country_check=is_nearby_country
+                artist,
+                country_check=is_nearby_country,
+                errors=errors,
+                error_label="België/Duitsland:"
             )
             print(
                 f"{artist} België/Duitsland gevonden: "
