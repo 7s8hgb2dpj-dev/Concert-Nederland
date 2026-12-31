@@ -127,11 +127,13 @@ def fetch_page(url):
 
 def in_date_range(value):
     try:
-        event_date = date.fromisoformat(str(value)[:10])
+        if not isinstance(value, str) or len(value) < 10:
+            return False
+
+        event_date = date.fromisoformat(value[:10])
         return START_DATE <= event_date <= END_DATE
     except (TypeError, ValueError):
         return False
-
 
 def normalize_country(value):
     if isinstance(value, dict):
