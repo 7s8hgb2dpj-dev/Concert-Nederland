@@ -487,7 +487,7 @@ def official_event_search(
         errors.extend(page_errors)
     if not events:
         print(
-            f"{artist} officiële pagina's bereikbaar, maar geen passende "
+            f"{artist} na controle geen passende "
             "concertgegevens gevonden."
         )
 
