@@ -1083,6 +1083,13 @@ def main():
                     "België/Duitsland:"
                 ))
             )
+            or (
+                artist == "Lady Gaga"
+                and error.startswith((
+                    "Officiële website:",
+                    "België/Duitsland:"
+                ))
+            )
         ]
 
 
