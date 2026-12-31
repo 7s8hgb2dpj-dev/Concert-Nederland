@@ -922,7 +922,7 @@ def main():
             "eindhoven", "groningen", "den haag"
         )
 
-        artist_name = artist.lower()
+        artist_name = artist.casefold()
 
         dutch_rumours = [
             article for article in articles
