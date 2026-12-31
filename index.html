@@ -1161,8 +1161,10 @@ function renderUpcomingConcerts() {
 
     return `
       <article class="event">
-        <span class="event-label confirmed">
-          ${t.confirmedStatus}
+        <span class="event-label ${event.isNearby ? "nearby" : "confirmed"}">
+          ${event.isNearby
+            ? (currentLanguage === "nl" ? "Concert buitenland" : "Concert abroad")
+            : t.confirmedStatus}
         </span>
         <p style="color:#6ee7b7;font-weight:700;font-size:13px;">
           ⏳ ${countdown}
