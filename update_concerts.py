@@ -997,6 +997,17 @@ def main():
             event for event in official_results if valid_event(event)
         ]
 
+        if any(
+            error.startswith("Officiële website:")
+            for error in errors
+        ):
+            for event in PREVIOUS_EVENTS.get(artist, []):
+                if (
+                    valid_event(event)
+                    and date.fromisoformat(event["date"][:10]) >= date.today()
+                ):
+                    automatic_events.append(event)
+
         for event in automatic_events:
             event_date = str(event.get("date", ""))[:10]
             event_city = " ".join(
