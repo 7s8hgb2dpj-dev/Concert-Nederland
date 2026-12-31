@@ -951,7 +951,7 @@ def main():
             event for event in official_results if valid_event(event)
         ]
 
-         for event in automatic_events:
+        for event in automatic_events:
             event_date = str(event.get("date", ""))[:10]
             event_city = " ".join(
                 str(event.get("city", "")).split()
