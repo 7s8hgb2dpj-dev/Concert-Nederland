@@ -399,10 +399,6 @@ jobs:
                   if not isinstance(old_bio, dict):
                       old_bio = {}
 
-                  old_genre = artist.get("genre", {})
-                  if not isinstance(old_genre, dict):
-                      old_genre = {}
-
                   for lang, value in bio.items():
                       if not old_bio.get(lang):
                           old_bio[lang] = value
