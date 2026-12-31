@@ -417,12 +417,6 @@ jobs:
                   if old_bio:
                       artist["bio"] = old_bio
 
-                  if old_bio:
-                      artist["bio"] = old_bio
-
-                  if old_genre:
-                      artist["genre"] = old_genre
-
                   print(f"Match: {match['label']} ({match['id']})")
                   print(f"Genres: {genres}")
                   print(f"Biografie beschikbaar in: {', '.join(bio.keys()) or 'geen taal'}")
