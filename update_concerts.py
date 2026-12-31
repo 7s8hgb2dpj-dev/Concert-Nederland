@@ -989,9 +989,12 @@ def main():
             already_confirmed = False
 
             for event in all_events:
-                event_date = datetime.strptime(
-                    event["date"], "%Y-%m-%d"
-                )
+                try:
+                    event_date = datetime.strptime(
+                        str(event.get("date", ""))[:10], "%Y-%m-%d"
+                    )
+                except (TypeError, ValueError):
+                    continue
                 month_names = {
                     1: ("January", "januari"),
                     2: ("February", "februari"),
