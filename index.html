@@ -1114,6 +1114,41 @@ details.event > .event {
   color: #ffffff;
   text-decoration: underline;
 }
+/* Betere bediening op iPhone */
+button,
+.artist-link,
+#artistsTab,
+#monthAgendaButton,
+#addArtistShortcut,
+#removeArtistShortcut,
+#notificationButton,
+#languageButton {
+  min-height: 48px;
+  border-radius: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active,
+.artist-link:active {
+  transform: scale(.97);
+}
+
+@media (max-width: 600px) {
+  button,
+  .artist-link {
+    min-height: 50px;
+  }
+
+  .toolbar {
+    gap: 10px;
+  }
+
+  #addArtistShortcut,
+  #removeArtistShortcut {
+    min-width: 48px;
+    padding: 10px;
+  }
+}
 </style>
 </head>
 
