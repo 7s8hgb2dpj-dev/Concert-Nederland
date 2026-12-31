@@ -786,6 +786,97 @@ footer a:hover {
     transform: none;
   }
 }
+/* Nieuwe Concert Nederland uitstraling */
+body {
+  background:
+    radial-gradient(ellipse at 50% -10%, #49316b 0, transparent 42%),
+    linear-gradient(180deg, #090b16 0%, #0d1020 55%, #090b16 100%);
+}
+
+header {
+  padding: 58px 18px 46px;
+  border-bottom: 1px solid #a78bfa30;
+  background:
+    radial-gradient(ellipse at 15% 30%, #8b5cf630, transparent 42%),
+    radial-gradient(ellipse at 85% 55%, #3b82f625, transparent 42%),
+    linear-gradient(145deg, #19152d, #0b0d19 78%);
+}
+
+.eyebrow {
+  background: #a78bfa18;
+  border-color: #b7a0ff65;
+  box-shadow: 0 0 24px #8b5cf625;
+}
+
+h1 {
+  text-shadow: 0 5px 30px #a78bfa25;
+}
+
+.subtitle {
+  color: #d0cce0;
+}
+
+.stat,
+.next-concert,
+#notificationPanel,
+.toolbar {
+  background: linear-gradient(145deg, #1b1b32, #111526);
+  border-color: #494064;
+  box-shadow: 0 12px 35px #00000035;
+}
+
+.stat {
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+  border-color: #a78bfa90;
+}
+
+.card {
+  background: linear-gradient(145deg, #25203b, #111526 85%);
+  border-color: #514467;
+  box-shadow: 0 14px 35px #00000045;
+}
+
+.card:hover {
+  border-color: #b7a0ff;
+  box-shadow: 0 18px 42px #00000055;
+}
+
+.artist-image {
+  background: linear-gradient(135deg, #49316b, #1d3154, #39234d);
+}
+
+.event {
+  background: #0e1425;
+  border-color: #41415f;
+}
+
+button,
+.artist-link,
+#artistsTab,
+#monthAgendaButton,
+#addArtistShortcut,
+#removeArtistShortcut {
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+button:active,
+.artist-link:active {
+  transform: scale(.97);
+}
+
+input,
+select {
+  background: #101528;
+  border-color: #514467;
+}
+
+footer {
+  border-color: #a78bfa20;
+}
 </style>
 </head>
 
