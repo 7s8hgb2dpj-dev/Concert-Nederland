@@ -822,7 +822,11 @@ def main():
         errors = []
 
         try:
-            official_results = official_event_search(artist)
+            official_results = official_event_search(
+                artist,
+                errors=errors,
+                error_label="Officiële website:"
+            )
             print(f"{artist} officiële website gevonden: {len(official_results)}")
         except Exception as error:
             errors.append("Officiële website: " + str(error))
