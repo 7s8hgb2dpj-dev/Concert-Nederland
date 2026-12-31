@@ -478,7 +478,13 @@ def official_event_search(
                     "url": ticket_url,
                     "source": "Officiële Stratovarius-website"
                 })
-
+    if page_errors:
+        if successful_pages == 0:
+            raise RuntimeError(
+                "Alle officiële pagina's onbereikbaar: "
+                + "; ".join(page_errors)
+            )
+        errors.extend(page_errors)
     if not events:
         print(
             f"{artist} officiële pagina's bereikbaar, maar geen passende "
