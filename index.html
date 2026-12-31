@@ -1706,9 +1706,9 @@ function render() {
           ${songkickResults.map(event => `
             <p>${esc(event.title || artist.name)}</p>
             <p>📅 ${esc(dateLabel(event.date))}</p>
-              ${event.venue || event.city
-                ? `<p>📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}</p>`
-                : ""}
+             ${event.venue || event.city
+               ? `<p>📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}</p>`
+               : ""}
             <a href="${esc(safeUrl(event.url))}"
                target="_blank"
                rel="noopener noreferrer">Songkick ↗</a>
@@ -1728,9 +1728,9 @@ function render() {
           ${(artist.nearby_songkick_results || []).map(event => `
             <p>${esc(event.title || artist.name)}</p>
             <p>📅 ${esc(dateLabel(event.date))}</p>
-              ${event.venue || event.city
-                ? `<p>📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}</p>`
-                : ""}
+             ${event.venue || event.city
+               ? `<p>📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}</p>`
+               : ""}
             <a href="${esc(safeUrl(event.url))}"
                target="_blank"
                rel="noopener noreferrer">Songkick ↗</a>
