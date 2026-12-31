@@ -747,8 +747,11 @@ def europe_tour_search(artist, official_url):
             )
         )
 
-        artist_mentioned = (
-            artist.lower() in article_text
+        artist_mentioned = bool(
+            re.search(
+                rf"(?<!\w){re.escape(artist.casefold())}(?!\w)",
+                article_text.casefold()
+            )
         )
 
         tour_hint_mentioned = any(
