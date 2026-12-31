@@ -1004,6 +1004,37 @@ footer {
   border: 1px solid #34d39970;
   padding: 4px 9px;
 }
+/* Gouden favorieten */
+.favorite-artist-button {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d6ad5545;
+  border-radius: 13px;
+  background: #d6ad5512;
+  color: #f5c96a;
+  font-size: 27px;
+  line-height: 1;
+  transition: all .2s ease;
+}
+
+.favorite-artist-button:hover {
+  background: #d6ad5528;
+  border-color: #f5c96a;
+  box-shadow: 0 0 18px #f5c96a35;
+  transform: scale(1.08);
+}
+
+.favorite-artist-button:focus-visible {
+  outline: 2px solid #f5c96a;
+  outline-offset: 3px;
+}
+
+.artist-title-row .favorite-artist-button {
+  flex-shrink: 0;
+}
 </style>
 </head>
 
