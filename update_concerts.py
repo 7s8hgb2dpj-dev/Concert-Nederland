@@ -394,12 +394,13 @@ def official_event_search(
         try:
             html = fetch_page(page_url)
         except Exception as error:
-            print(
-                f"WAARSCHUWING: {artist} pagina overgeslagen "
+            message = (
+                f"{error_label} gedeeltelijk: pagina overgeslagen "
                 f"({page_url}): {error}"
             )
+            errors.append(message)
+            print(f"WAARSCHUWING: {artist} {message}")
             continue
-
         scripts = re.findall(
             r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
             html,
