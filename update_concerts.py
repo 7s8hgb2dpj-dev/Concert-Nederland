@@ -98,7 +98,8 @@ def fetch_page(url):
 
         except urllib.error.HTTPError as error:
             print(f"HTTP-fout bij {url}: {error.code}")
-
+            if 400 <= error.code < 500 and error.code != 429:
+                raise
             if attempt == 2:
                 raise
 
