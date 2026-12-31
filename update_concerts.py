@@ -357,7 +357,14 @@ def discover_official_event_pages(official_url, artist):
 
     return selected_urls
 
-def official_event_search(artist, country_check=is_netherlands):
+def official_event_search(
+    artist,
+    country_check=is_netherlands,
+    errors=None,
+    error_label="Officiële website:"
+):
+    if errors is None:
+        errors = [] 
     # Bestaande handmatige koppelingen blijven leidend.
     # Nieuwe artiesten krijgen automatische pagina-ontdekking.
     if artist in OFFICIAL_EVENT_PAGES:
