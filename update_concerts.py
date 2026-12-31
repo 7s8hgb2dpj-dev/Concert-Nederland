@@ -888,7 +888,10 @@ def main():
             print("Google News overgeslagen voor Ado (naamverwarring).")
         else:
             try:
-                articles = google_news_search(artist)
+                articles = [
+                    article for article in google_news_search(artist)
+                    if artist.casefold() in article.get("title", "").casefold()
+                ]
             except Exception as error:
                 errors.append("Google News: " + str(error))
                 print(f"{artist} Google News niet beschikbaar: {error}")
