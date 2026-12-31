@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T17:33:06.891742+00:00",
+  "updated": "2026-12-31T18:10:48.503119+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -98,7 +98,7 @@
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt met waarschuwing: Officiële website: Alle officiële pagina's onbereikbaar: Officiële website: gedeeltelijk: pagina overgeslagen (https://www.lilyallenmusic.com/tour/): Remote end closed connection without response | België/Duitsland: Alle officiële pagina's onbereikbaar: België/Duitsland: gedeeltelijk: pagina overgeslagen (https://www.lilyallenmusic.com/tour/): Remote end closed connection without response | Bandsintown: HTTP Error 403: Forbidden"
+      "control": "Gelukt met waarschuwing: Bandsintown: HTTP Error 403: Forbidden"
     },
     {
       "name": "Shakira",
@@ -211,22 +211,13 @@
         }
       ],
       "possible_results": [],
-      "official_results": [
-        {
-          "date": "2027-05-14",
-          "venue": "013",
-          "city": "Tilburg",
-          "title": "Stratovarius",
-          "url": "https://tickets.013.nl/72a019e7617f46bea322c18bfb9f8b1e",
-          "source": "Officiële Stratovarius-website"
-        }
-      ],
+      "official_results": [],
       "songkick_results": [],
       "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt"
+      "control": "Gelukt met waarschuwing: Officiële website: Alle officiële pagina's onbereikbaar: Officiële website: gedeeltelijk: pagina overgeslagen (https://stratovarius.com/live): <urlopen error timed out> | België/Duitsland: Alle officiële pagina's onbereikbaar: België/Duitsland: gedeeltelijk: pagina overgeslagen (https://stratovarius.com/live): <urlopen error timed out>"
     },
     {
       "name": "Lady Gaga",
