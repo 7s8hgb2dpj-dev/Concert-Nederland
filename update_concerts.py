@@ -926,7 +926,10 @@ def main():
 
         dutch_rumours = [
             article for article in articles
-            if artist_name in article.get("title", "").lower()
+            if re.search(
+                rf"(?<!\w){re.escape(artist_name)}(?!\w)",
+                article.get("title", "").casefold()
+            )
             and any(word in article.get("title", "").lower()
                     for word in concert_words)
             and any(word in article.get("title", "").lower()
