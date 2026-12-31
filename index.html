@@ -910,6 +910,12 @@ addArtistShortcut.hidden = false;
 addArtistShortcut.addEventListener("click", () => {
   window.location.href = "https://github.com/7s8hgb2dpj-dev/Concert-Nederland/actions/workflows/artist-toevoegen.yml";
 });
+const removeArtistShortcut = document.getElementById("removeArtistShortcut");
+removeArtistShortcut.hidden = false;
+
+removeArtistShortcut.addEventListener("click", () => {
+  window.location.href = "https://github.com/7s8hgb2dpj-dev/Concert-Nederland/actions/workflows/artist-verwijderen.yml";
+});
 let showArtistsOnly = false;
 let expandedArtist = null;
 const artistImages = {};
