@@ -985,7 +985,9 @@ def main():
         filtered_rumours = []
 
         for article in possible_results:
-            title = article.get("title", "").lower()
+            title = " ".join(
+                str(article.get("title", "")).casefold().split()
+            )
             already_confirmed = False
 
             for event in all_events:
