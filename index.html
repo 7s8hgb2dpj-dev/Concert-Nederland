@@ -2196,7 +2196,7 @@ function render() {
 <div class="artist-title-row">
   <h3>${esc(artist.name)}</h3>
   <button
-    class="favorite-artist-button"
+    class="favorite-artist-button ${favoriteArtists.includes(artist.name) ? "is-favorite" : ""}"
     data-favorite-artist="${esc(artist.name)}"
     aria-label="${t.favourite}"
   >
