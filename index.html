@@ -1122,7 +1122,8 @@ function renderUpcomingConcerts() {
     ...(artist.nearby_events || [])
   ].map(event => ({
     ...event,
-    artist: artist.name
+    artist: artist.name,
+    isNearby: (artist.nearby_events || []).includes(event)
   })))
     .filter(event => {
       if (!event.date) return false;
