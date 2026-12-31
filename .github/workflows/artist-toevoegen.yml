@@ -414,9 +414,8 @@ jobs:
                           except Exception as error:
                               print(f"Vertaling naar {target} mislukt: {error}")
 
-                  for lang, value in genres.items():
-                      if not old_genre.get(lang):
-                          old_genre[lang] = value
+                  if old_bio:
+                      artist["bio"] = old_bio
 
                   if old_bio:
                       artist["bio"] = old_bio
