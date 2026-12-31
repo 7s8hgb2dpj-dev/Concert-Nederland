@@ -389,6 +389,8 @@ def official_event_search(
         return []
 
     events = []
+    page_errors = []
+    successful_pages = 0
 
     for page_url in page_urls:
         try:
