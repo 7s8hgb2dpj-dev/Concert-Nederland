@@ -403,6 +403,7 @@ def official_event_search(
             errors.append(message)
             print(f"WAARSCHUWING: {artist} {message}")
             continue
+            successful_pages += 1
         scripts = re.findall(
             r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
             html,
