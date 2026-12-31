@@ -919,7 +919,7 @@ def main():
         netherlands_words = (
             "nederland", "netherlands", "amsterdam",
             "rotterdam", "utrecht", "tilburg",
-            "eindhoven", "groningen", "den haag",
+            "eindhoven", "groningen", "den haag", "the hague",
             "maastricht", "nijmegen", "arnhem",
             "haarlem", "leiden", "breda",
             "alkmaar", "zwolle", "leeuwarden",
