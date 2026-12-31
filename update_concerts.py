@@ -951,15 +951,28 @@ def main():
             event for event in official_results if valid_event(event)
         ]
 
-        for event in automatic_events:
+            event_date = str(event.get("date", ""))[:10]
+            event_city = " ".join(
+                str(event.get("city", "")).split()
+            ).casefold()
+            event_venue = " ".join(
+                str(event.get("venue", "")).split()
+            ).casefold()
+
             duplicate = any(
-                existing.get("date") == event.get("date")
-                and existing.get("city", "").lower() == event.get("city", "").lower()
+                str(existing.get("date", ""))[:10] == event_date
+                and " ".join(
+                    str(existing.get("city", "")).split()
+                ).casefold() == event_city
                 and (
-                    existing.get("venue", "").lower() == event.get("venue", "").lower()
+                    " ".join(
+                        str(existing.get("venue", "")).split()
+                    ).casefold() == event_venue
                     or (
-                        "013" in existing.get("venue", "").lower()
-                        and "013" in event.get("venue", "").lower()
+                        "013" in event_venue
+                        and "013" in " ".join(
+                            str(existing.get("venue", "")).split()
+                        ).casefold()
                     )
                 )
                 for existing in all_events
