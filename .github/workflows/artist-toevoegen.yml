@@ -212,7 +212,23 @@ jobs:
                   raise RuntimeError("Alternatieve vertaling is niet beschikbaar.")
 
               return html.unescape(translated)
+          CURATED_GENRES = {
+              "babymetal": {
+                  "nl": "kawaii metal",
+                  "en": "kawaii metal"
+              },
+              "hanabie.": {
+                  "nl": "Harajuku-core",
+                  "en": "Harajuku-core"
+              }
+          }
+
           for artist in targets:
+              curated_genre = CURATED_GENRES.get(
+                  artist["name"].strip().casefold()
+              )
+              if curated_genre:
+                  artist["genre"] = curated_genre
               name = artist["name"]
               try:
                   spotify_url = find_spotify(name)
