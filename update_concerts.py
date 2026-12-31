@@ -1021,8 +1021,12 @@ def main():
                 ]
 
                 locations = [
-                    event.get("city", "").lower(),
-                    event.get("venue", "").lower()
+                    " ".join(
+                        str(event.get("city", "")).casefold().split()
+                    ),
+                    " ".join(
+                        str(event.get("venue", "")).casefold().split()
+                    )
                 ]
 
                 if (
