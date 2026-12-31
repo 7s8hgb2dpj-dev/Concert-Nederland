@@ -1258,9 +1258,13 @@ function renderNextConcert() {
           ${esc(dateLabel(event.date))}
         </div>
 
-        <div style="color:var(--muted);font-size:12px;margin-top:4px;">
-          📍 ${esc(event.venue || "")}${event.city ? ", " + esc(event.city) : ""}
-        </div>
+        ${
+          event.venue || event.city
+            ? `<div style="color:var(--muted);font-size:12px;margin-top:4px;">
+                📍 ${[event.venue, event.city].filter(Boolean).map(esc).join(", ")}
+              </div>`
+            : ""
+        }
 
         ${
           event.isNearby
