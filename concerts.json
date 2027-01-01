@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T18:10:48.503119+00:00",
+  "updated": "2027-01-01T14:22:40.451276+00:00",
   "artists": [
     {
       "name": "S3RL",
@@ -86,9 +86,9 @@
           "date": "Wed, 15 Jul 2026 07:00:00 GMT"
         },
         {
-          "title": "Lily Allen, Lady Di, Rihanna: waarom beroemdheden na een breuk voor 'wraakjurk' kiezen - VRT",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMjgwYVRkUmZPRjZHSVBsSmVLaUd5a2hkWjNjaFdjdjdnOF9zNXJyeGxNMEhYcUdzdXFWd3dMY1RFRFlrczVlbEx2RmZGRjBkR1NLdlUtR0tVemg2VEtsdEZKM1Z5MXdpQ0s3c3RFV2RyMzRTZ1RkbkZiNHR1N1ZpdG9tZVhUMTNVYWxMS2RxRkpNQ0JFUzZ2TU9R?oc=5",
-          "date": "Fri, 13 Mar 2026 07:00:00 GMT"
+          "title": "Kanshebbers Rock Werchter en Down the Rabbit Hole 2026: Lily Allen en meer naar Roskilde Festival 2026 - Festileaks.com",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPSWFfWE8tN1pzaEhMRmRiMkFVc0hFTW1qNzJHdE94N0VVaFF3cjBwcWI1bkxzdXJNQ2ZqWWVNRXk3VGwxUm9BUHZ6Q3lybEVmTDFsa2UxbS1IWFp0VC1FejRQU3dyLWJOc1o3OHpIWTFZRWllVmRJX1MzVmtPTGplaW1ZQ2F1NkVOb0dLSVZFWU9QenV3ZkN4QUxIalUtUmZmMjlCT2p3QVgzc2tCQWxodzZnVzBjNTQxTjBvd0RzMGJ4RldVeUJzZmxuWHAyUQ?oc=5",
+          "date": "Thu, 29 Jan 2026 08:00:00 GMT"
         }
       ],
       "possible_results": [],
@@ -98,7 +98,7 @@
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt met waarschuwing: Bandsintown: HTTP Error 403: Forbidden"
+      "control": "Gelukt met waarschuwing: Officiële website: Alle officiële pagina's onbereikbaar: Officiële website: gedeeltelijk: pagina overgeslagen (https://www.lilyallenmusic.com/tour/): Remote end closed connection without response | België/Duitsland: Alle officiële pagina's onbereikbaar: België/Duitsland: gedeeltelijk: pagina overgeslagen (https://www.lilyallenmusic.com/tour/): Remote end closed connection without response | Bandsintown: HTTP Error 403: Forbidden"
     },
     {
       "name": "Shakira",
@@ -148,9 +148,9 @@
           "date": "Thu, 14 May 2026 07:00:00 GMT"
         },
         {
-          "title": "Shakira breekt Amazon-livestreamrecord in Madrid - Nieuws.nl",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOQXBCRldPRndYWjZGclFmb3lRa1h0TE04WlhKNzM5bFFWTVk0SnJfT0c5enVGcmtIaHVsTXZ6YUpDY3lSaHUyMlFnU093UWFJdWNuNkZvYkluU3ZxMndMVDJLamx2U3pJZjVMenI4QUdhYmdjZC1uWnJjY2FYMWZqV21iTW5XVXNmWWFVcjY1bWN6Mk54M2Jv?oc=5",
-          "date": "Mon, 05 Oct 2026 07:00:00 GMT"
+          "title": "Concert Shakira in Madrid via livestream te volgen - RTL.nl",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcUJkMldxb3p2NWN6SURmck9OUVJHX1lQVHo4NVNHWVdzYl9UdUxMRURScUhfRUlHYldreEVHZWsxenB6Rlo3dWtxSXZ0anVqdzFYYUxzdEtGR0pHeFJQUmlJcHpEdEd0bE5fYUV1ZWItYS0tMmZVOEI2bGJ3aU5hUVg5Zm9Ubk9FallTZ0xwQ2xKbUJYeFdRMFR4ckJZdw?oc=5",
+          "date": "Mon, 28 Sep 2026 07:00:00 GMT"
         },
         {
           "title": "Céline Dion, Adele, Shakira, Harry Styles, Oasis: waarom supersterren niet meer op tour gaan door Europa - De Telegraaf",
@@ -211,13 +211,22 @@
         }
       ],
       "possible_results": [],
-      "official_results": [],
+      "official_results": [
+        {
+          "date": "2027-05-14",
+          "venue": "013",
+          "city": "Tilburg",
+          "title": "Stratovarius",
+          "url": "https://tickets.013.nl/72a019e7617f46bea322c18bfb9f8b1e",
+          "source": "Officiële Stratovarius-website"
+        }
+      ],
       "songkick_results": [],
       "live_nation_results": [],
       "bandsintown_results": [],
       "nearby_songkick_results": [],
       "ticketmaster_results": [],
-      "control": "Gelukt met waarschuwing: Officiële website: Alle officiële pagina's onbereikbaar: Officiële website: gedeeltelijk: pagina overgeslagen (https://stratovarius.com/live): <urlopen error timed out> | België/Duitsland: Alle officiële pagina's onbereikbaar: België/Duitsland: gedeeltelijk: pagina overgeslagen (https://stratovarius.com/live): <urlopen error timed out>"
+      "control": "Gelukt"
     },
     {
       "name": "Lady Gaga",
@@ -230,6 +239,11 @@
           "title": "Lady Gaga – Mayhem Requiem - Maxazine",
           "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9JUVVBV3hVNW9qRVpIQTRBNHJtZWk2ZXNNbW9NeEpkQjJtaTFCY2pKUlhTZG5UMXAtMHluT0N6Vk4wOXBIWEFUX2Q4NEoyQTNjRDBVTzFlcTY5OTVmRG1wWmhuTTRrU0NDVzV3Tg?oc=5",
           "date": "Mon, 18 May 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Lady Gaga bekritiseert ICE tijdens concert in Tokio: ‘Levens worden voor onze ogen verwoest’ - AD.nl",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWHdraldLZE12dXE0MUVrTVVqbUdxWEFxQWwzTXlEWmlPb3hmS2ZPekNvSnB6LS1OZlh0Wmp1dU95a1JIdXhCeGRHMmRmOHg4djZJbkROUzdaVl8xZFZQcGRiUVM5blpfdmpiV0dlNjA2eF9UNHNIZWgtTHVCWlhFWXZQdVJ1STlGMWZTaWZxMUREZjMzV2FxOV9IT3JheS1pa2hKeHdGMC13bzJxM2k4ZFNkVjFWcjItdlhSS2NSUQ?oc=5",
+          "date": "Sun, 01 Feb 2026 08:00:00 GMT"
         },
         {
           "title": "Lady Gaga schrapt concert om gezondheidsklachten: ’Ik ben er kapot van’ - De Telegraaf",
